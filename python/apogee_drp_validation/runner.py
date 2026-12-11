@@ -139,9 +139,12 @@ def resolve_cals(cfg, tb, log=_log):
     regen = {p for r in recs for p in r['products']}
     for r in recs:
         n = tb.add_cal(r, regenerated=regen)
-        log('cal %s %s: %d product files (regenerated), %d prerequisite files from %s' % (
-            r['type'], r['id'], len(r['products']), n,
-            ', '.join('%s:%s' % (d['type'], d['id']) for d in r['deps']) or 'none'))
+        log('cal %s %s (MJD %s): %d product files (regenerated), %d input files from %s' % (
+            r['type'], r['id'], r.get('mjd', '?'), len(r['products']), n,
+            ', '.join('%s:%s%s' % (d['type'], d['id'], '' if d.get('why', 'prerequisite') == 'prerequisite' else '*')
+                      for d in r['deps']) or 'none'))
+        if r.get('note'):
+            log('  note: %s' % r['note'])
         for p in r['missing_in_reference']:
             log('  note: %s is not in the reference (nothing to compare it with)' % p)
     return recs

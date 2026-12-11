@@ -303,7 +303,8 @@ class TreeBuilder(object):
                 src = os.path.join(self.ref, rel)
                 if SKIP_FILES.search(rel) or not os.path.isfile(src):
                     continue
-                self.copies.append((src, os.path.join(self.tree, rel), 'cal prerequisite (%s)' % d['type']))
+                self.copies.append((src, os.path.join(self.tree, rel), 'cal input (%s, %s)' % (
+                    d['type'], d.get('why', 'prerequisite'))))
                 n += 1
             for rel in d.get('missing', []):
                 self.log('  WARNING prerequisite %s %s: %s not in the reference' % (d['type'], d['id'], rel))
