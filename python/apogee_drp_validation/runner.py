@@ -84,6 +84,10 @@ def setup(cfg, dry_run=False, log=_log):
         n = tb.add_star_visits(visits, regenerated_mjd=regen)
         log('stars: %d, apVisit inputs: %d' % (len(stars), n))
 
+    expmjds = [int(m) for m in cfg['selection'].get('seed_exposures') or []]
+    if expmjds and not dry_run:
+        seed_exposures(cfg, run, expmjds, log=log)
+
     extra = cfg['selection'].get('inputs') or []
     if extra:
         tb.add_globs(extra, 'extra')
@@ -108,11 +112,12 @@ def setup(cfg, dry_run=False, log=_log):
         pdb.start(log=log)
         try:
             pdb.create(log=log)
-            seed = os.path.join(run, 'db', 'seed', 'visit.csv')
-            if os.path.exists(seed) and not os.path.exists(seed + '.loaded'):
-                pdb.seed_csv('visit', seed)
-                open(seed + '.loaded', 'w').close()
-                log('seeded apogee_drp.visit with %d rows' % pdb.count('visit'))
+            for table in SEED_TABLES:
+                seed = os.path.join(run, 'db', 'seed', table + '.csv')
+                if os.path.exists(seed) and not os.path.exists(seed + '.loaded'):
+                    pdb.seed_csv(table, seed)
+                    open(seed + '.loaded', 'w').close()
+                    log('seeded apogee_drp.%s with %d rows' % (table, pdb.count(table)))
             dbinfo = pdb.info()
         finally:
             pdb.stop(log=log)
@@ -148,6 +153,27 @@ def resolve_cals(cfg, tb, log=_log):
         for p in r['missing_in_reference']:
             log('  note: %s is not in the reference (nothing to compare it with)' % p)
     return recs
+
+
+SEED_TABLES = ('visit', 'exposure')
+
+
+def seed_exposures(cfg, run, mjds, log=_log):
+    """Exposure rows of the given MJDs (this observatory): from the real DB (read-only) or db.seed_dir."""
+    path = os.path.join(dbmod.seed_dir(run), 'exposure.csv')
+    given = cfg['db'].get('seed_dir')
+    if given and os.path.exists(os.path.join(given, 'exposure.csv')):
+        import shutil
+        if os.path.abspath(os.path.join(given, 'exposure.csv')) != os.path.abspath(path):
+            shutil.copy2(os.path.join(given, 'exposure.csv'), path)
+        return
+    if os.path.exists(path):
+        return
+    if cfg['db']['mode'] != 'private':
+        raise RuntimeError('selection.seed_exposures needs db.mode private or a db.seed_dir with exposure.csv')
+    cols, rows = dbmod.fetch_exposures(cfg, mjds)
+    dbmod.write_csv(path, cols, rows)
+    log('fetched %d exposure rows (read-only) for MJD %s' % (len(rows), ', '.join(map(str, mjds))))
 
 
 def seed_star_visits(cfg, run, stars, log=_log):

@@ -70,7 +70,8 @@ It replaces the hand-built night-61381 validation (`REPORT.md`): `setup_tree.py`
 3. **Exposure products** a stage consumes but doesn't make (e.g. ap1D for `ap1dvisit` alone, apVisit for
    `rv` alone) are copied from the reference.
 4. **Star inputs** for `rv`: visit rows from `apogee_drp.visit` (`mjd <= selection.mjd`) and the apVisit
-   files they name.
+   files they name. **Exposure rows** for `selection.seed_exposures` MJDs (read-only copy of
+   `apogee_drp.exposure`), for stages that query the night's exposures (`fpi`).
 5. **Read only, not copied**: raw data (`APOGEE_DATA_N/S`), `SDSSCORE_DIR`, `PLATELIST_DIR`, `MAPPER_DATA_*`,
    the reference itself. They are *protected roots* for the guard.
 

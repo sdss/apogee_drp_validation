@@ -97,7 +97,8 @@ force: true
 
 Selections: `plans` (names, paths or `all` for the night), `stars` (APOGEE IDs; their earlier visits are
 seeded into the private DB and their apVisit files copied), `cals` (`{type: psf, id: 58190003}`),
-`inputs` (extra globs to copy from the reference).
+`inputs` (extra globs to copy from the reference), `seed_exposures` (MJDs whose `apogee_drp.exposure`
+rows are copied, read-only, into the private DB; e.g. `fpi` reads the night's exposures).
 
 Stages: `ap3d`, `ap2d`, `ap1dvisit`, `apred` (= `bin/apred`: ap3d+ap2d+ap1dvisit), `makecal`, `rv`,
 `summary`, `qa`, `daily` (`run_daily`). `force: true` (or `--force`) removes each stage's cache files in the

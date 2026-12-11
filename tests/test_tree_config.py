@@ -208,3 +208,18 @@ def test_add_cal_copies_prerequisites_not_products(tmp_path, ref):
     p = os.path.join(run, 'redux', cal + dep)
     assert os.path.isfile(p) and not os.path.islink(p)
     assert not os.path.exists(os.path.join(run, 'redux', cal, 'flat', 'apFlat-a-1.fits'))
+
+
+def test_seed_exposures_fetches_read_only_rows(tmp_path, monkeypatch):
+    from apogee_drp_validation import runner, db as dbmod
+    seen = {}
+    def fake(cfg, sql, params=None):
+        seen['sql'], seen['params'] = sql, params
+        return ['pk', 'num', 'mjd', 'observatory'], [(1, 58190009, 61381, 'apo')]
+    monkeypatch.setattr(dbmod, 'real_query', fake)
+    cfg = {'db': {'mode': 'private'}, 'selection': {'telescope': 'apo25m'}}
+    runner.seed_exposures(cfg, str(tmp_path), [61381], log=lambda m: None)
+    assert seen['sql'].lstrip().lower().startswith('select') and seen['params'] == [[61381], 'apo']
+    text = open(tmp_path / 'db' / 'seed' / 'exposure.csv').read().splitlines()
+    assert text == ['num,mjd,observatory', '58190009,61381,apo']      # pk dropped
+    assert 'exposure' in runner.SEED_TABLES

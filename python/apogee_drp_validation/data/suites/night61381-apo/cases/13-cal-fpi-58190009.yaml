@@ -8,4 +8,6 @@ stages: [makecal]
 selection:
   cals:
   - {type: fpi, id: '58190009'}
+  # dailyfpiwave reads the night's dither positions from apogee_drp.exposure
+  seed_exposures: [61381]
 expect: {}

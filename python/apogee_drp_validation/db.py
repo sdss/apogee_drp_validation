@@ -205,6 +205,13 @@ def fetch_star_visits(cfg, stars, mjd=None):
     return real_query(cfg, 'select * from apogee_drp.visit where ' + where, params)
 
 
+def fetch_exposures(cfg, mjds):
+    """apogee_drp.exposure rows of the given MJDs at the selection's observatory (read-only)."""
+    obs = str(cfg['selection']['telescope'])[:3].lower()
+    return real_query(cfg, 'select * from apogee_drp.exposure where mjd = any(%s) and observatory=%s order by num',
+                      [list(int(m) for m in mjds), obs])
+
+
 def write_csv(path, cols, rows, drop=('pk',)):
     keep = [i for i, c in enumerate(cols) if c not in drop]
     with open(path, 'w', newline='') as fh:
