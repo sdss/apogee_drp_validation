@@ -39,6 +39,43 @@ bin/apvalidate report  CONFIG          # RUN/report.md and RUN/report.html
 `RUN` is `<root>/<name>` from the config (`/scratch/general/nfs1/$USER/apval/<name>` with the Utah site).
 `source RUN/env.sh` gives a shell inside the sandbox (tree, guard and code under test on the path).
 
+## Test suites: hit go, check everything
+
+A suite is a fixed set of cases, one stage or calibration product each, with the results each case is
+expected to give. The packaged suite `night61381-apo` covers one APO night against production:
+
+| group | cases |
+|---|---|
+| nightly calibrations | psf 58190003, wave 58190004, dailywave 61381, fpi 58190009, flux 58190013, telluric 61381-53780015 |
+| visit stages, plate 28742 | ap3d, ap2d, ap1dvisit, apred (all three) |
+| rv | 9-visit cool star, 1-visit bright star, hot variable star, faint star |
+| master calibrations | detector, dark, flat, bpm, fiber, sparse, modelpsf, lsf, littrow, persist |
+
+```bash
+export APVAL_CODE=~/projects/apogee_drp_valtest          # checkout under test
+bin/apvalidate suite list                                 # cases, tags, declared expected failures
+bin/apvalidate suite run --tag smoke                      # one Slurm array (<= 4 nodes at once) + a report job
+bin/apvalidate suite run                                  # every case
+bin/apvalidate suite run --case cal-psf-58190003 --backend local
+bin/apvalidate suite report                               # re-evaluate finished runs -> suite_report.md/html
+```
+
+Each case's `expect` block says what should happen: task status, how many product files are compared,
+reference products the run may not produce, and **expected failures** (open bugs, accepted
+limitations), each with a bound and a reason. The suite report gives every case an outcome:
+PASS (as expected), XFAIL (fails only in the declared ways), XPASS (a declared failure no longer happens:
+update the case), FAIL (anything new or worse), ERROR (did not complete).
+
+`apvalidate suite baseline --write` records what the last runs did as the cases' expectations, keeping
+reasons already written; new expected failures get a `TODO` reason to fill in before committing. Known
+differences (`data/known_differences.yaml`) are different: intended Python/IDL differences, never a FAIL.
+
+A makecal case names only the product (`{type: psf, id: 58190003}`): its direct prerequisites and its
+files come from the checkout's own calibration dependency graph (`apogee_drp.apred.cal.dependencies`)
+and product registry, resolved against the reference. Prerequisites are copied in, the product is rebuilt.
+
+Write your own suite as a directory with `suite.yaml` and `cases/*.yaml` and pass its path.
+
 ## Configuration
 
 A run config names the selection and the stages; a site file (`site: utah.yaml`, or your own) holds
