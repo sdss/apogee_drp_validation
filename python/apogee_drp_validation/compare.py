@@ -381,6 +381,8 @@ def compare_table(ck, ext, r, t, key_cols=TABLE_KEYS, ignore=(), roots=None):
     key = None
     for k in key_cols:
         if k in rn and k in tn:
+            if np.ndim(r[rn[k]]) != 1 or np.ndim(t[tn[k]]) != 1:    # vector-valued column: not a key
+                continue
             kr = np.char.strip(np.asarray(r[rn[k]]).astype(str))
             if len(set(kr)) == len(kr):
                 key = k

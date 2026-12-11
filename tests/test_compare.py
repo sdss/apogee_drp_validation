@@ -187,6 +187,23 @@ def test_table_relative_diff_with_zero_reference(tmp_path):
     assert c['verdict'] == 'FAIL' and c['value'] < 1e4
 
 
+def test_table_vector_key_column_is_not_a_key(tmp_path):
+    """A key-named column holding an array per row (as in apStar) is skipped, not hashed."""
+    f, e, m = base()
+    def tab():
+        return fits.BinTableHDU.from_columns([
+            fits.Column(name='FILE', format='3K', array=np.arange(6).reshape(2, 3)),
+            fits.Column(name='APOGEE_ID', format='20A', array=np.array(['a', 'b'])),
+            fits.Column(name='SNR', format='E', array=np.array([1, 2], np.float32))]).data
+    r, t = tmp_path / 'r.fits', tmp_path / 't.fits'
+    write_product(str(r), f, e, m, table=tab())
+    write_product(str(t), f, e, m, table=tab())
+    res = cmp.compare_file(str(r), str(t), 'apStar-x.fits', badval=BAD)
+    tab_ = [h for h in res['hdus'] if h.get('kind') == 'table'][0]['table']
+    assert tab_['key'] == 'APOGEE_ID'
+    assert not [c for c in res['checks'] if c['verdict'] == 'FAIL']
+
+
 def test_header_cards_info_and_known(tmp_path):
     f, e, m = base()
     known = KnownDifferences([{'id': 'uri', 'card': 'URI', 'reason': 'x'}])
