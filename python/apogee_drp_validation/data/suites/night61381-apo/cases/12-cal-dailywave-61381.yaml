@@ -13,4 +13,53 @@ selection:
   inputs:
   - daily/cal/apogee-n/wave/apLines-581[6-9]????.fits
   - daily/cal/apogee-n/wave/apLines-582[0-2]????.fits
+  # ... and reads each arc's ap1D (the 48 arcs that have apLines in the reference)
+  - daily/exposures/apogee-n/61378/ap1D-?-58160004.fits
+  - daily/exposures/apogee-n/61378/ap1D-?-58160005.fits
+  - daily/exposures/apogee-n/61378/ap1D-?-58160006.fits
+  - daily/exposures/apogee-n/61378/ap1D-?-58160007.fits
+  - daily/exposures/apogee-n/61378/ap1D-?-58160017.fits
+  - daily/exposures/apogee-n/61378/ap1D-?-58160018.fits
+  - daily/exposures/apogee-n/61378/ap1D-?-58160019.fits
+  - daily/exposures/apogee-n/61378/ap1D-?-58160020.fits
+  - daily/exposures/apogee-n/61379/ap1D-?-58170004.fits
+  - daily/exposures/apogee-n/61379/ap1D-?-58170005.fits
+  - daily/exposures/apogee-n/61379/ap1D-?-58170006.fits
+  - daily/exposures/apogee-n/61379/ap1D-?-58170007.fits
+  - daily/exposures/apogee-n/61379/ap1D-?-58170017.fits
+  - daily/exposures/apogee-n/61379/ap1D-?-58170018.fits
+  - daily/exposures/apogee-n/61379/ap1D-?-58170019.fits
+  - daily/exposures/apogee-n/61379/ap1D-?-58170020.fits
+  - daily/exposures/apogee-n/61380/ap1D-?-58180004.fits
+  - daily/exposures/apogee-n/61380/ap1D-?-58180005.fits
+  - daily/exposures/apogee-n/61380/ap1D-?-58180006.fits
+  - daily/exposures/apogee-n/61380/ap1D-?-58180007.fits
+  - daily/exposures/apogee-n/61380/ap1D-?-58180017.fits
+  - daily/exposures/apogee-n/61380/ap1D-?-58180018.fits
+  - daily/exposures/apogee-n/61380/ap1D-?-58180019.fits
+  - daily/exposures/apogee-n/61380/ap1D-?-58180020.fits
+  - daily/exposures/apogee-n/61381/ap1D-?-58190004.fits
+  - daily/exposures/apogee-n/61381/ap1D-?-58190005.fits
+  - daily/exposures/apogee-n/61381/ap1D-?-58190006.fits
+  - daily/exposures/apogee-n/61381/ap1D-?-58190007.fits
+  - daily/exposures/apogee-n/61381/ap1D-?-58190070.fits
+  - daily/exposures/apogee-n/61381/ap1D-?-58190071.fits
+  - daily/exposures/apogee-n/61381/ap1D-?-58190072.fits
+  - daily/exposures/apogee-n/61381/ap1D-?-58190073.fits
+  - daily/exposures/apogee-n/61382/ap1D-?-58200004.fits
+  - daily/exposures/apogee-n/61382/ap1D-?-58200005.fits
+  - daily/exposures/apogee-n/61382/ap1D-?-58200006.fits
+  - daily/exposures/apogee-n/61382/ap1D-?-58200007.fits
+  - daily/exposures/apogee-n/61382/ap1D-?-58200083.fits
+  - daily/exposures/apogee-n/61382/ap1D-?-58200084.fits
+  - daily/exposures/apogee-n/61382/ap1D-?-58200085.fits
+  - daily/exposures/apogee-n/61382/ap1D-?-58200086.fits
+  - daily/exposures/apogee-n/61383/ap1D-?-58210004.fits
+  - daily/exposures/apogee-n/61383/ap1D-?-58210005.fits
+  - daily/exposures/apogee-n/61383/ap1D-?-58210006.fits
+  - daily/exposures/apogee-n/61383/ap1D-?-58210007.fits
+  - daily/exposures/apogee-n/61383/ap1D-?-58210079.fits
+  - daily/exposures/apogee-n/61383/ap1D-?-58210080.fits
+  - daily/exposures/apogee-n/61383/ap1D-?-58210081.fits
+  - daily/exposures/apogee-n/61383/ap1D-?-58210082.fits
 expect: {}

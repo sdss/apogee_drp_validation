@@ -68,6 +68,14 @@ def _rel(path, reference):
     return os.path.relpath(os.path.abspath(path), reference)
 
 
+def _ap2d_files(load, frame):
+    """The ap2D files of one exposure (all chips), as ApLoad names them."""
+    try:
+        return list(load.filename('2D', num=int(frame), chip=['a', 'b', 'c']).values())
+    except Exception:
+        return []
+
+
 def resolve(cfg, code, cals):
     """Resolve each selected calibration.
 
@@ -129,6 +137,8 @@ def resolve(cfg, code, cals):
                 except Exception as e:
                     raise CalGraphError('product_files(%s, %s) for a prerequisite of %s %s: %s' % (
                         d.caltype, d.name, ctype, cid, e))
+                if d.caltype == 'psf':            # extraction with this PSF also reads its frame's ap2D (psf.extractwing)
+                    dfiles = list(dfiles) + _ap2d_files(load, d.name)
                 rec['deps'].append({'type': d.caltype, 'id': str(d.name), 'why': why[d],
                                     'files': [_rel(f, ref) for f in dfiles if os.path.exists(f)],
                                     'missing': [_rel(f, ref) for f in dfiles if not os.path.exists(f)]})
