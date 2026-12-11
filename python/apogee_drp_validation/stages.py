@@ -42,6 +42,19 @@ class Context(object):
         self.force = bool(cfg.get('force'))
         self._stardirs = {}
         self.plans = self._load_plans()
+        self.calinfo = self._load_cals()
+
+    def _load_cals(self):
+        f = os.path.join(self.run, 'cals.json')
+        if not os.path.exists(f):
+            return {}
+        with open(f) as fh:
+            return {(str(r['type']), str(r['id'])): r for r in json.load(fh)}
+
+    def cal_record(self, c):
+        from .calgraph import ALIASES
+        t = ALIASES.get(str(c['type']), str(c['type']))
+        return self.calinfo.get((t, str(c['id'])))
 
     def _load_plans(self):
         f = os.path.join(self.run, 'plans.json')
@@ -305,6 +318,9 @@ class Makecal(Stage):
     products = ('cal',)
 
     def _globs(self, ctx, c):
+        rec = ctx.cal_record(c)
+        if rec and rec.get('products'):
+            return list(rec['products'])            # from the pipeline's own product registry
         cid = str(c['id'])
         if cid.isdigit() and len(cid) <= 8 and int(cid) >= 1000000:
             cid = '%08d' % int(cid)
@@ -314,15 +330,21 @@ class Makecal(Stage):
         return _rm(ctx, [os.path.join(ctx.tree, g) for g in self._globs(ctx, c)])
 
     def task(self, ctx, c):
+        rec = ctx.cal_record(c) or {}
+        ctype = rec.get('type', c['type'])
         cid = c['id']
         code = ('from apogee_drp.apred.cal.makecal import makecal\n'
                 'makecal(%r, %r, apred=%r, telescope=%r, unlock=True, verbose=True)\n'
                 'print("makecal completed successfully")\n' % (
-                    c['type'], int(cid) if str(cid).isdigit() else cid, ctx.apred, ctx.tel))
+                    ctype, int(cid) if str(cid).isdigit() else cid, ctx.apred, ctx.tel))
         return Task(self.name, self.unit_name(c), ctx.py(code), ctx.log(self.name, self.unit_name(c)), cwd=ctx.run)
 
     def product_globs(self, ctx, c):
         return self._globs(ctx, c)
+
+    def expected(self, ctx, c):
+        rec = ctx.cal_record(c)
+        return list(rec['products']) if rec and rec.get('products') else []
 
 
 def _slurm_dict(ctx):

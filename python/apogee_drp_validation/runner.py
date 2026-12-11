@@ -73,6 +73,10 @@ def setup(cfg, dry_run=False, log=_log):
             plans.append({'name': name, 'source': pf, 'path': tb.dest(pf), 'kind': kind})
         log('plans: %s' % ', '.join(p['name'] for p in plans))
 
+    cals = []
+    if cfg['selection'].get('cals'):
+        cals = resolve_cals(cfg, tb, log=log)
+
     stars = list(cfg['selection'].get('stars') or [])
     if stars:
         regen = cfg['selection'].get('mjd') if any(s in stages for s in ('apred', 'ap1dvisit', 'daily')) else None
@@ -92,6 +96,8 @@ def setup(cfg, dry_run=False, log=_log):
     tb.manifest.save()
     with open(os.path.join(run, 'plans.json'), 'w') as fh:
         json.dump(plans, fh, indent=1)
+    with open(os.path.join(run, 'cals.json'), 'w') as fh:
+        json.dump(cals, fh, indent=1)
 
     gcopy = treemod.install_guard_copy(run)
     treemod.write_shim(run, gcopy)
@@ -117,6 +123,28 @@ def setup(cfg, dry_run=False, log=_log):
         raise treemod.TreeError('symlinks found in the tree: %s' % links[:5])
     log('setup done: %s' % run)
     return run
+
+
+def resolve_cals(cfg, tb, log=_log):
+    """Resolve the selected calibrations with the code under test and queue their prerequisites."""
+    from . import calgraph
+    sel = cfg['selection']['cals']
+    try:
+        recs = calgraph.resolve(cfg, code_dir(cfg), sel)
+    except calgraph.CalGraphError as e:
+        if cfg['selection'].get('inputs'):
+            log('note: %s; using selection.inputs only' % e)
+            return [{'type': str(c['type']), 'id': str(c['id'])} for c in sel]
+        raise
+    regen = {p for r in recs for p in r['products']}
+    for r in recs:
+        n = tb.add_cal(r, regenerated=regen)
+        log('cal %s %s: %d product files (regenerated), %d prerequisite files from %s' % (
+            r['type'], r['id'], len(r['products']), n,
+            ', '.join('%s:%s' % (d['type'], d['id']) for d in r['deps']) or 'none'))
+        for p in r['missing_in_reference']:
+            log('  note: %s is not in the reference (nothing to compare it with)' % p)
+    return recs
 
 
 def seed_star_visits(cfg, run, stars, log=_log):

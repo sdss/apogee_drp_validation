@@ -1,0 +1,11 @@
+# Case of the night61381-apo suite. "expect" is written by `apvalidate suite baseline --write`;
+# review it and give every expected failure a reason.
+id: cal-flat-53550017
+title: Master flat
+tags: [cal, master-cal]
+order: 52
+stages: [makecal]
+selection:
+  cals:
+  - {type: flat, id: '53550017'}
+expect: {}

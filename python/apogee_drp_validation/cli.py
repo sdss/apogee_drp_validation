@@ -106,37 +106,62 @@ def cmd_diff(a):
 
 
 def cmd_submit(a):
-    """Submit `apvalidate all` (or the given subcommand) as one Slurm job under the configured policy."""
+    from . import batch
     cfg = _cfg(a)
-    s = cfg['exec']['slurm']
-    cfgmod.check_slurm_policy(s, nodes=s.get('nodes', 1))
     run = cfgmod.run_dir(cfg)
     os.makedirs(os.path.join(run, 'logs'), exist_ok=True)
     sub = a.subcommand or 'all'
     over = ' '.join('--set %s' % shlex.quote(o) for o in (a.set or []) + ['exec.backend=slurm'])
-    exe = os.path.abspath(sys.argv[0]) if os.path.basename(sys.argv[0]) == 'apvalidate' else 'apvalidate'
     stage = ' '.join('--stage %s' % x for x in (a.stage or []))
-    lines = ['#!/bin/bash',
-             '#SBATCH --account=%s' % s['account'], '#SBATCH --partition=%s' % s['partition'],
-             '#SBATCH --qos=%s' % s['qos'], '#SBATCH --nodes=%d' % int(s.get('nodes', 1)),
-             '#SBATCH --ntasks=%d' % int(s.get('ntasks', 8)), '#SBATCH --mem=%s' % s.get('mem', '48G'),
-             '#SBATCH --time=%s' % s.get('walltime', '24:00:00'), '#SBATCH --job-name=apval-%s' % cfg['name'][:20],
-             '#SBATCH --output=%s' % os.path.join(run, 'logs', 'slurm-%j.out')]
-    lines += list(cfg['site'].get('batch_setup') or [])
-    lines += ['export PYTHONPATH=%s:${PYTHONPATH:-}' % shlex.quote(os.path.dirname(os.path.dirname(
-        os.path.abspath(__file__))))]
-    lines += ['%s %s %s %s %s%s' % (exe, sub, shlex.quote(os.path.abspath(a.config)), over, stage,
+    lines = batch.header(cfg, 'apval-%s' % cfg['name'][:20], os.path.join(run, 'logs', 'slurm-%j.out'))
+    lines += ['%s %s %s %s %s%s' % (batch.apvalidate_exe(), sub, shlex.quote(os.path.abspath(a.config)), over, stage,
                                     ' --force' if a.force else '')]
-    path = os.path.join(run, 'submit_%s.sbatch' % time.strftime('%Y%m%d%H%M%S'))
-    with open(path, 'w') as fh:
-        fh.write('\n'.join(lines) + '\n')
+    path = batch.write(os.path.join(run, 'submit_%s.sbatch' % time.strftime('%Y%m%d%H%M%S')), lines)
     print(path)
     if a.dry_run:
         print(open(path).read())
         return 0
-    p = subprocess.run(['sbatch', path], stdout=subprocess.PIPE, universal_newlines=True)
-    print(p.stdout.strip())
-    return p.returncode
+    try:
+        print('submitted job %s' % batch.sbatch(path))
+    except RuntimeError as e:
+        print(e, file=sys.stderr)
+        return 1
+    return 0
+
+
+def cmd_suite(a):
+    from . import suite as sm
+    try:
+        s = sm.Suite(a.suite)
+        cases = s.select(a.tag, a.case, a.exclude_tag)
+        if not cases:
+            print('no cases selected', file=sys.stderr)
+            return 2
+        if a.action == 'list':
+            print('suite %s (%s): %d case(s); runs under %s' % (s.name, s.dir, len(cases), os.path.join(s.root, 'runs')))
+            for c in cases:
+                nf = len((c.get('expect') or {}).get('failures') or [])
+                print('  %-34s %-22s %-28s %s%s' % (c['id'], ','.join(c.get('stages', [])), ','.join(c['tags']),
+                                                   c.get('title', ''), ('  [%d expected failures]' % nf) if nf else ''))
+            return 0
+        if a.action == 'run':
+            backend = a.backend or (s.meta.get('backend') or 'slurm')
+            if backend == 'slurm':
+                sm.submit(s, cases, a.set, dry_run=a.dry_run)
+                return 0
+            out = sm.run_local(s, cases, a.set)
+        elif a.action == 'report':
+            out = sm.write_report(s, cases)
+        elif a.action == 'baseline':
+            sm.baseline(s, cases, write=a.write)
+            return 0
+        print('suite %s: %s %s' % (s.name, 'OK' if out['ok'] else 'FAIL',
+                                   ', '.join('%s %d' % kv for kv in sorted(out['counts'].items()))))
+        print('report: %s' % out['path'])
+        return 0 if out['ok'] else 1
+    except sm.SuiteError as e:
+        print('apvalidate suite: %s' % e, file=sys.stderr)
+        return 2
 
 
 def cmd_bundle(a):
@@ -195,6 +220,17 @@ def main(argv=None):
     x.add_argument('--subcommand', choices=['all', 'run', 'setup', 'compare'], default='all')
     x.add_argument('--dry-run', action='store_true')
     x.set_defaults(func=cmd_submit)
+    x = sp.add_parser('suite', help='run a test suite (cases with expected results) and report')
+    x.add_argument('action', choices=['list', 'run', 'report', 'baseline'])
+    x.add_argument('suite', nargs='?', default=None, help='suite directory or packaged name (default night61381-apo)')
+    x.add_argument('--tag', action='append', help='only cases with this tag (repeatable: any)')
+    x.add_argument('--exclude-tag', action='append', help='skip cases with this tag')
+    x.add_argument('--case', action='append', help='only this case id (repeatable)')
+    x.add_argument('--backend', choices=['local', 'slurm'], help='run: in this process, or one Slurm array')
+    x.add_argument('--set', action='append', metavar='KEY=VALUE', help='override a value in every case config')
+    x.add_argument('--dry-run', action='store_true', help='run --backend slurm: print the job scripts only')
+    x.add_argument('--write', action='store_true', help='baseline: also rewrite the expect blocks of the case files')
+    x.set_defaults(func=cmd_suite)
     x = common(sp.add_parser('bundle', help='pack a replay bundle'))
     x.add_argument('out')
     x.set_defaults(func=cmd_bundle)

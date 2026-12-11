@@ -287,6 +287,28 @@ class TreeBuilder(object):
                 self.log('  WARNING missing reference apVisit %s' % f)
         return n
 
+    # ----------------------------------------------------------------- cals (makecal)
+    def add_cal(self, rec, regenerated=()):
+        """Copy the direct prerequisites of one resolved calibration (see calgraph.resolve).
+
+        ``regenerated``: relative paths this run makes itself (other selected cals); not copied.
+        Returns the number of files added.
+        """
+        n = 0
+        regen = set(regenerated)
+        for d in rec.get('deps', []):
+            for rel in d.get('files', []):
+                if rel in regen:
+                    continue
+                src = os.path.join(self.ref, rel)
+                if SKIP_FILES.search(rel) or not os.path.isfile(src):
+                    continue
+                self.copies.append((src, os.path.join(self.tree, rel), 'cal prerequisite (%s)' % d['type']))
+                n += 1
+            for rel in d.get('missing', []):
+                self.log('  WARNING prerequisite %s %s: %s not in the reference' % (d['type'], d['id'], rel))
+        return n
+
     # ----------------------------------------------------------------- extra
     def add_globs(self, globs, kind='extra'):
         for g in globs:

@@ -1,0 +1,15 @@
+# Test suite: one APO night, every stage and calibration product it uses, against production.
+name: night61381-apo
+description: >-
+  One APO night (MJD 61381, FPS era) against the production daily reduction: every nightly
+  calibration product, each visit stage on plate 28742, four RV stars (many visits, one visit, a hot
+  variable star, a faint star) and the master calibrations the night uses. Not yet covered: summary
+  and QA (they need the night's visit and star rows seeded into the private DB).
+root: "${APVAL_ROOT:-/scratch/general/nfs1/${USER}/apval}/suite-night61381-apo"
+backend: slurm             # suite run default; --backend local runs the cases one after another here
+max_parallel: 4            # array throttle; never more than exec.slurm.max_nodes nodes at once
+slurm: {nodes: 1, ntasks: 8, mem: 64G, walltime: '24:00:00'}
+defaults:                  # merged under every case
+  site: utah.yaml
+  selection: {apred: daily, telescope: apo25m, mjd: 61381}
+  force: true

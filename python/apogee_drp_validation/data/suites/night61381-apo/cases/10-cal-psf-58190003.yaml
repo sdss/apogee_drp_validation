@@ -1,0 +1,11 @@
+# Case of the night61381-apo suite. "expect" is written by `apvalidate suite baseline --write`;
+# review it and give every expected failure a reason.
+id: cal-psf-58190003
+title: Nightly PSF and trace from the dome flat (apPSF, apEPSF, apETrace)
+tags: [cal, nightly-cal, smoke]
+order: 10
+stages: [makecal]
+selection:
+  cals:
+  - {type: psf, id: '58190003'}
+expect: {}

@@ -191,3 +191,20 @@ def test_stage_order_and_unknown():
     assert stmod.ordered(['rv', 'apred', 'daily']) == ['daily', 'apred', 'rv']
     with pytest.raises(ValueError):
         stmod.ordered(['nope'])
+
+
+def test_add_cal_copies_prerequisites_not_products(tmp_path, ref):
+    cfg = make_cfg(tmp_path, ref, stages='[makecal]')
+    run = treemod.prepare_run_dir(cfg)
+    tb = treemod.TreeBuilder(cfg, run, log=lambda m: None)
+    cal = 'daily/cal/apogee-n/'
+    dep = [f for f in CALFILES if f.startswith('dark/')][0]
+    rec = {'type': 'flat', 'id': '1', 'products': [cal + 'flat/apFlat-a-1.fits'], 'missing_in_reference': [],
+           'deps': [{'type': 'dark', 'id': '2', 'files': [cal + dep], 'missing': []},
+                    {'type': 'flat', 'id': '9', 'files': [cal + 'flat/apFlat-a-1.fits'], 'missing': []}]}
+    n = tb.add_cal(rec, regenerated={cal + 'flat/apFlat-a-1.fits'})
+    assert n == 1                                   # the regenerated product is never copied in
+    tb.execute()
+    p = os.path.join(run, 'redux', cal + dep)
+    assert os.path.isfile(p) and not os.path.islink(p)
+    assert not os.path.exists(os.path.join(run, 'redux', cal, 'flat', 'apFlat-a-1.fits'))
