@@ -115,6 +115,14 @@ def resolve(cfg, code, cals):
                         why[v] = 'valid on MJD %d' % mjd
             except Exception as e:                # private resolver API changed: direct prerequisites only
                 rec['note'] = 'masters valid on the MJD not added (%s: %s)' % (type(e).__name__, e)
+            # extraction with a model PSF also reads the PSF/trace it was built from (apPSF/apEPSF)
+            for m in [d for d in why if d.caltype == 'modelpsf']:
+                try:
+                    for d in resolver.direct_dependencies(m):
+                        if d != node and d not in why:
+                            why[d] = 'used with modelpsf %s' % m.name
+                except Exception as e:
+                    raise CalGraphError('dependencies of modelpsf %s: %s: %s' % (m.name, type(e).__name__, e))
             for d in sorted(why):
                 try:
                     dfiles = load.product_files(d.caltype, d.name)

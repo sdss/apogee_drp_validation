@@ -8,4 +8,7 @@ stages: [makecal]
 selection:
   cals:
   - {type: dark, id: '53540002'}
+# three 100x2048x2048 ramps per file pair: compare them one at a time to stay within 64 GB
+compare:
+  workers: 1
 expect: {}

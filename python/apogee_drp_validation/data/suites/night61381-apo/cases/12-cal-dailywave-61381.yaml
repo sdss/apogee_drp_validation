@@ -8,4 +8,9 @@ stages: [makecal]
 selection:
   cals:
   - {type: dailywave, id: '61381'}
+  # dailywave refits the line lists of every arc from MJD 61378-61384 (frames 5816xxxx-5822xxxx);
+  # they are apLines products of the per-exposure wave step, not graph prerequisites
+  inputs:
+  - daily/cal/apogee-n/wave/apLines-581[6-9]????.fits
+  - daily/cal/apogee-n/wave/apLines-582[0-2]????.fits
 expect: {}
