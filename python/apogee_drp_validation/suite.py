@@ -336,6 +336,11 @@ def evaluate(suite, case):
             res['unexpected'].append(rec)
         res['xfail'] = {k: v for k, v in hits.items() if v}
         res['stale'] = [k for k, v in hits.items() if not v]
+    if want != 'ok':                              # a declared task failure is an expected failure too
+        if bad:
+            res['xfail']['tasks'] = len(bad)
+        else:
+            res['stale'].append('tasks')
     if res['unexpected']:
         res['outcome'] = 'FAIL'
     elif res['stale']:
@@ -457,6 +462,10 @@ def observed_expect(suite, case, previous=None):
     prev = {e['id']: e for e in (previous or {}).get('failures') or []}
     last = stages['runs'][-1]
     out = {'tasks': 'ok' if all(t['status'] == 'ok' for t in last['tasks']) else 'failed'}
+    if out['tasks'] != 'ok':
+        old = str((previous or {}).get('tasks_reason') or '')
+        out['tasks_reason'] = old if old and not old.startswith('TODO') else \
+            'TODO explain the task failure (baseline %s)' % time.strftime('%Y-%m-%d')
     if not cmp:
         out['compare'] = False
         return out

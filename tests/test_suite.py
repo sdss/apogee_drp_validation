@@ -158,6 +158,21 @@ def test_baseline_round_trip_keeps_reasons(tmp_path):
     assert sm.Suite(s.dir).cases[0]['expect']['failures'][0]['reason'] == 'dither combine drops BADPIX'
 
 
+def test_baseline_task_failure_keeps_its_reason(tmp_path):
+    s = make_suite(tmp_path, {})
+    make_run(s, tasks_ok=False)
+    sm.baseline(s, s.cases, write=True, log=lambda m: None)
+    exp = sm.Suite(s.dir).cases[0]['expect']
+    assert exp['tasks'] == 'failed' and exp['tasks_reason'].startswith('TODO')
+    assert sm.evaluate(sm.Suite(s.dir), sm.Suite(s.dir).cases[0])['outcome'] == 'XFAIL'
+    path = s.case_files['a']
+    d = yaml.safe_load(open(path))
+    d['expect']['tasks_reason'] = 'rv.py visitcomb divides the string NaN'
+    yaml.safe_dump(d, open(path, 'w'), sort_keys=False)
+    sm.baseline(sm.Suite(s.dir), sm.Suite(s.dir).cases, write=True, log=lambda m: None)
+    assert sm.Suite(s.dir).cases[0]['expect']['tasks_reason'] == 'rv.py visitcomb divides the string NaN'
+
+
 def test_retire_run_only_touches_harness_runs(tmp_path):
     s = make_suite(tmp_path, {})
     run = make_run(s)
