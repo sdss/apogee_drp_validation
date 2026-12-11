@@ -168,6 +168,7 @@ def test_stage_tasks_and_force(tmp_path, ref):
     tb.execute()
     json.dump(plans, open(os.path.join(run, 'plans.json'), 'w'))
     ctx = stmod.Context(cfg, run)
+    ctx._stardirs['2M00000000+0000000'] = 'daily/stars/apo25m/0/0'   # independent of apload being importable
     # a cached doppler pickle and an apVisitSum in the test tree must be removed by --force
     sd = os.path.join(run, 'redux', 'daily', 'stars', 'apo25m', '0', '0')
     os.makedirs(sd)
