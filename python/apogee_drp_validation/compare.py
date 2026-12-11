@@ -430,7 +430,12 @@ def compare_table(ck, ext, r, t, key_cols=TABLE_KEYS, ignore=(), roots=None):
         both = fa & fb
         d = np.abs(b[both] - a[both])
         nd = int(np.sum(d > 0)) + int(np.sum(fa != fb))
-        rel = d / np.maximum(np.abs(a[both]), 1e-30)
+        # relative to the value, floored at 1e-3 of the column's typical (median nonzero) size, so a column
+        # whose reference is 0 gives a readable ratio instead of d/1e-30
+        aa = np.abs(a[both])
+        nz = aa[aa > 0]
+        floor = 1e-3 * float(np.median(nz)) if nz.size else 1.0
+        rel = d / np.maximum(aa, max(floor, 1e-30))
         col = {'n': int(a.size), 'n_differ': nd, 'nan_mismatch': int(np.sum(fa != fb)),
                'absdiff_p50': _pct(d, [50])[0], 'absdiff_p99': _pct(d, [99])[0],
                'absdiff_max': float(d.max()) if d.size else None, 'rel_p99': _pct(rel, [99])[0],

@@ -314,6 +314,10 @@ class TreeBuilder(object):
             raise TreeError('refusing: inputs need %.1f GB > site.max_copy_gb %.1f' % (need / 1e9, maxgb))
         if self.dry:
             return
+        # directories production has and the pipeline assumes exist (ap2d's writelog does not create log/)
+        apred = (self.cfg.get('selection') or {}).get('apred') or 'daily'
+        for d in ('log', os.path.join('log', 'apo'), os.path.join('log', 'lco')):
+            os.makedirs(os.path.join(self.tree, apred, d), exist_ok=True)
         for dst, (src, kind) in sorted(uniq.items()):
             if not os.path.realpath(dst).startswith(os.path.realpath(self.tree) + os.sep):
                 raise TreeError('destination outside the tree: %s' % dst)

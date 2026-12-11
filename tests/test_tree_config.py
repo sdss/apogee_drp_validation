@@ -119,6 +119,7 @@ def test_tree_copies_plan_inputs(tmp_path, ref):
         assert os.path.isfile(p) and not os.path.islink(p), f
     for f in NOT_WANTED:
         assert not os.path.exists(os.path.join(calroot, f)), f
+    assert os.path.isdir(os.path.join(run, 'redux', 'daily', 'log'))     # ap2d's writelog needs it
     # apred regenerates ap1D: nothing copied from exposures
     assert not os.path.exists(os.path.join(run, 'redux', 'daily', 'exposures'))
     plan = os.path.join(run, 'redux', 'daily', 'visit', 'apo25m', '100456', '28742', '61381', 'apPlan-28742-61381.yaml')

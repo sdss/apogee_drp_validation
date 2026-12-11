@@ -172,6 +172,21 @@ def test_table_rows_and_missing_keys(tmp_path):
     assert {'table_rows', 'table_keys'} <= fails
 
 
+def test_table_relative_diff_with_zero_reference(tmp_path):
+    """A column whose reference value is 0 gives a finite, readable relative difference (still a FAIL)."""
+    f, e, m = base()
+    def tab(v):
+        return fits.BinTableHDU.from_columns([
+            fits.Column(name='APOGEE_ID', format='20A', array=np.array(['a', 'b', 'c', 'd'])),
+            fits.Column(name='BESTMOD', format='E', array=np.array(v, np.float32))]).data
+    r, t = tmp_path / 'r.fits', tmp_path / 't.fits'
+    write_product(str(r), f, e, m, table=tab([0, 4, 5, 6]))
+    write_product(str(t), f, e, m, table=tab([2, 4, 5, 6]))
+    res = cmp.compare_file(str(r), str(t), 'apTellstar-1-2.fits', badval=BAD)
+    c = [x for x in res['checks'] if x.get('column') == 'BESTMOD'][0]
+    assert c['verdict'] == 'FAIL' and c['value'] < 1e4
+
+
 def test_header_cards_info_and_known(tmp_path):
     f, e, m = base()
     known = KnownDifferences([{'id': 'uri', 'card': 'URI', 'reason': 'x'}])
