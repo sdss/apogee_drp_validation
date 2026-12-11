@@ -1,0 +1,16 @@
+# A laptop or any machine without the SDSS database: copy a reference subtree (e.g. with
+# `apvalidate bundle` on Utah) and raw data, point these at them, and replay the recorded DB reads.
+site:
+  reference: "${APVAL_REFERENCE}"       # a local APOGEE_REDUX-style copy of the reference products
+  raw:
+    apo: "${APOGEE_DATA_N:-/nonexistent/apo}"
+    lco: "${APOGEE_DATA_S:-/nonexistent/lco}"
+  protected: []
+  setup: []
+  max_copy_gb: 20
+db:
+  mode: replay                          # needs postgres binaries (brew/conda); 'stub' needs none
+  seed_dir: "${APVAL_SEED_DIR:-}"
+exec:
+  backend: local
+  workers: 4

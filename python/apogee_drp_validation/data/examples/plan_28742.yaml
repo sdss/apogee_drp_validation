@@ -1,0 +1,11 @@
+# Re-run one plan (ap3d + ap2d + ap1dvisit via bin/apred) and compare with production.
+name: plan28742-61381
+root: "${APVAL_ROOT:-/scratch/general/nfs1/${USER}/apval}"
+site: utah.yaml
+selection:
+  apred: daily
+  telescope: apo25m
+  mjd: 61381
+  plans: [apPlan-28742-61381]
+stages: [apred]
+force: true

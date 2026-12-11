@@ -1,0 +1,55 @@
+# Known, intended differences between the Python DRP and production IDL products.
+# Source: the night-61381 validation (REPORT.md, 2026-12-08..10). Each entry needs an id and a reason;
+# a bound turns "any difference" into "differences up to this size" (beyond it, still a FAIL).
+
+- id: chipfit-idl-rejection
+  product: "apVisitSum-*"
+  column: CHIPFIT
+  bound: {max: 0.006}
+  reason: >-
+    IDL's chip-offset rejection loop applies indices into the gd subset to the full array
+    (xshiftarr[bd]), so it rejects the wrong points; Python does the intended fit (<= 0.006 px).
+
+- id: uri-truncation
+  product: "apVisit*"
+  card: URI
+  reason: IDL writes m/apogee/... (truncated by the MWM_ROOT length); Python writes the path relative to MWM_ROOT.
+
+- id: uri-truncation-column
+  product: "apVisit*"
+  column: URI
+  reason: Same URI truncation, in the visit table rows.
+
+- id: glactc-constants
+  product: "apVisit*"
+  column: "GL[OA][NT]"
+  bound: {max: 0.0002}
+  reason: GLON/GLAT differ by ~0.5 arcsec (GLACTC constants in IDL vs astropy).
+
+- id: glactc-constants-card
+  product: "apVisit*"
+  card: "GL[OA][NT]"
+  reason: GLON/GLAT header cards, same GLACTC constant difference.
+
+- id: telluric-oversampling
+  product: "apTelluric-*"
+  check: "*"
+  reason: >-
+    Python convolves the telluric models at 0.1 px (compute_oversample=10); IDL samples every 0.5 px,
+    an error of ~0.5-0.9% median, 2.5-4.4% p99 of line depth in production itself. Compare in
+    wavelength space instead.
+
+- id: apdiagnostic-precision-cards
+  card: [GAIN, RDNOISE, JD-MID, UT-MID, BUNIT]
+  reason: Float32/extra-precision header values and BUNIT strings differ cosmetically (ap3d stage 1 report).
+
+- id: v-apred-git-version
+  card: "V_APRED*"
+  reason: Code version string differs by construction.
+
+- id: dead-fibers-75-225-flux
+  product: "apFlux-*"
+  check: "*"
+  reason: >-
+    IDL apmkfluxcal interpolates dead fibers 75/225 including the fiber itself (throughput ~0.5);
+    Python excludes it (~1.0), the intended result.

@@ -1,0 +1,22 @@
+# Utah CHPC (notchpeak). Load the apogee_drp module first: it sets APOGEE_REDUX, APOGEE_DATA_N/S, ...
+site:
+  reference: "${APOGEE_REDUX}"
+  raw:
+    apo: "${APOGEE_DATA_N}"
+    lco: "${APOGEE_DATA_S}"
+  protected:
+    - "${APOGEE_DRP_DIR}"
+    - "${SDSSCORE_DIR}"
+    - "${PLATELIST_DIR:-/nonexistent}"
+    - "${MWM_ROOT}/apogee/spectro/redux"
+  setup: []          # tasks inherit the harness's environment (no module load per task)
+  batch_setup: ['source /etc/profile.d/modules.sh 2>/dev/null || true', 'module load apogee_drp/daily >/dev/null 2>&1']
+  max_copy_gb: 60
+db:
+  mode: private
+  real_host: pipelines.sdss.org
+exec:
+  backend: local
+  workers: 8
+  slurm: {account: sdss-np, partition: sdss-np, qos: sdss-np, nodes: 1, ntasks: 8, mem: 48G, max_nodes: 4,
+          forbid: [fast]}

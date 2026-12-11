@@ -1,0 +1,15 @@
+# The whole daily reduction of a night (run_daily: ap3d, makecal, plans, apred, rv, summary, QA),
+# Slurm task lists run locally inside one allocation. Master cals must be supplied as inputs.
+name: daily-61381
+root: "${APVAL_ROOT:-/scratch/general/nfs1/${USER}/apval}"
+site: utah.yaml
+selection:
+  apred: daily
+  telescope: apo25m
+  mjd: 61381
+  inputs: []          # globs (relative to the reference) of master cals to copy, e.g. daily/cal/apogee-n/dark/*53540002*
+stages: [daily]
+force: true
+exec:
+  workers: 16
+  slurm: {nodes: 1, ntasks: 16, mem: 96G, walltime: '36:00:00'}

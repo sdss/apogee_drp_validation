@@ -1,0 +1,56 @@
+# Packaged defaults for apvalidate. A run config is merged on top of this.
+name: ''
+root: ${APVAL_ROOT:-${HOME}/apval}
+site:
+  reference: ''               # read-only reference APOGEE_REDUX (inputs + comparison)
+  raw: {}                     # {apo: ..., lco: ...} raw data roots (read only)
+  protected: []               # extra read-only roots for the write guard
+  code: "${APVAL_CODE:-${APOGEE_DRP_DIR:-}}"   # apogee_drp checkout under test (required)
+  setup: []                   # shell lines run before every task (the sandbox env is re-applied after them)
+  batch_setup: []             # shell lines at the top of `apvalidate submit` job scripts (module loads)
+  env: {}                     # extra env vars for pipeline processes
+  max_copy_gb: 60
+db:
+  mode: private               # private | replay | stub
+  real_host: pipelines.sdss.org
+  real_port: 5432
+  real_dbname: sdss5db
+  real_user: ''
+  pg_bin: ''                  # directory with initdb/pg_ctl/psql ('' = from PATH)
+  port: 0                     # 0 = pick a free port
+  schema_file: ''             # '' = packaged data/apogee_drp_schema.sql
+  dbname: sdss5db
+  ingest: true                # let ap1dvisit/rv write their rows (into the private DB)
+exec:
+  backend: local              # local | slurm
+  workers: 4
+  timeout: 0                  # per task, seconds (0 = none)
+  slurm:
+    account: sdss-np
+    partition: sdss-np
+    qos: sdss
+    nodes: 1
+    ntasks: 8
+    mem: 48G
+    max_nodes: 4
+    walltime: '24:00:00'
+    forbid: [fast]            # any account/partition/qos containing these is refused
+selection:
+  apred: daily
+  telescope: apo25m
+  mjd: null
+  plans: []                   # plan names (apPlan-28742-61381), paths, or 'all'
+  cals: []                    # [{type: psf, id: 58190003}, ...]
+  stars: []
+  exposures: []
+stages: []
+force: false
+apred_flag: '111'             # bin/apred --flag for the apred stage (ap3d, ap2d, ap1dvisit)
+compare:
+  enabled: true
+  products: []                # extra globs (relative to the redux root) to compare
+  known_differences: [default]   # 'default' = packaged data/known_differences.yaml
+  thresholds: {}
+  ignore_cards: []
+  max_files: 0                # 0 = no limit
+  workers: 4
