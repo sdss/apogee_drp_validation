@@ -277,11 +277,17 @@ def run_stages(cfg, stages=None, log=_log):
         entry['end'] = time.time()
         entry['created'] = created_files(os.path.join(run, 'redux'), t_start)
         after = {'files': prodwatch.snapshot_files(wfiles, wdirs), 'db': prodwatch.snapshot_db(cfg, ctx)}
-        changes = prodwatch.diff(before, after)
+        changes = prodwatch.attribute(
+            prodwatch.diff(before, after), t_start, entry['end'],
+            run_names=list(entry['created']) + sources, run_globs=globs)
         entry['prodwatch'] = {'n_files': len(wfiles), 'n_dirs': len(wdirs), 'changes': changes,
                               'db_before': before['db'], 'db_after': after['db']}
-        if changes:
-            log('PRODUCTION WATCH: %d CHANGE(S) in the reference! See stages.json' % len(changes))
+        sus = [c for c in changes if c.get('attribution') == 'suspect']
+        if sus:
+            log('PRODUCTION WATCH: %d CHANGE(S) in the reference that may be this run\'s! See stages.json' % len(sus))
+        elif changes:
+            log('production watch: %d change(s) in the reference by other processes (none to files this run '
+                'reads or makes)' % len(changes))
         else:
             log('production watch: no changes')
         record['runs'].append(entry)

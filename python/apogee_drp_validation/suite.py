@@ -306,7 +306,7 @@ def evaluate(suite, case):
         res['unexpected'].append({'kind': 'task', 'note': 'tasks: expected %s, got %s' % (want, res['tasks'])})
     _, sstatus = report.safety_section(run, stages)
     res['safety'] = sstatus
-    if sstatus != 'OK':
+    if sstatus not in ('OK', 'WARN'):          # WARN: production changed by others during the run (reported)
         res['unexpected'].append({'kind': 'safety', 'note': 'safety status %s' % sstatus})
     if exp.get('compare', True):
         if not cmp:

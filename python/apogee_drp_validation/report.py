@@ -70,12 +70,21 @@ def safety_section(run, stages):
     last = (stages or {}).get('runs', [])
     pw = [r.get('prodwatch', {}) for r in last]
     changes = [c for p in pw for c in p.get('changes', [])]
+    suspect = [c for c in changes if c.get('attribution', 'suspect') == 'suspect']
+    other = [c for c in changes if c not in suspect]
     status = 'OK'
     problems = []
-    if changes:
+    if suspect:
         status = 'FAIL'
-        problems.append('%d change(s) to reference/production files or rows' % len(changes))
+        problems.append('%d change(s) to reference/production files or rows that may be this run\'s' % len(suspect))
+    if other:
+        if status == 'OK':
+            status = 'WARN'
+        problems.append('%d production director%s changed by other processes during the run (no file this run '
+                        'reads or makes)' % (len(other), 'y' if len(other) == 1 else 'ies'))
     if guard.get('DENY'):
+        if status == 'WARN':
+            status = 'FAIL'                  # something did try to write: don't call outside changes harmless
         problems.append('%d write/command(s) denied by the guard (the pipeline tried; nothing was written)'
                         % guard['DENY'])
     if guard.get('PATCH-FAILED'):
@@ -105,8 +114,16 @@ def safety_section(run, stages):
     out.append('')
     out.append('**Safety status: %s**%s' % (status, (': ' + '; '.join(problems)) if problems else ''))
     if changes:
-        out += ['', '```'] + ['%s %s: %s -> %s' % (c['kind'], c['path'], c['before'], c['after'])
-                              for c in changes[:30]] + ['```']
+        lines = []
+        for c in changes[:30]:
+            lines.append('%s %s %s: %s -> %s' % (c.get('attribution', 'suspect').upper(), c['kind'], c['path'],
+                                                  c['before'], c['after']))
+            if c.get('modified') is not None:
+                lines.append('    modified during the run: %d file(s)%s' % (
+                    c.get('n_modified', 0), (': ' + ', '.join(c['modified'][:8])) if c['modified'] else ''))
+            if c.get('matches_run'):
+                lines.append('    same name as this run\'s files: ' + ', '.join(c['matches_run'][:8]))
+        out += ['', '```'] + lines + ['```']
     den = _lines(os.path.join(logs, 'guard.log'), ('DENY',))
     if den:
         out += ['', 'Denied by the guard (first %d):' % len(den), '', '```'] + den + ['```']

@@ -103,6 +103,45 @@ def diff(before, after):
     return changes
 
 
+def attribute(changes, t_start, t_end, run_names=(), run_globs=(), slack=120):
+    """Say, for each change, whether it can be this run's doing.
+
+    A changed directory is opened up: the files in it modified during the run (``modified``). The change is
+    ``external`` when none of them has the name of a file this run read or created or matches one of its
+    product patterns (production's own processing of other data during a long run), ``touched`` when no
+    file in it was modified at all (an entry created and removed again, e.g. a lock file), and ``suspect``
+    otherwise. Changes to watched files the run reads and to the selection's DB rows stay ``suspect``.
+    """
+    import fnmatch
+    names = {os.path.basename(n) for n in run_names if n}
+    pats = [os.path.basename(g) for g in run_globs if g]
+    for c in changes:
+        if c['kind'] != 'dir' or not c.get('after'):
+            c['attribution'] = 'suspect'
+            continue
+        mod = []
+        try:
+            for f in os.listdir(c['path']):
+                try:
+                    m = os.stat(os.path.join(c['path'], f)).st_mtime
+                except OSError:
+                    continue
+                if t_start - slack <= m <= t_end + slack:
+                    mod.append(f)
+        except OSError:
+            c['attribution'] = 'suspect'
+            continue
+        c['modified'] = sorted(mod)[:50]
+        c['n_modified'] = len(mod)
+        ours = [f for f in mod if f in names or any(fnmatch.fnmatch(f, p) for p in pats)]
+        if ours:
+            c['attribution'] = 'suspect'
+            c['matches_run'] = ours[:20]
+        else:
+            c['attribution'] = 'external' if mod else 'touched'
+    return changes
+
+
 def save(path, obj):
     with open(path, 'w') as fh:
         json.dump(obj, fh, indent=1)
