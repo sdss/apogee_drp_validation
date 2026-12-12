@@ -310,7 +310,7 @@ def main(argv=None):
     x.add_argument('--name', default='utah-daily', help='capture: lock name')
     x.add_argument('--out', help='capture: write the lock here (default: the packaged environments/ dir)')
     x.add_argument('--code', help='capture: checkout to scan; install: use this checkout instead of cloning')
-    x.add_argument('--code-ref', help='install: apogee_drp branch/tag/commit to clone (default: the lock\'s branch)')
+    x.add_argument('--code-ref', help='install: apogee_drp branch/tag/commit to clone (default: the lock\'s commit)')
     x.add_argument('--prefix', help='install: directory for env/, src/, activate.sh, site.yaml')
     x.add_argument('--conda', help='install: conda/mamba/micromamba executable (default: found on PATH, else bootstrapped)')
     x.add_argument('--no-bootstrap', action='store_true', help='install: never download micromamba')

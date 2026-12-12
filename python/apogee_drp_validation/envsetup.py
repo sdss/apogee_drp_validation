@@ -442,7 +442,8 @@ def install(lock, prefix, code=None, code_ref=None, conda=None, bootstrap=True, 
     else:
         c = lock.get('code') or {}
         code = os.path.join(srcdir, 'apogee_drp')
-        _clone(c.get('url') or 'https://github.com/sdss/apogee_drp.git', code_ref or c.get('branch') or 'daily',
+        # the recorded commit (a local branch name at the capture site need not exist on GitHub)
+        _clone(c.get('url') or 'https://github.com/sdss/apogee_drp.git', code_ref or c.get('commit') or 'daily',
                code, log=log)
     summary['code'] = code
 
