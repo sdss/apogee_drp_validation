@@ -103,3 +103,25 @@ def test_doctor_reports_missing_imports_tools_and_paths(tmp_path):
     assert 'FAIL  tool no_such_tool_xyz' in text and 'WARN  tool idl_xyz' in text and 'OK    tool sh' in text
     assert 'FAIL  code' in text and 'OK    reference' in text and 'APVAL_TEST_UNSET_VAR' in text
     assert 'NOT READY: 3 blocking' in text
+
+
+def test_missing_import_used_only_outside_stages_is_a_warning(tmp_path):
+    assert es.is_stage_module('python/apogee_drp/apred/rv.py')
+    assert not es.is_stage_module('python/apogee_drp/plan/runapogee.py')
+    assert not es.is_stage_module('python/apogee_drp/apred/apquick_utah.py')
+    lock = {'python': '%d.%d.%d' % sys.version_info[:3], 'envvars': [], 'tools': {},
+            'packages': [],
+            'git': [{'name': 'slurm', 'describe': 'x', 'modules': ['not_real_slurm_xyz'],
+                     'used_by': {'not_real_slurm_xyz': ['python/apogee_drp/plan/runapogee.py']}},
+                    {'name': 'dop', 'describe': 'x', 'modules': ['not_real_doppler_xyz'],
+                     'used_by': {'not_real_doppler_xyz': ['python/apogee_drp/apred/rv.py']}}]}
+    cfg = {'site': {'reference': str(tmp_path), 'code': str(tmp_path), 'raw': {}, 'setup': []},
+           'db': {'mode': 'stub'}, 'root': str(tmp_path)}
+    ok, rows = es.doctor(cfg, lock)
+    text = '\n'.join(rows)
+    assert 'WARN  import not_real_slurm_xyz' in text and 'runapogee.py' in text
+    assert 'FAIL  import not_real_doppler_xyz' in text and 'NOT READY: 1 blocking' in text
+
+
+def test_ssh_url():
+    assert es.ssh_url('https://github.com/sdss/slurm.git') == 'git@github.com:sdss/slurm.git'

@@ -81,7 +81,8 @@ def _stdlib():
 def scan_code(code):
     """Third-party top-level imports and environment-variable names used by a checkout.
 
-    Returns ``(imports, envvars)``: ``imports`` maps a module name to the number of files importing it.
+    Returns ``(imports, envvars)``: ``imports`` maps a module name to the files (relative to the checkout)
+    that import it.
     """
     std = _stdlib()
     imports, envvars = {}, set()
@@ -109,7 +110,7 @@ def scan_code(code):
                 for m in seen:
                     if m in std or m in ('apogee_drp', '__future__'):
                         continue
-                    imports[m] = imports.get(m, 0) + 1
+                    imports.setdefault(m, []).append(os.path.relpath(p, code))
     return imports, sorted(envvars)
 
 
@@ -237,6 +238,8 @@ def capture(code, name=None):
                                        'describe': _git(root, 'describe', '--tags', '--always'),
                                        'python_dir': None, 'modules': []})
             g['modules'].append(mod)
+            if mod in imports:
+                g.setdefault('used_by', {})[mod] = sorted(imports[mod])[:8]
             if mod in transitive:
                 g.setdefault('transitive', []).append(mod)
             rel = os.path.relpath(origin, root).split(os.sep)
@@ -251,6 +254,8 @@ def capture(code, name=None):
             ver = getattr(m, '__version__', None)
         e = pkgs.setdefault(dist, {'dist': dist, 'version': ver, 'modules': []})
         e['modules'].append(mod)
+        if mod in imports:
+            e.setdefault('used_by', {})[mod] = sorted(imports[mod])[:8]
         if mod in transitive:
             e['transitive'] = True if e.get('transitive', True) else False
         else:
@@ -419,7 +424,11 @@ def install(lock, prefix, code=None, code_ref=None, conda=None, bootstrap=True, 
         if not g.get('url'):
             summary['skipped'].append('%s (no git URL recorded)' % g['name'])
             continue
-        _clone(g['url'], g.get('commit'), dest, log=log)
+        try:
+            _clone(g['url'], g.get('commit'), dest, log=log)
+        except EnvError as e:
+            summary['skipped'].append('%s (%s)' % (g['name'], e))
+            continue
         if os.path.isdir(os.path.join(dest, 'python')):
             pypaths.append(os.path.join(dest, 'python'))
         else:
@@ -453,9 +462,24 @@ def install(lock, prefix, code=None, code_ref=None, conda=None, bootstrap=True, 
     return summary
 
 
+def ssh_url(url):
+    """https://github.com/org/repo -> git@github.com:org/repo (for repositories that need an account)."""
+    m = re.match(r'^https://([^/]+)/(.+)$', url or '')
+    return 'git@%s:%s' % (m.group(1), m.group(2)) if m else url
+
+
 def _clone(url, ref, dest, log=_log):
+    """Clone anonymously over https; if that is refused (a private repository), over ssh with your key."""
     if not os.path.isdir(os.path.join(dest, '.git')):
-        _run(['git', 'clone', '--quiet', url, dest], log=log)
+        env = dict(os.environ, GIT_TERMINAL_PROMPT='0')
+        if _run(['git', 'clone', '--quiet', url, dest], log=log, check=False, env=env) != 0:
+            shutil.rmtree(dest, ignore_errors=True)
+            alt = ssh_url(url)
+            if alt == url or _run(['git', 'clone', '--quiet', alt, dest], log=log, check=False,
+                                  env=dict(env, GIT_SSH_COMMAND='ssh -o BatchMode=yes')) != 0:
+                shutil.rmtree(dest, ignore_errors=True)
+                raise EnvError('cannot clone %s (private repository? needs a GitHub account with access, '
+                               'and an ssh key for %s)' % (url, alt))
     if ref:
         if _run(['git', '-C', dest, 'checkout', '--quiet', ref], log=log, check=False) != 0:
             _run(['git', '-C', dest, 'fetch', '--quiet', 'origin', ref], log=log)
@@ -531,15 +555,23 @@ def write_site(prefix, code, activate, values):
 
 # ------------------------------------------------------------------------------------------- doctor
 
+STAGE_DIRS = ('python/apogee_drp/apred/', 'python/apogee_drp/utils/', 'python/apogee_drp/database/', 'bin/')
+NON_STAGE = ('python/apogee_drp/apred/apquick', 'bin/pbsstat')
+
+
+def is_stage_module(rel):
+    """Is this file (relative to the checkout) part of what the validation stages run?"""
+    rel = rel.replace(os.sep, '/')
+    return rel.startswith(STAGE_DIRS) and not rel.startswith(NON_STAGE)
+
+
 _CHECK = r'''
 import importlib, json, os, shutil, subprocess, sys, tempfile
 lock = json.loads(sys.argv[1]); paths = json.loads(sys.argv[2]); deep = sys.argv[3] == '1'
 out = {'python': '%d.%d.%d' % sys.version_info[:3], 'imports': {}, 'tools': {}, 'envvars': {}, 'paths': {}}
 want = {}
-for e in lock.get('packages', []):
-    for m in e.get('modules', []): want[m] = e.get('version')
-for g in lock.get('git', []):
-    for m in g.get('modules', []): want[m] = g.get('describe')
+for e in lock.get('packages', []) + lock.get('git', []):
+    for m in e.get('modules', []): want[m] = e.get('version', e.get('describe'))
 for m in sorted(want):
     try:
         mod = importlib.import_module(m)
@@ -604,10 +636,19 @@ def doctor(cfg, lock, deep=False, log=print):
     else:
         row('OK' if r['python'].startswith(want) else 'WARN', 'python %s' % r['python'],
             '' if r['python'].startswith(want) else 'reference site runs %s' % lock.get('python'))
+    used = {}
+    for e in (lock.get('packages') or []) + (lock.get('git') or []):
+        for m, files in (e.get('used_by') or {}).items():
+            used[m] = files
     for m, i in sorted(r['imports'].items()):
         if not i['ok']:
-            row('FAIL', 'import %s' % m, i['error'])
-            blockers += 1
+            files = used.get(m)
+            if files is not None and not any(is_stage_module(f) for f in files):
+                row('WARN', 'import %s' % m, '%s; only imported by %s (not used by the validation stages)'
+                    % (i['error'], ', '.join(files)))
+            else:
+                row('FAIL', 'import %s' % m, i['error'] + ('' if not files else ' (imported by %s)' % ', '.join(files[:4])))
+                blockers += 1
         elif i.get('want') and i.get('version') and str(i['version']) != str(i['want']) and \
                 not str(i['want']).startswith(str(i['version'])):
             row('WARN', 'import %s' % m, 'version %s, reference site has %s' % (i['version'], i['want']))
