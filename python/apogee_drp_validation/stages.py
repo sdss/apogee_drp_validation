@@ -239,13 +239,21 @@ class Ap1dvisit(Stage):
 
     def task(self, ctx, p):
         ingest = ctx.cfg['db']['mode'] != 'stub' and bool(ctx.cfg['db'].get('ingest', True))
+        # apred.ap1dvisit is the driver since the Phase 2 refactor (393a7ce6);
+        # older code has apred.visit.driver with a backend object.
         code = ('from apogee_drp.utils import plan as pu\n'
-                'from apogee_drp.apred.visit.driver import ap1dvisit\n'
-                'from apogee_drp.apred.visit.apload_backend import ApLoadVisitBackend\n'
                 'pf=%r\np=pu.load(pf,np=True)\n'
-                'b=ApLoadVisitBackend(apred=p["apred_vers"],telescope=p["telescope"],verbose=True,ingest=%r)\n'
-                'ap1dvisit(pf,b,apred=p["apred_vers"],telescope=p["telescope"],clobber=%r,verbose=True)\n'
-                'print("apred completed successfully")\n' % (p['path'], ingest, bool(ctx.force)))
+                'try:\n'
+                '    from apogee_drp.apred.ap1dvisit import ap1dvisit\n'
+                'except ImportError:\n'
+                '    from apogee_drp.apred.visit.driver import ap1dvisit\n'
+                '    from apogee_drp.apred.visit.apload_backend import ApLoadVisitBackend\n'
+                '    b=ApLoadVisitBackend(apred=p["apred_vers"],telescope=p["telescope"],verbose=True,ingest=%r)\n'
+                '    ap1dvisit(pf,b,apred=p["apred_vers"],telescope=p["telescope"],clobber=%r,verbose=True)\n'
+                'else:\n'
+                '    ap1dvisit(pf,apred=p["apred_vers"],telescope=p["telescope"],clobber=%r,verbose=True,ingest=%r)\n'
+                'print("apred completed successfully")\n'
+                % (p['path'], ingest, bool(ctx.force), bool(ctx.force), ingest))
         return Task(self.name, p['name'], ctx.py(code), ctx.log(self.name, p['name']),
                     cwd=os.path.dirname(p['path']))
 

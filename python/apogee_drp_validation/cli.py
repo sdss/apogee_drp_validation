@@ -164,6 +164,78 @@ def cmd_suite(a):
         return 2
 
 
+def _site_env(setup):
+    """The environment after running a site's setup lines (so ${VARS} that activate.sh sets resolve)."""
+    if not setup:
+        return dict(os.environ)
+    p = subprocess.run(['bash', '-c', '; '.join(list(setup) + ['env -0'])], stdout=subprocess.PIPE,
+                       stderr=subprocess.PIPE)
+    if p.returncode != 0:
+        raise cfgmod.ConfigError('site setup lines failed: %s' % p.stderr.decode(errors='replace')[-500:])
+    env = {}
+    for item in p.stdout.split(b'\0'):
+        if b'=' in item:
+            k, v = item.split(b'=', 1)
+            env[k.decode(errors='replace')] = v.decode(errors='replace')
+    return env
+
+
+def cmd_env(a):
+    import yaml
+    from . import envsetup
+    if a.action == 'capture':
+        from . import runner
+        code = a.code or os.environ.get('APVAL_CODE') or os.environ.get('APOGEE_DRP_DIR')
+        if not code:
+            print('apvalidate env capture: give --code (an apogee_drp checkout)', file=sys.stderr)
+            return 2
+        lock = envsetup.capture(code, name=a.name)
+        out = a.out or os.path.join(envsetup.LOCKDIR, '%s.yaml' % a.name)
+        os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+        envsetup.write_lock(lock, out)
+        print('%d packages, %d git packages, %d optional imports not installed, %d env vars -> %s' % (
+            len(lock['packages']), len(lock['git']), len(lock['optional_imports']), len(lock['envvars']), out))
+        return 0
+    lock = envsetup.load_lock(a.lock)
+    if a.action == 'install':
+        if not a.prefix:
+            print('apvalidate env install: give --prefix (where to put env/, src/, activate.sh, site.yaml)',
+                  file=sys.stderr)
+            return 2
+        vals = {k: getattr(a, k) for k in ('reference', 'raw_apo', 'raw_lco', 'sdsscore', 'platelist', 'db_mode',
+                                           'workers') if getattr(a, k, None)}
+        sl = {k: getattr(a, 'slurm_' + k) for k in ('account', 'partition', 'qos') if getattr(a, 'slurm_' + k, None)}
+        if sl:
+            vals['slurm'] = sl
+        s = envsetup.install(lock, a.prefix, code=a.code, code_ref=a.code_ref, conda=a.conda,
+                             bootstrap=not a.no_bootstrap, loose=a.loose, site_values=vals)
+        print('\ninstalled into %s' % s['prefix'])
+        for d in s['deviations']:
+            print('  version differs from the lock: %s' % d)
+        for d in s['skipped']:
+            print('  NOT installed: %s' % d)
+        print('  code under test: %s\n  environment: source %s\n  site file: %s\n' % (
+            s['code'], s['activate'], s['site']))
+        site = s['site']
+    else:
+        site = a.site or os.environ.get('APVAL_SITE') or 'utah'
+    sitefile = cfgmod._find_site(site, os.getcwd())
+    with open(sitefile) as fh:
+        raw = yaml.safe_load(fh) or {}
+    setup = (raw.get('site', raw) or {}).get('setup') or []
+    try:
+        env = _site_env(setup)
+        cfg = cfgmod.load(text='name: doctor\nsite: %s\n' % sitefile, env=env)
+    except cfgmod.ConfigError as e:
+        print('FAIL  site file %s: %s' % (sitefile, e))
+        print('\nNOT READY: fix the site file (data roots: edit activate.sh or the site file)')
+        return 1
+    ok, rows = envsetup.doctor(cfg, lock, deep=a.deep)
+    print('environment check: site %s, lock %s\n' % (sitefile, envsetup.find_lock(a.lock)))
+    print('\n'.join(rows))
+    return 0 if ok else 1
+
+
 def cmd_bundle(a):
     """Pack what a replay run needs elsewhere: config, recorded DB results, seeds, copied inputs."""
     import json
@@ -231,6 +303,28 @@ def main(argv=None):
     x.add_argument('--dry-run', action='store_true', help='run --backend slurm: print the job scripts only')
     x.add_argument('--write', action='store_true', help='baseline: also rewrite the expect blocks of the case files')
     x.set_defaults(func=cmd_suite)
+    x = sp.add_parser('env', help='software environment: capture (lock file), install (new machine), doctor (check)')
+    x.add_argument('action', choices=['capture', 'install', 'doctor'])
+    x.add_argument('--lock', default='utah-daily', help='lock file (path or packaged name; default utah-daily)')
+    x.add_argument('--name', default='utah-daily', help='capture: lock name')
+    x.add_argument('--out', help='capture: write the lock here (default: the packaged environments/ dir)')
+    x.add_argument('--code', help='capture: checkout to scan; install: use this checkout instead of cloning')
+    x.add_argument('--code-ref', help='install: apogee_drp branch/tag/commit to clone (default: the lock\'s branch)')
+    x.add_argument('--prefix', help='install: directory for env/, src/, activate.sh, site.yaml')
+    x.add_argument('--conda', help='install: conda/mamba/micromamba executable (default: found on PATH, else bootstrapped)')
+    x.add_argument('--no-bootstrap', action='store_true', help='install: never download micromamba')
+    x.add_argument('--loose', action='store_true', help='install: latest versions instead of the lock\'s')
+    for k, h in (('reference', 'read-only APOGEE_REDUX reference tree'), ('raw-apo', 'APO raw data'),
+                 ('raw-lco', 'LCO raw data'), ('sdsscore', 'SDSSCORE_DIR'), ('platelist', 'PLATELIST_DIR')):
+        x.add_argument('--' + k, help='install: ' + h)
+    x.add_argument('--db-mode', choices=['private', 'replay', 'stub'], help='install: site db.mode')
+    x.add_argument('--workers', type=int, help='install: local parallel tasks')
+    x.add_argument('--slurm-account')
+    x.add_argument('--slurm-partition')
+    x.add_argument('--slurm-qos')
+    x.add_argument('--site', default=None, help='doctor: site file (default: $APVAL_SITE or utah)')
+    x.add_argument('--deep', action='store_true', help='doctor/install: also start a throwaway Postgres')
+    x.set_defaults(func=cmd_env)
     x = common(sp.add_parser('bundle', help='pack a replay bundle'))
     x.add_argument('out')
     x.set_defaults(func=cmd_bundle)
