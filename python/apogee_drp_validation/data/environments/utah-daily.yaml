@@ -1,0 +1,550 @@
+# Software environment captured by `apvalidate env capture` on notchpeak21 (2026-12-11 22:35).
+# `apvalidate env install --lock utah-daily.yaml` rebuilds it; `apvalidate env doctor` checks it.
+name: utah-daily
+captured: 2026-12-11 22:35
+host: notchpeak21
+platform: linux-x86_64
+code:
+  path: /uufs/chpc.utah.edu/common/home/u0914350/projects/apogee_drp_valtest
+  url: https://github.com/sdss/apogee_drp.git
+  commit: 3aa2dcdf155a1e8f472cbaa0ea6a1988578e679c
+  branch: validation-harness
+python: 3.8.5
+packages:
+- dist: astroplan
+  version: '0.7'
+  modules:
+  - astroplan
+  transitive: false
+- dist: astropy
+  version: '5.0'
+  modules:
+  - astropy
+  transitive: false
+- dist: astroquery
+  version: 0.4.1
+  modules:
+  - astroquery
+  transitive: false
+- dist: attrs
+  version: 20.3.0
+  modules:
+  - attr
+  transitive: true
+- dist: backcall
+  version: 0.2.0
+  modules:
+  - backcall
+  transitive: true
+- dist: barycorrpy
+  version: 0.3.4
+  modules:
+  - barycorrpy
+  transitive: false
+- dist: blinker
+  version: '1.4'
+  modules:
+  - blinker
+  transitive: true
+- dist: brotlipy
+  version: 0.7.0
+  modules:
+  - brotli
+  transitive: true
+- dist: certifi
+  version: 2020.12.5
+  modules:
+  - certifi
+  transitive: true
+- dist: cffi
+  version: 1.14.4
+  modules:
+  - cffi
+  transitive: true
+- dist: chardet
+  version: 3.0.4
+  modules:
+  - chardet
+  transitive: true
+- dist: click
+  version: 7.1.2
+  modules:
+  - click
+  transitive: true
+- dist: colorama
+  version: 0.4.4
+  modules:
+  - colorama
+  transitive: true
+- dist: corner
+  version: 0.0.0
+  modules:
+  - corner
+  transitive: true
+- dist: cycler
+  version: 0.10.0
+  modules:
+  - cycler
+  transitive: true
+- dist: decorator
+  version: 4.4.2
+  modules:
+  - decorator
+  transitive: true
+- dist: emcee
+  version: 0.0.0
+  modules:
+  - emcee
+  transitive: true
+- dist: esutil
+  version: 0.6.5
+  modules:
+  - esutil
+  transitive: false
+- dist: fitsio
+  version: 1.1.3
+  modules:
+  - fitsio
+  transitive: false
+- dist: Flask
+  version: 1.1.2
+  modules:
+  - flask
+  transitive: true
+- dist: Flask-SQLAlchemy
+  version: 2.4.4
+  modules:
+  - flask_sqlalchemy
+  transitive: true
+- dist: h5py
+  version: 2.10.0
+  modules:
+  - h5py
+  transitive: true
+- dist: healpy
+  version: 1.14.0
+  modules:
+  - healpy
+  transitive: false
+- dist: idna
+  version: '2.10'
+  modules:
+  - idna
+  transitive: true
+- dist: iniconfig
+  version: 1.1.1
+  modules:
+  - iniconfig
+  transitive: true
+- dist: ipython
+  version: 7.19.0
+  modules:
+  - IPython
+  transitive: false
+- dist: ipython-genutils
+  version: 0.2.0
+  modules:
+  - ipython_genutils
+  transitive: true
+- dist: itsdangerous
+  version: 1.1.0
+  modules:
+  - itsdangerous
+  transitive: true
+- dist: jedi
+  version: 0.17.2
+  modules:
+  - jedi
+  transitive: true
+- dist: Jinja2
+  version: 2.11.2
+  modules:
+  - jinja2
+  transitive: true
+- dist: joblib
+  version: 1.0.0
+  modules:
+  - joblib
+  transitive: true
+- dist: keyring
+  version: 21.7.0
+  modules:
+  - keyring
+  transitive: true
+- dist: kiwisolver
+  version: 1.3.1
+  modules:
+  - kiwisolver
+  transitive: true
+- dist: llvmlite
+  version: 0.38.0
+  modules:
+  - llvmlite
+  transitive: true
+- dist: luigi
+  version: 3.0.2
+  modules:
+  - luigi
+  transitive: false
+- dist: MarkupSafe
+  version: 1.1.1
+  modules:
+  - markupsafe
+  transitive: true
+- dist: matplotlib
+  version: 3.3.3
+  modules:
+  - matplotlib
+  - mpl_toolkits
+  transitive: false
+- dist: numba
+  version: 0.55.1
+  modules:
+  - numba
+  transitive: false
+- dist: numpy
+  version: 1.19.4
+  modules:
+  - numpy
+  transitive: false
+- dist: packaging
+  version: '21.3'
+  modules:
+  - packaging
+  transitive: true
+- dist: pandas
+  version: 1.1.4
+  modules:
+  - pandas
+  transitive: false
+- dist: parso
+  version: 0.7.1
+  modules:
+  - parso
+  transitive: true
+- dist: pexpect
+  version: 4.8.0
+  modules:
+  - pexpect
+  transitive: true
+- dist: pgpasslib
+  version: 1.1.0
+  modules:
+  - pgpasslib
+  transitive: true
+- dist: photutils
+  version: 1.2.0
+  modules:
+  - photutils
+  transitive: true
+- dist: pickleshare
+  version: 0.7.5
+  modules:
+  - pickleshare
+  transitive: true
+- dist: Pillow
+  version: 8.0.1
+  modules:
+  - PIL
+  transitive: true
+- dist: pluggy
+  version: 0.13.1
+  modules:
+  - pluggy
+  transitive: true
+- dist: prompt-toolkit
+  version: 3.0.8
+  modules:
+  - prompt_toolkit
+  transitive: true
+- dist: psutil
+  version: 5.8.0
+  modules:
+  - psutil
+  transitive: false
+- dist: psycopg2-binary
+  version: 2.8.6
+  modules:
+  - psycopg2
+  transitive: false
+- dist: ptyprocess
+  version: 0.6.0
+  modules:
+  - ptyprocess
+  transitive: true
+- dist: pyerfa
+  version: 2.0.0.1
+  modules:
+  - erfa
+  transitive: true
+- dist: Pygments
+  version: 2.18.0
+  modules:
+  - pygments
+  transitive: false
+- dist: pyparsing
+  version: 3.1.4
+  modules:
+  - pyparsing
+  transitive: true
+- dist: PyQt5_sip
+  version: 4.19.18
+  modules:
+  - PyQt5
+  transitive: true
+- dist: PySocks
+  version: 1.7.1
+  modules:
+  - socks
+  transitive: true
+- dist: pytest
+  version: 6.2.1
+  modules:
+  - pytest
+  transitive: false
+- dist: python-dateutil
+  version: 2.8.1
+  modules:
+  - dateutil
+  transitive: true
+- dist: pytz
+  version: '2020.4'
+  modules:
+  - pytz
+  transitive: true
+- dist: PyYAML
+  version: 5.3.1
+  modules:
+  - yaml
+  transitive: false
+- dist: requests
+  version: 2.25.1
+  modules:
+  - requests
+  transitive: true
+- dist: scikit-learn
+  version: 0.23.2
+  modules:
+  - sklearn
+  transitive: false
+- dist: scipy
+  version: 1.5.3
+  modules:
+  - scipy
+  transitive: false
+- dist: sep
+  version: 1.2.0
+  modules:
+  - sep
+  transitive: true
+- dist: setuptools
+  version: 49.6.0.post20201009
+  modules:
+  - pkg_resources
+  transitive: true
+- dist: sip
+  version: null
+  modules:
+  - sip
+  transitive: true
+- dist: six
+  version: 1.15.0
+  modules:
+  - six
+  transitive: false
+- dist: SQLAlchemy
+  version: 1.3.21
+  modules:
+  - sqlalchemy
+  transitive: true
+- dist: statsmodels
+  version: 0.13.2
+  modules:
+  - statsmodels
+  transitive: false
+- dist: theprometheus
+  version: '1.0'
+  modules:
+  - prometheus
+  transitive: false
+- dist: toml
+  version: 0.10.2
+  modules:
+  - toml
+  transitive: true
+- dist: tqdm
+  version: 4.54.1
+  modules:
+  - tqdm
+  transitive: true
+- dist: traitlets
+  version: 5.0.5
+  modules:
+  - traitlets
+  transitive: true
+- dist: typing_extensions
+  version: 4.12.2
+  modules:
+  - typing_extensions
+  transitive: true
+- dist: urllib3
+  version: 1.26.2
+  modules:
+  - urllib3
+  transitive: true
+- dist: wcwidth
+  version: 0.2.5
+  modules:
+  - wcwidth
+  transitive: true
+- dist: Werkzeug
+  version: 1.0.1
+  modules:
+  - werkzeug
+  transitive: true
+git:
+- name: dlnpyutils
+  url: https://github.com/sdss/dlnpyutils.git
+  commit: a4c305ca3ab7d8c8d5cc1d0ce5d9e60a60fb1537
+  describe: 1.0.11
+  python_dir: python
+  modules:
+  - dlnpyutils
+- name: doppler
+  url: https://github.com/sdss/doppler.git
+  commit: 4f05e9e80fd75c28632fddf004a1b7d139073498
+  describe: 1.0.10
+  python_dir: python
+  modules:
+  - doppler
+- name: gausspy
+  url: https://github.com/sdss/gausspy
+  commit: 1e8357cb74bb44079249bb63a734814ff1c49b94
+  describe: 1.1.0
+  python_dir: python
+  modules:
+  - gausspy
+- name: holtztools
+  url: https://github.com/sdss/holtztools
+  commit: c80d3ac9e6ca1122780e45b1a37d4ac3b705783b
+  describe: 1.0.0
+  python_dir: python
+  modules:
+  - holtztools
+- name: sdss_access
+  url: https://github.com/sdss/sdss_access.git
+  commit: 7d3bb24cdf07c741bce95194279df3a2240174a6
+  describe: 3.0.10-20-g7d3bb24
+  python_dir: python
+  modules:
+  - sdss_access
+- name: sdsstools
+  url: https://github.com/sdss/sdsstools.git
+  commit: 2c77f9beff6c29bd65d2d7d24d1396aeeb2fa33c
+  describe: 0.4.14
+  python_dir: null
+  modules:
+  - sdsstools
+  transitive:
+  - sdsstools
+- name: semaphore
+  url: https://github.com/sdss/semaphore.git
+  commit: f7dd19a55a942f3c938fd6f4c803f118120bb76c
+  describe: 0.2.4
+  python_dir: python
+  modules:
+  - sdss_semaphore
+- name: slurm
+  url: https://github.com/sdss/slurm.git
+  commit: 9c717ac8d03662fa1c825d8d63bfbc4cd70c17e7
+  describe: 9c717ac
+  python_dir: python
+  modules:
+  - slurm
+  - slurm_config
+  transitive:
+  - slurm_config
+- name: thecannon
+  url: https://github.com/sdss/thecannon
+  commit: b568691aec990c357a9194b78c04a89a80f1edeb
+  describe: 1.0.0
+  python_dir: python
+  modules:
+  - thecannon
+- name: tree
+  url: https://github.com/sdss/tree
+  commit: 8b42bc191a7a34bcae87a30392f92a1e0b3874fd
+  describe: 4.1.4-3-g8b42bc1
+  python_dir: python
+  modules:
+  - tree
+  transitive:
+  - tree
+optional_imports:
+- apogee
+- astra
+- ndsplines
+- skimage
+tools:
+  funpack:
+    found: true
+    version: 1.6.0 (Feb 2011) CFITSIO version 3.270
+    optional: false
+  fpack:
+    found: true
+    version: 1.6.0 (Feb 2011) CFITSIO version 3.270
+    optional: false
+  initdb:
+    found: true
+    version: initdb (PostgreSQL) 15.2
+    optional: false
+  pg_ctl:
+    found: true
+    version: pg_ctl (PostgreSQL) 15.2
+    optional: false
+  psql:
+    found: true
+    version: psql (PostgreSQL) 15.2
+    optional: false
+  git:
+    found: true
+    version: git version 2.43.7
+    optional: false
+  idl:
+    found: true
+    version: ''
+    optional: true
+envvars:
+- APOGEEREDUCEPLAN_DIR
+- APOGEEREDUCE_DIR
+- APOGEE_ASPCAP
+- APOGEE_DATA
+- APOGEE_DATA_2S
+- APOGEE_DATA_N
+- APOGEE_DATA_S
+- APOGEE_DIR
+- APOGEE_DRP_DIR
+- APOGEE_DRP_VER
+- APOGEE_LOCALDIR
+- APOGEE_REDUX
+- APOGEE_SPECLIB
+- APOGEE_TARGET
+- APO_STAGING_DATA
+- APRED
+- GCAM_DATA_N
+- GCAM_DATA_S
+- LCO_STAGING_DATA
+- MAPPER_DATA_N
+- MAPPER_DATA_S
+- MWM_ROOT
+- OBSERVATORY
+- PLATELIST_DIR
+- SAS_ROOT
+- SDSSCORE_DIR
+- SLURM_ALLOC
+- SLURM_CLUSTER
+- SLURM_CLUSTERS
+- SLURM_MEM_PER_CPU
+- SLURM_NODES
+- SLURM_PPN
+- SLURM_VERS

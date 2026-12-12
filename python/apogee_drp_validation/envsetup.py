@@ -40,6 +40,8 @@ CONDA_FIRST = {
     'scikit-learn', 'scikit-image', 'pandas', 'statsmodels', 'pyyaml', 'ipython', 'pytest', 'psutil',
     'pygments', 'six', 'luigi', 'astroquery', 'astroplan',
 }
+# recorded by capture but not installed: the installer's own tooling, GUI bindings, conda-internal packages
+NO_INSTALL = {'setuptools', 'pip', 'wheel', 'sip', 'PyQt5_sip', 'PyQt5', 'brotlipy'}
 # programs the stages call; conda package that provides them
 TOOLS = {'funpack': 'cfitsio', 'fpack': 'cfitsio', 'initdb': 'postgresql', 'pg_ctl': 'postgresql',
          'psql': 'postgresql', 'git': 'git'}
@@ -383,6 +385,10 @@ def install(lock, prefix, code=None, code_ref=None, conda=None, bootstrap=True, 
     conda_specs, pip_specs = [], []
     for e in pk:
         d, v = e['dist'], (None if loose else e.get('version'))
+        if d in NO_INSTALL:
+            continue
+        if str(v) in ('None', '0.0.0', ''):
+            v = None
         (conda_specs if d.lower() in CONDA_FIRST else pip_specs).append((d, v))
     if conda_specs:
         cinstall = [conda, 'install', '-y', '-p', envdir, '-c', 'conda-forge', '--override-channels']
