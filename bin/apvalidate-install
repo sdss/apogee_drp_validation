@@ -1,0 +1,58 @@
+#!/bin/bash
+# One-step setup of a validation machine (needs only bash, curl and tar).
+#
+#   bin/apvalidate-install --prefix DIR [--lock utah-daily] [--reference /path/to/redux] [--raw-apo ...] ...
+#
+# 1. finds conda/mamba/micromamba on PATH, or downloads micromamba into DIR/bin;
+# 2. creates DIR/env with the lock's Python version (plus Postgres, cfitsio, git, PyYAML);
+# 3. runs `apvalidate env install` with that Python: the packages at the lock's versions, the SDSS git
+#    packages and apogee_drp at the lock's commits, this harness, DIR/activate.sh and DIR/site.yaml;
+# 4. runs `apvalidate env doctor` on the result.
+# Re-running it finishes or updates an install. All other options are passed to `apvalidate env install`.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PREFIX="" LOCK="utah-daily" CONDA="" ARGS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --prefix) PREFIX="$2"; shift 2;;
+    --lock) LOCK="$2"; shift 2;;
+    --conda) CONDA="$2"; shift 2;;
+    -h|--help) sed -n '2,12p' "$0"; exit 0;;
+    *) ARGS+=("$1"); shift;;
+  esac
+done
+[ -n "$PREFIX" ] || { echo "apvalidate-install: --prefix DIR is required" >&2; exit 2; }
+mkdir -p "$PREFIX"; PREFIX="$(cd "$PREFIX" && pwd)"
+
+LOCKFILE="$LOCK"
+[ -f "$LOCKFILE" ] || LOCKFILE="$HERE/python/apogee_drp_validation/data/environments/$LOCK.yaml"
+[ -f "$LOCKFILE" ] || { echo "apvalidate-install: lock $LOCK not found" >&2; exit 2; }
+PYVER="$(sed -n 's/^python: *\([0-9]*\.[0-9]*\).*/\1/p' "$LOCKFILE" | head -1)"
+PYVER="${PYVER:-3.8}"
+
+if [ -z "$CONDA" ]; then
+  for c in micromamba mamba conda; do command -v "$c" >/dev/null 2>&1 && { CONDA="$(command -v "$c")"; break; }; done
+fi
+if [ -z "$CONDA" ]; then
+  CONDA="$PREFIX/bin/micromamba"
+  if [ ! -x "$CONDA" ]; then
+    case "$(uname -s)-$(uname -m)" in
+      Linux-x86_64) P=linux-64;; Linux-aarch64) P=linux-aarch64;;
+      Darwin-x86_64) P=osx-64;; Darwin-arm64) P=osx-arm64;;
+      *) echo "apvalidate-install: no micromamba build for $(uname -sm); install conda and pass --conda" >&2; exit 2;;
+    esac
+    echo "[apvalidate-install] downloading micromamba ($P)"
+    mkdir -p "$PREFIX/bin"
+    curl -fsSL "https://micro.mamba.pm/api/micromamba/$P/latest" | tar -xj -C "$PREFIX" bin/micromamba
+  fi
+fi
+case "$(basename "$CONDA")" in micromamba) export MAMBA_ROOT_PREFIX="${MAMBA_ROOT_PREFIX:-$PREFIX/mamba}";; esac
+unset PYTHONPATH
+
+if [ ! -x "$PREFIX/env/bin/python" ]; then
+  echo "[apvalidate-install] creating $PREFIX/env (python $PYVER) with $CONDA"
+  "$CONDA" create -y -p "$PREFIX/env" -c conda-forge --override-channels \
+      "python=$PYVER" pip git postgresql cfitsio pyyaml
+fi
+exec "$PREFIX/env/bin/python" "$HERE/bin/apvalidate" env install --prefix "$PREFIX" --lock "$LOCKFILE" \
+     --conda "$CONDA" "${ARGS[@]+"${ARGS[@]}"}"
