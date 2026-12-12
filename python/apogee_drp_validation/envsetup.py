@@ -236,11 +236,18 @@ def capture(code, name=None):
             direct.append(mod)
     # import them, so that what they import in turn (sdss_access -> tree, sdsstools...) is recorded too
     # and import the checkout's own modules, so submodule imports (gausspy.gp -> lmfit) are seen as well
+    # (in a scratch directory: some modules write files when imported, e.g. apred/shift.py -> dither.dat)
     before = set(sys.modules)
-    for mod in direct + sorted(m for m in dotted if m.split('.')[0] in direct):
-        _try_import(mod)
-    for mod in _package_modules(code):
-        _try_import(mod)
+    cwd = os.getcwd()
+    with tempfile.TemporaryDirectory(prefix='apval-capture-') as scratch:
+        os.chdir(scratch)
+        try:
+            for mod in direct + sorted(m for m in dotted if m.split('.')[0] in direct):
+                _try_import(mod)
+            for mod in _package_modules(code):
+                _try_import(mod)
+        finally:
+            os.chdir(cwd)
     loaded = {m.split('.')[0] for m in set(sys.modules) - before}
     transitive = sorted(m for m in loaded if m not in imports and m not in std and not m.startswith('_')
                         and m not in ('apogee_drp', 'apogee_drp_validation') and m.isidentifier())
