@@ -7,4 +7,6 @@ order: 20
 stages: [ap3d]
 selection:
   plans: [apPlan-28742-61381]
-expect: {}
+expect:
+  tasks: ok
+  min_pairs: 6

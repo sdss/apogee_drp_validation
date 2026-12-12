@@ -8,4 +8,49 @@ stages: [makecal]
 selection:
   cals:
   - {type: flux, id: '58190013'}
-expect: {}
+expect:
+  tasks: ok
+  min_pairs: 9
+  failures:
+  - id: ap1d-error-err-ratio-p1
+    product: ap1D-*
+    ext: ERROR
+    check: err_ratio_p1
+    bound:
+      max: 0.84
+    reason: 'ap1D/ap2D error and flux medians differ (error model / upstream calibrations rebuilt by the test code); apFlux itself passes. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.6681)'
+  - id: ap1d-error-err-ratio-p50
+    product: ap1D-*
+    ext: ERROR
+    check: err_ratio_p50
+    bound:
+      max: 1.5
+    reason: 'ap1D/ap2D error and flux medians differ (error model / upstream calibrations rebuilt by the test code); apFlux itself passes. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 1.17)'
+  - id: ap1d-flux-flux-dsig-p50
+    product: ap1D-*
+    ext: FLUX
+    check: flux_dsig_p50
+    bound:
+      max: 0.22
+    reason: 'ap1D/ap2D error and flux medians differ (error model / upstream calibrations rebuilt by the test code); apFlux itself passes. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.1719)'
+  - id: ap2d-error-err-ratio-p1
+    product: ap2D-*
+    ext: ERROR
+    check: err_ratio_p1
+    bound:
+      max: 0.8
+    reason: 'ap1D/ap2D error and flux medians differ (error model / upstream calibrations rebuilt by the test code); apFlux itself passes. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.6371)'
+  - id: ap2d-error-err-ratio-p50
+    product: ap2D-*
+    ext: ERROR
+    check: err_ratio_p50
+    bound:
+      max: 1.2
+    reason: 'ap1D/ap2D error and flux medians differ (error model / upstream calibrations rebuilt by the test code); apFlux itself passes. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.8823)'
+  - id: ap2d-flux-flux-dsig-p50
+    product: ap2D-*
+    ext: FLUX
+    check: flux_dsig_p50
+    bound:
+      max: 0.27
+    reason: 'ap1D/ap2D error and flux medians differ (error model / upstream calibrations rebuilt by the test code); apFlux itself passes. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.209)'

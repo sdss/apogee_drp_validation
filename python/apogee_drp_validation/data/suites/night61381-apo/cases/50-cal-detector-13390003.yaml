@@ -8,4 +8,6 @@ stages: [makecal]
 selection:
   cals:
   - {type: detector, id: '13390003'}
-expect: {}
+expect:
+  tasks: ok
+  min_pairs: 3

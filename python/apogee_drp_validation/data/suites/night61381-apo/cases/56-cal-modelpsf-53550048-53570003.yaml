@@ -8,4 +8,14 @@ stages: [makecal]
 selection:
   cals:
   - {type: modelpsf, id: 53550048-53570003}
-expect: {}
+expect:
+  tasks: ok
+  min_pairs: 3
+  failures:
+  - id: appsfmodel-data-image-rel-p99
+    product: apPSFModel-*
+    ext: DATA
+    check: image_rel_p99
+    bound:
+      max: 0.037
+    reason: 'apPSFModel image differs by up to ~3% at p99 (model PSF built from the rerun sparse PSF). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0296)'

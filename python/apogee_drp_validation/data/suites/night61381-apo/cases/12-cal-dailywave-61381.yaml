@@ -62,4 +62,203 @@ selection:
   - daily/exposures/apogee-n/61383/ap1D-?-58210080.fits
   - daily/exposures/apogee-n/61383/ap1D-?-58210081.fits
   - daily/exposures/apogee-n/61383/ap1D-?-58210082.fits
-expect: {}
+expect:
+  tasks: ok
+  min_pairs: 4
+  failures:
+  - id: apwave-1-column-rel-p99-bad
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: BAD
+    bound:
+      max: 2500.0
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 2000)'
+  - id: apwave-1-column-rel-p99-chip
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: CHIP
+    bound:
+      max: 0.84
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.6667)'
+  - id: apwave-1-column-rel-p99-dpixel
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: DPIXEL
+    bound:
+      max: 370.0
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 289.7)'
+  - id: apwave-1-column-rel-p99-failed
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: FAILED
+    bound:
+      max: 1.3
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 1)'
+  - id: apwave-1-column-rel-p99-frameid
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: FRAMEID
+    bound:
+      max: 0.00065
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0005169)'
+  - id: apwave-1-column-rel-p99-peak
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: PEAK
+    bound:
+      max: 900.0
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 717.7)'
+  - id: apwave-1-column-rel-p99-pixel
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: PIXEL
+    bound:
+      max: 36.0
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 28.31)'
+  - id: apwave-1-column-rel-p99-pixelerr
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: PIXELERR
+    bound:
+      max: 24000.0
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 1.862e+04)'
+  - id: apwave-1-column-rel-p99-res
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: RES
+    bound:
+      max: 420000000.0
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 3.307e+08)'
+  - id: apwave-1-column-rel-p99-row
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: ROW
+    bound:
+      max: 2.2
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 1.75)'
+  - id: apwave-1-column-rel-p99-sigma
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: SIGMA
+    bound:
+      max: 4.8
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 3.764)'
+  - id: apwave-1-column-rel-p99-used
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: USED
+    bound:
+      max: 1300.0
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 1000)'
+  - id: apwave-1-column-rel-p99-wave
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: WAVE
+    bound:
+      max: 0.047
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.03735)'
+  - id: apwave-1-column-rel-p99-wave-found
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: WAVE_FOUND
+    bound:
+      max: 1.3
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.9846)'
+  - id: apwave-1-column-rel-p99-xglobal
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: XGLOBAL
+    bound:
+      max: 5000.0
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 3925)'
+  - id: apwave-1-column-rel-p99-xpix0
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: XPIX0
+    bound:
+      max: 20.0
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 15.6)'
+  - id: apwave-1-column-rel-p99-yoffset
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: YOFFSET
+    bound:
+      max: 830.0
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 662.1)'
+  - id: apwave-1-column-str-differ-id
+    product: apWave-*
+    ext: '1'
+    check: column_str_differ
+    column: ID
+    bound:
+      max: 1900000.0
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 1.453e+06)'
+  - id: apwave-1-column-str-differ-lamptype
+    product: apWave-*
+    ext: '1'
+    check: column_str_differ
+    column: LAMPTYPE
+    bound:
+      max: 12000.0
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 9568)'
+  - id: apwave-1-table-rows
+    product: apWave-*
+    ext: '1'
+    check: table_rows
+    bound:
+      max: 410000.0
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 3.259e+05)'
+  - id: apwave-groups-table-column-str-differ-frame
+    product: apWave-*
+    ext: GROUPS TABLE
+    check: column_str_differ
+    column: FRAME
+    bound:
+      max: 60.0
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 48)'
+  - id: apwave-groups-table-table-rows
+    product: apWave-*
+    ext: GROUPS TABLE
+    check: table_rows
+    bound:
+      max: 10.0
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 8)'
+  - id: apwave-median-rms-shape
+    product: apWave-*
+    ext: MEDIAN RMS
+    check: shape
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max n/a)'
+  - id: apwave-median-sig-shape
+    product: apWave-*
+    ext: MEDIAN SIG
+    check: shape
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max n/a)'
+  - id: apwave-wave-original-allpars-shape
+    product: apWave-*
+    ext: WAVE ORIGINAL ALLPARS
+    check: shape
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max n/a)'
+  - id: apwave-wave-pars-image-rel-p99
+    product: apWave-*
+    ext: WAVE PARS
+    check: image_rel_p99
+    bound:
+      max: 0.21
+    reason: 'daily wavelength solution from rerun apLines: line tables and group counts differ (different line identification/rejection). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.1643)'

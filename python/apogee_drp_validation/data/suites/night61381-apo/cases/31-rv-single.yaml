@@ -7,4 +7,6 @@ order: 31
 stages: [rv]
 selection:
   stars: [2M19372584+1642329]
-expect: {}
+expect:
+  tasks: ok
+  min_pairs: 1

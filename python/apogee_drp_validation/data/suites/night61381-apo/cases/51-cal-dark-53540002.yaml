@@ -11,4 +11,6 @@ selection:
 # three 100x2048x2048 ramps per file pair: compare them one at a time to stay within 64 GB
 compare:
   workers: 1
-expect: {}
+expect:
+  tasks: ok
+  min_pairs: 7

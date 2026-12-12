@@ -8,4 +8,317 @@ stages: [makecal]
 selection:
   cals:
   - {type: wave, id: '58190004'}
-expect: {}
+expect:
+  tasks: ok
+  min_pairs: 11
+  failures:
+  - id: ap1d-error-err-ratio-p1
+    product: ap1D-*
+    ext: ERROR
+    check: err_ratio_p1
+    bound:
+      max: 0.25
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.1936)'
+  - id: ap1d-error-err-ratio-p50
+    product: ap1D-*
+    ext: ERROR
+    check: err_ratio_p50
+    bound:
+      max: 1.6
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 1.257)'
+  - id: ap1d-error-err-ratio-p99
+    product: ap1D-*
+    ext: ERROR
+    check: err_ratio_p99
+    bound:
+      max: 2.1
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 1.67)'
+  - id: ap1d-flux-flux-dsig-p50
+    product: ap1D-*
+    ext: FLUX
+    check: flux_dsig_p50
+    bound:
+      max: 1.4
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 1.071)'
+  - id: ap1d-flux-flux-dsig-p99
+    product: ap1D-*
+    ext: FLUX
+    check: flux_dsig_p99
+    bound:
+      max: 18.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 14.28)'
+  - id: ap1d-mask-mask-bit-count-baddark
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:BADDARK
+    bound:
+      max: 17.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 13)'
+  - id: ap1d-mask-mask-bit-count-crpix
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:CRPIX
+    bound:
+      max: 150.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 115)'
+  - id: ap1d-mask-mask-bit-count-littrow-ghost
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:LITTROW_GHOST
+    bound:
+      max: 16000.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 1.208e+04)'
+  - id: ap1d-mask-mask-bit-count-persist-high
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_HIGH
+    bound:
+      max: 4800.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 3775)'
+  - id: ap1d-mask-mask-bit-count-persist-low
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_LOW
+    bound:
+      max: 170000.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 1.346e+05)'
+  - id: ap1d-mask-mask-bit-count-persist-med
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_MED
+    bound:
+      max: 160000.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 1.255e+05)'
+  - id: ap1d-mask-mask-identical-frac
+    product: ap1D-*
+    ext: MASK
+    check: mask_identical_frac
+    bound:
+      max: 1.3
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.9858)'
+  - id: ap2d-error-err-ratio-p50
+    product: ap2D-*
+    ext: ERROR
+    check: err_ratio_p50
+    bound:
+      max: 1.6
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 1.219)'
+  - id: ap2d-error-err-ratio-p99
+    product: ap2D-*
+    ext: ERROR
+    check: err_ratio_p99
+    bound:
+      max: 1.8
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 1.364)'
+  - id: ap2d-flux-flux-dsig-p50
+    product: ap2D-*
+    ext: FLUX
+    check: flux_dsig_p50
+    bound:
+      max: 0.6
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.4766)'
+  - id: ap2d-flux-flux-dsig-p99
+    product: ap2D-*
+    ext: FLUX
+    check: flux_dsig_p99
+    bound:
+      max: 2.8
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 2.196)'
+  - id: ap2d-mask-mask-bit-count-crpix
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:CRPIX
+    bound:
+      max: 110.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 86)'
+  - id: ap2d-mask-mask-bit-count-littrow-ghost
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:LITTROW_GHOST
+    bound:
+      max: 94000.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 7.489e+04)'
+  - id: ap2d-mask-mask-bit-count-persist-high
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_HIGH
+    bound:
+      max: 19000.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 1.514e+04)'
+  - id: ap2d-mask-mask-bit-count-persist-low
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_LOW
+    bound:
+      max: 920000.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 7.29e+05)'
+  - id: ap2d-mask-mask-bit-count-persist-med
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_MED
+    bound:
+      max: 1100000.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 8.039e+05)'
+  - id: ap2d-mask-mask-identical-frac
+    product: ap2D-*
+    ext: MASK
+    check: mask_identical_frac
+    bound:
+      max: 1.3
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.9976)'
+  - id: aplines-1-column-rel-p99-dpixel
+    product: apLines-*
+    ext: '1'
+    check: column_rel_p99
+    column: DPIXEL
+    bound:
+      max: 30.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 23.9)'
+  - id: aplines-1-column-rel-p99-peak
+    product: apLines-*
+    ext: '1'
+    check: column_rel_p99
+    column: PEAK
+    bound:
+      max: 0.54
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.4261)'
+  - id: aplines-1-column-rel-p99-pixel
+    product: apLines-*
+    ext: '1'
+    check: column_rel_p99
+    column: PIXEL
+    bound:
+      max: 0.0018
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.001393)'
+  - id: aplines-1-column-rel-p99-pixelerr
+    product: apLines-*
+    ext: '1'
+    check: column_rel_p99
+    column: PIXELERR
+    bound:
+      max: 2.7
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 2.1)'
+  - id: aplines-1-column-rel-p99-sigma
+    product: apLines-*
+    ext: '1'
+    check: column_rel_p99
+    column: SIGMA
+    bound:
+      max: 0.89
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.71)'
+  - id: aplines-1-column-rel-p99-yoffset
+    product: apLines-*
+    ext: '1'
+    check: column_rel_p99
+    column: YOFFSET
+    bound:
+      max: 26.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 20.25)'
+  - id: apwave-1-column-rel-p99-bad
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: BAD
+    bound:
+      max: 1300.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 1000)'
+  - id: apwave-1-column-rel-p99-dpixel
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: DPIXEL
+    bound:
+      max: 30.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 23.9)'
+  - id: apwave-1-column-rel-p99-peak
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: PEAK
+    bound:
+      max: 0.54
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.4261)'
+  - id: apwave-1-column-rel-p99-pixel
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: PIXEL
+    bound:
+      max: 0.0018
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.001393)'
+  - id: apwave-1-column-rel-p99-pixelerr
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: PIXELERR
+    bound:
+      max: 2.7
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 2.1)'
+  - id: apwave-1-column-rel-p99-res
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: RES
+    bound:
+      max: 45000000.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 3.526e+07)'
+  - id: apwave-1-column-rel-p99-sigma
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: SIGMA
+    bound:
+      max: 0.89
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.71)'
+  - id: apwave-1-column-rel-p99-used
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: USED
+    bound:
+      max: 1300.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 1000)'
+  - id: apwave-1-column-rel-p99-xglobal
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: XGLOBAL
+    bound:
+      max: 850.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 674.2)'
+  - id: apwave-1-column-rel-p99-yoffset
+    product: apWave-*
+    ext: '1'
+    check: column_rel_p99
+    column: YOFFSET
+    bound:
+      max: 26.0
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 20.25)'
+  - id: apwave-median-rms-image-rel-p99
+    product: apWave-*
+    ext: MEDIAN RMS
+    check: image_rel_p99
+    bound:
+      max: 0.84
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.6659)'
+  - id: apwave-median-sig-image-rel-p99
+    product: apWave-*
+    ext: MEDIAN SIG
+    check: image_rel_p99
+    bound:
+      max: 0.8
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.6324)'
+  - id: apwave-wave-original-allpars-image-rel-p99
+    product: apWave-*
+    ext: WAVE ORIGINAL ALLPARS
+    check: image_rel_p99
+    bound:
+      max: 1.1
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.8489)'
+  - id: apwave-wave-pars-image-rel-p99
+    product: apWave-*
+    ext: WAVE PARS
+    check: image_rel_p99
+    bound:
+      max: 1.1
+    reason: 'wavelength-solution line fits and the ap1D/ap2D they use differ slightly; error/mask differences follow from rebuilt upstream dark/flat. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.8489)'

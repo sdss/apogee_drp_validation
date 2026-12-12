@@ -8,4 +8,2799 @@ stages: [makecal]
 selection:
   cals:
   - {type: littrow, id: '13400052'}
-expect: {}
+expect:
+  tasks: ok
+  min_pairs: 9
+  failures:
+  - id: ap1d-3-mask-bit-count-baddark
+    product: ap1D-*
+    ext: '3'
+    check: mask_bit_count:BADDARK
+    bound:
+      max: 40.0
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 32)'
+  - id: apepsf-1-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '1'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.0019
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.001485)'
+  - id: apepsf-1-column-rel-p99-img
+    product: apEPSF-*
+    ext: '1'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.62
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.4952)'
+  - id: apepsf-10-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '10'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00022
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0001695)'
+  - id: apepsf-10-column-rel-p99-img
+    product: apEPSF-*
+    ext: '10'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.05
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03994)'
+  - id: apepsf-100-column-rel-p99-img
+    product: apEPSF-*
+    ext: '100'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.062
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0492)'
+  - id: apepsf-101-column-rel-p99-img
+    product: apEPSF-*
+    ext: '101'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.046
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03614)'
+  - id: apepsf-102-column-rel-p99-img
+    product: apEPSF-*
+    ext: '102'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.046
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03633)'
+  - id: apepsf-103-column-rel-p99-img
+    product: apEPSF-*
+    ext: '103'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.072
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05696)'
+  - id: apepsf-104-column-rel-p99-img
+    product: apEPSF-*
+    ext: '104'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.042
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03288)'
+  - id: apepsf-105-column-rel-p99-img
+    product: apEPSF-*
+    ext: '105'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.042
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03285)'
+  - id: apepsf-106-column-rel-p99-img
+    product: apEPSF-*
+    ext: '106'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.06
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04761)'
+  - id: apepsf-107-column-rel-p99-hi
+    product: apEPSF-*
+    ext: '107'
+    check: column_rel_p99
+    column: HI
+    bound:
+      max: 0.0017
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.00135)'
+  - id: apepsf-107-column-rel-p99-img
+    product: apEPSF-*
+    ext: '107'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.03
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 0.02332)'
+  - id: apepsf-107-column-shape-img
+    product: apEPSF-*
+    ext: '107'
+    check: column_shape
+    column: IMG
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-108-column-rel-p99-img
+    product: apEPSF-*
+    ext: '108'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.038
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02977)'
+  - id: apepsf-109-column-rel-p99-img
+    product: apEPSF-*
+    ext: '109'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.06
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04756)'
+  - id: apepsf-11-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '11'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00029
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0002245)'
+  - id: apepsf-11-column-rel-p99-img
+    product: apEPSF-*
+    ext: '11'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.046
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03659)'
+  - id: apepsf-110-column-rel-p99-img
+    product: apEPSF-*
+    ext: '110'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.039
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03076)'
+  - id: apepsf-111-column-rel-p99-img
+    product: apEPSF-*
+    ext: '111'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.033
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02607)'
+  - id: apepsf-112-column-rel-p99-img
+    product: apEPSF-*
+    ext: '112'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.054
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04315)'
+  - id: apepsf-113-column-rel-p99-hi
+    product: apEPSF-*
+    ext: '113'
+    check: column_rel_p99
+    column: HI
+    bound:
+      max: 0.0017
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.001282)'
+  - id: apepsf-113-column-rel-p99-img
+    product: apEPSF-*
+    ext: '113'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.059
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 0.04676)'
+  - id: apepsf-113-column-shape-img
+    product: apEPSF-*
+    ext: '113'
+    check: column_shape
+    column: IMG
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-114-column-rel-p99-img
+    product: apEPSF-*
+    ext: '114'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.056
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04407)'
+  - id: apepsf-115-column-rel-p99-img
+    product: apEPSF-*
+    ext: '115'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.05
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03982)'
+  - id: apepsf-116-column-rel-p99-img
+    product: apEPSF-*
+    ext: '116'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.036
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02858)'
+  - id: apepsf-117-column-rel-p99-img
+    product: apEPSF-*
+    ext: '117'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.056
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04459)'
+  - id: apepsf-118-column-rel-p99-img
+    product: apEPSF-*
+    ext: '118'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.057
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04485)'
+  - id: apepsf-119-column-rel-p99-img
+    product: apEPSF-*
+    ext: '119'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.041
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03239)'
+  - id: apepsf-12-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '12'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.0002
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.000153)'
+  - id: apepsf-12-column-rel-p99-img
+    product: apEPSF-*
+    ext: '12'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.055
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0439)'
+  - id: apepsf-120-column-rel-p99-img
+    product: apEPSF-*
+    ext: '120'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.11
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.08684)'
+  - id: apepsf-121-column-rel-p99-img
+    product: apEPSF-*
+    ext: '121'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.12
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.09391)'
+  - id: apepsf-122-column-rel-p99-img
+    product: apEPSF-*
+    ext: '122'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.038
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02993)'
+  - id: apepsf-123-column-rel-p99-img
+    product: apEPSF-*
+    ext: '123'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.038
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03005)'
+  - id: apepsf-124-column-rel-p99-img
+    product: apEPSF-*
+    ext: '124'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.043
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03405)'
+  - id: apepsf-125-column-rel-p99-img
+    product: apEPSF-*
+    ext: '125'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.034
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02678)'
+  - id: apepsf-126-column-rel-p99-img
+    product: apEPSF-*
+    ext: '126'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.04
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03123)'
+  - id: apepsf-127-column-rel-p99-img
+    product: apEPSF-*
+    ext: '127'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.048
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03792)'
+  - id: apepsf-128-column-rel-p99-img
+    product: apEPSF-*
+    ext: '128'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.06
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04727)'
+  - id: apepsf-129-column-rel-p99-img
+    product: apEPSF-*
+    ext: '129'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.057
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04535)'
+  - id: apepsf-13-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '13'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00027
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.000215)'
+  - id: apepsf-13-column-rel-p99-img
+    product: apEPSF-*
+    ext: '13'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.049
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03887)'
+  - id: apepsf-130-column-rel-p99-img
+    product: apEPSF-*
+    ext: '130'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.066
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05253)'
+  - id: apepsf-131-column-rel-p99-img
+    product: apEPSF-*
+    ext: '131'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.049
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03854)'
+  - id: apepsf-132-column-rel-p99-img
+    product: apEPSF-*
+    ext: '132'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.048
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03777)'
+  - id: apepsf-133-column-rel-p99-img
+    product: apEPSF-*
+    ext: '133'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.047
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03722)'
+  - id: apepsf-134-column-rel-p99-img
+    product: apEPSF-*
+    ext: '134'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.048
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03785)'
+  - id: apepsf-135-column-rel-p99-img
+    product: apEPSF-*
+    ext: '135'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.051
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04024)'
+  - id: apepsf-136-column-rel-p99-img
+    product: apEPSF-*
+    ext: '136'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.05
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03962)'
+  - id: apepsf-137-column-rel-p99-img
+    product: apEPSF-*
+    ext: '137'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.034
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0265)'
+  - id: apepsf-138-column-rel-p99-img
+    product: apEPSF-*
+    ext: '138'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.039
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03075)'
+  - id: apepsf-139-column-rel-p99-img
+    product: apEPSF-*
+    ext: '139'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.036
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02803)'
+  - id: apepsf-14-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '14'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00025
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0001934)'
+  - id: apepsf-14-column-rel-p99-img
+    product: apEPSF-*
+    ext: '14'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.05
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03924)'
+  - id: apepsf-140-column-rel-p99-img
+    product: apEPSF-*
+    ext: '140'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.036
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02869)'
+  - id: apepsf-141-column-rel-p99-img
+    product: apEPSF-*
+    ext: '141'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.046
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03623)'
+  - id: apepsf-142-column-rel-p99-img
+    product: apEPSF-*
+    ext: '142'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.039
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03101)'
+  - id: apepsf-143-column-rel-p99-img
+    product: apEPSF-*
+    ext: '143'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.036
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02816)'
+  - id: apepsf-144-column-rel-p99-img
+    product: apEPSF-*
+    ext: '144'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.04
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03164)'
+  - id: apepsf-145-column-rel-p99-img
+    product: apEPSF-*
+    ext: '145'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.042
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03318)'
+  - id: apepsf-146-column-rel-p99-img
+    product: apEPSF-*
+    ext: '146'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.033
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02626)'
+  - id: apepsf-147-column-rel-p99-img
+    product: apEPSF-*
+    ext: '147'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.04
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0314)'
+  - id: apepsf-148-column-rel-p99-img
+    product: apEPSF-*
+    ext: '148'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.052
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0414)'
+  - id: apepsf-149-column-rel-p99-img
+    product: apEPSF-*
+    ext: '149'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.05
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03949)'
+  - id: apepsf-15-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '15'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00023
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0001815)'
+  - id: apepsf-15-column-rel-p99-img
+    product: apEPSF-*
+    ext: '15'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.054
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04248)'
+  - id: apepsf-150-column-rel-p99-img
+    product: apEPSF-*
+    ext: '150'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.11
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.08422)'
+  - id: apepsf-151-column-rel-p99-hi
+    product: apEPSF-*
+    ext: '151'
+    check: column_rel_p99
+    column: HI
+    bound:
+      max: 0.0013
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0009634)'
+  - id: apepsf-151-column-rel-p99-img
+    product: apEPSF-*
+    ext: '151'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.1
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 0.07964)'
+  - id: apepsf-151-column-shape-img
+    product: apEPSF-*
+    ext: '151'
+    check: column_shape
+    column: IMG
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-152-column-rel-p99-img
+    product: apEPSF-*
+    ext: '152'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.059
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0469)'
+  - id: apepsf-153-column-rel-p99-img
+    product: apEPSF-*
+    ext: '153'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.068
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05407)'
+  - id: apepsf-154-column-rel-p99-img
+    product: apEPSF-*
+    ext: '154'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.074
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05908)'
+  - id: apepsf-155-column-rel-p99-img
+    product: apEPSF-*
+    ext: '155'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.079
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.06295)'
+  - id: apepsf-156-column-rel-p99-img
+    product: apEPSF-*
+    ext: '156'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.078
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0617)'
+  - id: apepsf-157-column-rel-p99-img
+    product: apEPSF-*
+    ext: '157'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.076
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.06035)'
+  - id: apepsf-158-column-rel-p99-img
+    product: apEPSF-*
+    ext: '158'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.074
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05845)'
+  - id: apepsf-159-column-rel-p99-img
+    product: apEPSF-*
+    ext: '159'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.052
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04125)'
+  - id: apepsf-16-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '16'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00023
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0001817)'
+  - id: apepsf-16-column-rel-p99-img
+    product: apEPSF-*
+    ext: '16'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.074
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05842)'
+  - id: apepsf-160-column-rel-p99-img
+    product: apEPSF-*
+    ext: '160'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.049
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03905)'
+  - id: apepsf-161-column-rel-p99-img
+    product: apEPSF-*
+    ext: '161'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.06
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04794)'
+  - id: apepsf-162-column-rel-p99-img
+    product: apEPSF-*
+    ext: '162'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.074
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05897)'
+  - id: apepsf-163-column-rel-p99-img
+    product: apEPSF-*
+    ext: '163'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.076
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.06044)'
+  - id: apepsf-164-column-rel-p99-img
+    product: apEPSF-*
+    ext: '164'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.059
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04648)'
+  - id: apepsf-165-column-rel-p99-img
+    product: apEPSF-*
+    ext: '165'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.054
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04294)'
+  - id: apepsf-166-column-rel-p99-img
+    product: apEPSF-*
+    ext: '166'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.16
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.1261)'
+  - id: apepsf-167-column-rel-p99-img
+    product: apEPSF-*
+    ext: '167'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.11
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.08267)'
+  - id: apepsf-168-column-rel-p99-img
+    product: apEPSF-*
+    ext: '168'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.063
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04975)'
+  - id: apepsf-169-column-rel-p99-img
+    product: apEPSF-*
+    ext: '169'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.069
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05475)'
+  - id: apepsf-17-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '17'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00016
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.000123)'
+  - id: apepsf-17-column-rel-p99-img
+    product: apEPSF-*
+    ext: '17'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.047
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03754)'
+  - id: apepsf-170-column-rel-p99-img
+    product: apEPSF-*
+    ext: '170'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.054
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04313)'
+  - id: apepsf-171-column-rel-p99-img
+    product: apEPSF-*
+    ext: '171'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.042
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03323)'
+  - id: apepsf-172-column-rel-p99-img
+    product: apEPSF-*
+    ext: '172'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.04
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03137)'
+  - id: apepsf-173-column-rel-p99-img
+    product: apEPSF-*
+    ext: '173'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.042
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03307)'
+  - id: apepsf-174-column-rel-p99-img
+    product: apEPSF-*
+    ext: '174'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.051
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04)'
+  - id: apepsf-175-column-rel-p99-img
+    product: apEPSF-*
+    ext: '175'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.041
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03262)'
+  - id: apepsf-176-column-rel-p99-img
+    product: apEPSF-*
+    ext: '176'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.051
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04007)'
+  - id: apepsf-177-column-rel-p99-img
+    product: apEPSF-*
+    ext: '177'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.042
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03346)'
+  - id: apepsf-178-column-rel-p99-img
+    product: apEPSF-*
+    ext: '178'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.044
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03472)'
+  - id: apepsf-179-column-rel-p99-img
+    product: apEPSF-*
+    ext: '179'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.047
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03699)'
+  - id: apepsf-18-column-rel-p99-img
+    product: apEPSF-*
+    ext: '18'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.052
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04159)'
+  - id: apepsf-180-column-rel-p99-img
+    product: apEPSF-*
+    ext: '180'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.073
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05795)'
+  - id: apepsf-181-column-rel-p99-img
+    product: apEPSF-*
+    ext: '181'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.099
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.07879)'
+  - id: apepsf-182-column-rel-p99-img
+    product: apEPSF-*
+    ext: '182'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.18
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.1369)'
+  - id: apepsf-183-column-rel-p99-img
+    product: apEPSF-*
+    ext: '183'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.093
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.07421)'
+  - id: apepsf-184-column-rel-p99-img
+    product: apEPSF-*
+    ext: '184'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.13
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.102)'
+  - id: apepsf-185-column-rel-p99-img
+    product: apEPSF-*
+    ext: '185'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.051
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04007)'
+  - id: apepsf-186-column-rel-p99-img
+    product: apEPSF-*
+    ext: '186'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.074
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05883)'
+  - id: apepsf-187-column-rel-p99-img
+    product: apEPSF-*
+    ext: '187'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.051
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04019)'
+  - id: apepsf-188-column-rel-p99-img
+    product: apEPSF-*
+    ext: '188'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.043
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 0.03427)'
+  - id: apepsf-188-column-rel-p99-lo
+    product: apEPSF-*
+    ext: '188'
+    check: column_rel_p99
+    column: LO
+    bound:
+      max: 0.00099
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0007862)'
+  - id: apepsf-188-column-shape-img
+    product: apEPSF-*
+    ext: '188'
+    check: column_shape
+    column: IMG
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-189-column-rel-p99-img
+    product: apEPSF-*
+    ext: '189'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.03
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02331)'
+  - id: apepsf-19-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '19'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00014
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0001091)'
+  - id: apepsf-19-column-rel-p99-img
+    product: apEPSF-*
+    ext: '19'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.048
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03799)'
+  - id: apepsf-190-column-rel-p99-img
+    product: apEPSF-*
+    ext: '190'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.033
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0256)'
+  - id: apepsf-191-column-rel-p99-img
+    product: apEPSF-*
+    ext: '191'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.034
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02713)'
+  - id: apepsf-192-column-rel-p99-img
+    product: apEPSF-*
+    ext: '192'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.052
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04114)'
+  - id: apepsf-193-column-rel-p99-img
+    product: apEPSF-*
+    ext: '193'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.056
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04449)'
+  - id: apepsf-194-column-rel-p99-img
+    product: apEPSF-*
+    ext: '194'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.038
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02998)'
+  - id: apepsf-195-column-rel-p99-img
+    product: apEPSF-*
+    ext: '195'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.037
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02915)'
+  - id: apepsf-196-column-rel-p99-img
+    product: apEPSF-*
+    ext: '196'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.046
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03674)'
+  - id: apepsf-197-column-rel-p99-img
+    product: apEPSF-*
+    ext: '197'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.042
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03329)'
+  - id: apepsf-198-column-rel-p99-img
+    product: apEPSF-*
+    ext: '198'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.046
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03644)'
+  - id: apepsf-199-column-rel-p99-img
+    product: apEPSF-*
+    ext: '199'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.041
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03253)'
+  - id: apepsf-2-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '2'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.0012
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0008865)'
+  - id: apepsf-2-column-rel-p99-img
+    product: apEPSF-*
+    ext: '2'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.058
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04633)'
+  - id: apepsf-20-column-rel-p99-hi
+    product: apEPSF-*
+    ext: '20'
+    check: column_rel_p99
+    column: HI
+    bound:
+      max: 0.008
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.006329)'
+  - id: apepsf-20-column-rel-p99-img
+    product: apEPSF-*
+    ext: '20'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.041
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 0.03266)'
+  - id: apepsf-20-column-shape-img
+    product: apEPSF-*
+    ext: '20'
+    check: column_shape
+    column: IMG
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-200-column-rel-p99-img
+    product: apEPSF-*
+    ext: '200'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.048
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03827)'
+  - id: apepsf-201-column-rel-p99-img
+    product: apEPSF-*
+    ext: '201'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.061
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04827)'
+  - id: apepsf-202-column-rel-p99-img
+    product: apEPSF-*
+    ext: '202'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.52
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.4152)'
+  - id: apepsf-203-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '203'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00025
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0001998)'
+  - id: apepsf-203-column-rel-p99-img
+    product: apEPSF-*
+    ext: '203'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.46
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.3635)'
+  - id: apepsf-204-column-rel-p99-img
+    product: apEPSF-*
+    ext: '204'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.38
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.302)'
+  - id: apepsf-205-column-rel-p99-img
+    product: apEPSF-*
+    ext: '205'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.42
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.3289)'
+  - id: apepsf-206-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '206'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00024
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0001863)'
+  - id: apepsf-206-column-rel-p99-img
+    product: apEPSF-*
+    ext: '206'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.54
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.4288)'
+  - id: apepsf-207-column-rel-p99-img
+    product: apEPSF-*
+    ext: '207'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.41
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.3271)'
+  - id: apepsf-208-column-rel-p99-img
+    product: apEPSF-*
+    ext: '208'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.043
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03438)'
+  - id: apepsf-209-column-rel-p99-img
+    product: apEPSF-*
+    ext: '209'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.047
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03735)'
+  - id: apepsf-21-column-rel-p99-img
+    product: apEPSF-*
+    ext: '21'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.049
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03914)'
+  - id: apepsf-210-column-rel-p99-img
+    product: apEPSF-*
+    ext: '210'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.085
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.06771)'
+  - id: apepsf-211-column-rel-p99-img
+    product: apEPSF-*
+    ext: '211'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.083
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.06573)'
+  - id: apepsf-212-column-rel-p99-img
+    product: apEPSF-*
+    ext: '212'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.037
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02923)'
+  - id: apepsf-213-column-rel-p99-img
+    product: apEPSF-*
+    ext: '213'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.057
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04493)'
+  - id: apepsf-214-column-rel-p99-img
+    product: apEPSF-*
+    ext: '214'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.05
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03939)'
+  - id: apepsf-215-column-rel-p99-img
+    product: apEPSF-*
+    ext: '215'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.036
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0284)'
+  - id: apepsf-216-column-rel-p99-img
+    product: apEPSF-*
+    ext: '216'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.047
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03691)'
+  - id: apepsf-217-column-rel-p99-hi
+    product: apEPSF-*
+    ext: '217'
+    check: column_rel_p99
+    column: HI
+    bound:
+      max: 0.00085
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0006748)'
+  - id: apepsf-217-column-rel-p99-img
+    product: apEPSF-*
+    ext: '217'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.048
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 0.03765)'
+  - id: apepsf-217-column-shape-img
+    product: apEPSF-*
+    ext: '217'
+    check: column_shape
+    column: IMG
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-218-column-rel-p99-img
+    product: apEPSF-*
+    ext: '218'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.037
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02911)'
+  - id: apepsf-219-column-rel-p99-img
+    product: apEPSF-*
+    ext: '219'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.049
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03902)'
+  - id: apepsf-22-column-rel-p99-img
+    product: apEPSF-*
+    ext: '22'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.07
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05534)'
+  - id: apepsf-220-column-rel-p99-img
+    product: apEPSF-*
+    ext: '220'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.039
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03073)'
+  - id: apepsf-221-column-rel-p99-img
+    product: apEPSF-*
+    ext: '221'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.029
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02264)'
+  - id: apepsf-222-column-rel-p99-img
+    product: apEPSF-*
+    ext: '222'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.042
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03357)'
+  - id: apepsf-223-column-rel-p99-img
+    product: apEPSF-*
+    ext: '223'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.047
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03703)'
+  - id: apepsf-224-column-rel-p99-img
+    product: apEPSF-*
+    ext: '224'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.039
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03053)'
+  - id: apepsf-225-column-rel-p99-img
+    product: apEPSF-*
+    ext: '225'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.046
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03604)'
+  - id: apepsf-226-column-rel-p99-img
+    product: apEPSF-*
+    ext: '226'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.038
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02962)'
+  - id: apepsf-227-column-rel-p99-img
+    product: apEPSF-*
+    ext: '227'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.037
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02891)'
+  - id: apepsf-228-column-rel-p99-img
+    product: apEPSF-*
+    ext: '228'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.041
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03236)'
+  - id: apepsf-229-column-rel-p99-img
+    product: apEPSF-*
+    ext: '229'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.073
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05818)'
+  - id: apepsf-23-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '23'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00015
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0001164)'
+  - id: apepsf-23-column-rel-p99-img
+    product: apEPSF-*
+    ext: '23'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.052
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04112)'
+  - id: apepsf-230-column-rel-p99-img
+    product: apEPSF-*
+    ext: '230'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.14
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.1108)'
+  - id: apepsf-231-column-rel-p99-img
+    product: apEPSF-*
+    ext: '231'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.19
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.1512)'
+  - id: apepsf-232-column-rel-p99-img
+    product: apEPSF-*
+    ext: '232'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.091
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.07277)'
+  - id: apepsf-233-column-rel-p99-img
+    product: apEPSF-*
+    ext: '233'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.13
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.1027)'
+  - id: apepsf-234-column-rel-p99-img
+    product: apEPSF-*
+    ext: '234'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.033
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 0.02601)'
+  - id: apepsf-234-column-rel-p99-lo
+    product: apEPSF-*
+    ext: '234'
+    check: column_rel_p99
+    column: LO
+    bound:
+      max: 0.0008
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0006321)'
+  - id: apepsf-234-column-shape-img
+    product: apEPSF-*
+    ext: '234'
+    check: column_shape
+    column: IMG
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-235-column-rel-p99-hi
+    product: apEPSF-*
+    ext: '235'
+    check: column_rel_p99
+    column: HI
+    bound:
+      max: 0.00079
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0006258)'
+  - id: apepsf-235-column-rel-p99-img
+    product: apEPSF-*
+    ext: '235'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.076
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 0.06039)'
+  - id: apepsf-235-column-shape-img
+    product: apEPSF-*
+    ext: '235'
+    check: column_shape
+    column: IMG
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-236-column-rel-p99-img
+    product: apEPSF-*
+    ext: '236'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.095
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.07586)'
+  - id: apepsf-237-column-rel-p99-img
+    product: apEPSF-*
+    ext: '237'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.16
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.1255)'
+  - id: apepsf-238-column-rel-p99-img
+    product: apEPSF-*
+    ext: '238'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.11
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.08149)'
+  - id: apepsf-239-column-rel-p99-img
+    product: apEPSF-*
+    ext: '239'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.098
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.07816)'
+  - id: apepsf-24-column-rel-p99-img
+    product: apEPSF-*
+    ext: '24'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.051
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04044)'
+  - id: apepsf-240-column-rel-p99-img
+    product: apEPSF-*
+    ext: '240'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.09
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.07129)'
+  - id: apepsf-241-column-rel-p99-img
+    product: apEPSF-*
+    ext: '241'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.075
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05981)'
+  - id: apepsf-242-column-rel-p99-img
+    product: apEPSF-*
+    ext: '242'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.076
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.06008)'
+  - id: apepsf-243-column-rel-p99-img
+    product: apEPSF-*
+    ext: '243'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.067
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05303)'
+  - id: apepsf-244-column-rel-p99-img
+    product: apEPSF-*
+    ext: '244'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.041
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 0.03261)'
+  - id: apepsf-244-column-rel-p99-lo
+    product: apEPSF-*
+    ext: '244'
+    check: column_rel_p99
+    column: LO
+    bound:
+      max: 0.00077
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0006086)'
+  - id: apepsf-244-column-shape-img
+    product: apEPSF-*
+    ext: '244'
+    check: column_shape
+    column: IMG
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-245-column-rel-p99-img
+    product: apEPSF-*
+    ext: '245'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.066
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05233)'
+  - id: apepsf-246-column-rel-p99-img
+    product: apEPSF-*
+    ext: '246'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.067
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05348)'
+  - id: apepsf-247-column-rel-p99-img
+    product: apEPSF-*
+    ext: '247'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.065
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05132)'
+  - id: apepsf-248-column-rel-p99-img
+    product: apEPSF-*
+    ext: '248'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.063
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04981)'
+  - id: apepsf-249-column-rel-p99-img
+    product: apEPSF-*
+    ext: '249'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.069
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05514)'
+  - id: apepsf-25-column-rel-p99-img
+    product: apEPSF-*
+    ext: '25'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.052
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04138)'
+  - id: apepsf-250-column-rel-p99-img
+    product: apEPSF-*
+    ext: '250'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.067
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05283)'
+  - id: apepsf-251-column-rel-p99-img
+    product: apEPSF-*
+    ext: '251'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.072
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05721)'
+  - id: apepsf-252-column-rel-p99-img
+    product: apEPSF-*
+    ext: '252'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.072
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05703)'
+  - id: apepsf-253-column-rel-p99-img
+    product: apEPSF-*
+    ext: '253'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.062
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04888)'
+  - id: apepsf-254-column-rel-p99-img
+    product: apEPSF-*
+    ext: '254'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.06
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04796)'
+  - id: apepsf-255-column-rel-p99-img
+    product: apEPSF-*
+    ext: '255'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.064
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05044)'
+  - id: apepsf-256-column-rel-p99-img
+    product: apEPSF-*
+    ext: '256'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.047
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03703)'
+  - id: apepsf-257-column-rel-p99-img
+    product: apEPSF-*
+    ext: '257'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.053
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04231)'
+  - id: apepsf-258-column-rel-p99-img
+    product: apEPSF-*
+    ext: '258'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.056
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04434)'
+  - id: apepsf-259-column-rel-p99-img
+    product: apEPSF-*
+    ext: '259'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.051
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04037)'
+  - id: apepsf-26-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '26'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00015
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0001145)'
+  - id: apepsf-26-column-rel-p99-img
+    product: apEPSF-*
+    ext: '26'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.067
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05335)'
+  - id: apepsf-260-column-rel-p99-img
+    product: apEPSF-*
+    ext: '260'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.044
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03466)'
+  - id: apepsf-261-column-rel-p99-img
+    product: apEPSF-*
+    ext: '261'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.051
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04018)'
+  - id: apepsf-262-column-rel-p99-img
+    product: apEPSF-*
+    ext: '262'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.072
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05681)'
+  - id: apepsf-263-column-rel-p99-img
+    product: apEPSF-*
+    ext: '263'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.037
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02904)'
+  - id: apepsf-264-column-rel-p99-img
+    product: apEPSF-*
+    ext: '264'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.035
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0275)'
+  - id: apepsf-265-column-rel-p99-img
+    product: apEPSF-*
+    ext: '265'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.036
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02834)'
+  - id: apepsf-266-column-rel-p99-img
+    product: apEPSF-*
+    ext: '266'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.044
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03514)'
+  - id: apepsf-267-column-rel-p99-img
+    product: apEPSF-*
+    ext: '267'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.056
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04471)'
+  - id: apepsf-268-column-rel-p99-img
+    product: apEPSF-*
+    ext: '268'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.056
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04406)'
+  - id: apepsf-269-column-rel-p99-img
+    product: apEPSF-*
+    ext: '269'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.043
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03372)'
+  - id: apepsf-27-column-rel-p99-img
+    product: apEPSF-*
+    ext: '27'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.085
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.06745)'
+  - id: apepsf-270-column-rel-p99-hi
+    product: apEPSF-*
+    ext: '270'
+    check: column_rel_p99
+    column: HI
+    bound:
+      max: 0.00069
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0005461)'
+  - id: apepsf-270-column-rel-p99-img
+    product: apEPSF-*
+    ext: '270'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.12
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 0.0886)'
+  - id: apepsf-270-column-shape-img
+    product: apEPSF-*
+    ext: '270'
+    check: column_shape
+    column: IMG
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-271-column-rel-p99-img
+    product: apEPSF-*
+    ext: '271'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.097
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.07705)'
+  - id: apepsf-272-column-rel-p99-img
+    product: apEPSF-*
+    ext: '272'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 1.1
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.8078)'
+  - id: apepsf-273-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '273'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00016
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0001265)'
+  - id: apepsf-273-column-rel-p99-img
+    product: apEPSF-*
+    ext: '273'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.61
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.4826)'
+  - id: apepsf-274-column-rel-p99-img
+    product: apEPSF-*
+    ext: '274'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 1.2
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.8827)'
+  - id: apepsf-275-column-rel-p99-img
+    product: apEPSF-*
+    ext: '275'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.084
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.06696)'
+  - id: apepsf-276-column-rel-p99-img
+    product: apEPSF-*
+    ext: '276'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.091
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.07218)'
+  - id: apepsf-277-column-rel-p99-img
+    product: apEPSF-*
+    ext: '277'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.056
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0448)'
+  - id: apepsf-278-column-rel-p99-img
+    product: apEPSF-*
+    ext: '278'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.096
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.07655)'
+  - id: apepsf-279-column-rel-p99-img
+    product: apEPSF-*
+    ext: '279'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.11
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.08356)'
+  - id: apepsf-28-column-rel-p99-img
+    product: apEPSF-*
+    ext: '28'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.086
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.06842)'
+  - id: apepsf-280-column-rel-p99-img
+    product: apEPSF-*
+    ext: '280'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.047
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03687)'
+  - id: apepsf-281-column-rel-p99-img
+    product: apEPSF-*
+    ext: '281'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.063
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0503)'
+  - id: apepsf-282-column-rel-p99-img
+    product: apEPSF-*
+    ext: '282'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.058
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04577)'
+  - id: apepsf-283-column-rel-p99-img
+    product: apEPSF-*
+    ext: '283'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.039
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03058)'
+  - id: apepsf-284-column-rel-p99-img
+    product: apEPSF-*
+    ext: '284'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.045
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03534)'
+  - id: apepsf-285-column-rel-p99-img
+    product: apEPSF-*
+    ext: '285'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.042
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0336)'
+  - id: apepsf-286-column-rel-p99-img
+    product: apEPSF-*
+    ext: '286'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.043
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03401)'
+  - id: apepsf-287-column-rel-p99-img
+    product: apEPSF-*
+    ext: '287'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.049
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03917)'
+  - id: apepsf-288-column-rel-p99-img
+    product: apEPSF-*
+    ext: '288'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.052
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04146)'
+  - id: apepsf-289-column-rel-p99-img
+    product: apEPSF-*
+    ext: '289'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.073
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05794)'
+  - id: apepsf-29-column-rel-p99-img
+    product: apEPSF-*
+    ext: '29'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.056
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04463)'
+  - id: apepsf-290-column-rel-p99-img
+    product: apEPSF-*
+    ext: '290'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.049
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03879)'
+  - id: apepsf-291-column-rel-p99-img
+    product: apEPSF-*
+    ext: '291'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.062
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04939)'
+  - id: apepsf-292-column-rel-p99-img
+    product: apEPSF-*
+    ext: '292'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.057
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04517)'
+  - id: apepsf-293-column-rel-p99-img
+    product: apEPSF-*
+    ext: '293'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.043
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03385)'
+  - id: apepsf-294-column-rel-p99-img
+    product: apEPSF-*
+    ext: '294'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.042
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03315)'
+  - id: apepsf-295-column-rel-p99-img
+    product: apEPSF-*
+    ext: '295'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.052
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04137)'
+  - id: apepsf-296-column-rel-p99-img
+    product: apEPSF-*
+    ext: '296'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.073
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05821)'
+  - id: apepsf-297-column-rel-p99-img
+    product: apEPSF-*
+    ext: '297'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.097
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0775)'
+  - id: apepsf-298-column-rel-p99-img
+    product: apEPSF-*
+    ext: '298'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.071
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05629)'
+  - id: apepsf-299-column-rel-p99-img
+    product: apEPSF-*
+    ext: '299'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.072
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05687)'
+  - id: apepsf-3-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '3'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.0012
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 0.0008858)'
+  - id: apepsf-3-column-rel-p99-img
+    product: apEPSF-*
+    ext: '3'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.07
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05577)'
+  - id: apepsf-30-column-rel-p99-img
+    product: apEPSF-*
+    ext: '30'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.095
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.07598)'
+  - id: apepsf-300-column-rel-p99-img
+    product: apEPSF-*
+    ext: '300'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.82
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.656)'
+  - id: apepsf-31-column-rel-p99-img
+    product: apEPSF-*
+    ext: '31'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.11
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.08294)'
+  - id: apepsf-32-column-rel-p99-img
+    product: apEPSF-*
+    ext: '32'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.093
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0738)'
+  - id: apepsf-33-column-rel-p99-img
+    product: apEPSF-*
+    ext: '33'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.078
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.06178)'
+  - id: apepsf-34-column-rel-p99-img
+    product: apEPSF-*
+    ext: '34'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.11
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.08342)'
+  - id: apepsf-35-column-rel-p99-img
+    product: apEPSF-*
+    ext: '35'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.11
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.08564)'
+  - id: apepsf-36-column-rel-p99-img
+    product: apEPSF-*
+    ext: '36'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.098
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.07805)'
+  - id: apepsf-37-column-rel-p99-img
+    product: apEPSF-*
+    ext: '37'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.12
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.08956)'
+  - id: apepsf-38-column-rel-p99-img
+    product: apEPSF-*
+    ext: '38'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.12
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.08845)'
+  - id: apepsf-39-column-rel-p99-img
+    product: apEPSF-*
+    ext: '39'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.11
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0805)'
+  - id: apepsf-4-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '4'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00065
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0005184)'
+  - id: apepsf-4-column-rel-p99-img
+    product: apEPSF-*
+    ext: '4'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.052
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04128)'
+  - id: apepsf-40-column-rel-p99-img
+    product: apEPSF-*
+    ext: '40'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.13
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.1036)'
+  - id: apepsf-41-column-rel-p99-img
+    product: apEPSF-*
+    ext: '41'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.12
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.09354)'
+  - id: apepsf-42-column-rel-p99-img
+    product: apEPSF-*
+    ext: '42'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.1
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.07982)'
+  - id: apepsf-43-column-rel-p99-img
+    product: apEPSF-*
+    ext: '43'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.077
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.06114)'
+  - id: apepsf-44-column-rel-p99-img
+    product: apEPSF-*
+    ext: '44'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.079
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.06245)'
+  - id: apepsf-45-column-rel-p99-img
+    product: apEPSF-*
+    ext: '45'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.076
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.06041)'
+  - id: apepsf-46-column-rel-p99-img
+    product: apEPSF-*
+    ext: '46'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.099
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.07907)'
+  - id: apepsf-47-column-rel-p99-img
+    product: apEPSF-*
+    ext: '47'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.096
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.07627)'
+  - id: apepsf-48-column-rel-p99-img
+    product: apEPSF-*
+    ext: '48'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.099
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.07852)'
+  - id: apepsf-49-column-rel-p99-img
+    product: apEPSF-*
+    ext: '49'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.097
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.07719)'
+  - id: apepsf-5-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '5'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.0006
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0004726)'
+  - id: apepsf-5-column-rel-p99-img
+    product: apEPSF-*
+    ext: '5'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.055
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04339)'
+  - id: apepsf-50-column-rel-p99-img
+    product: apEPSF-*
+    ext: '50'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.072
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05713)'
+  - id: apepsf-51-column-rel-p99-img
+    product: apEPSF-*
+    ext: '51'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.046
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03639)'
+  - id: apepsf-52-column-rel-p99-img
+    product: apEPSF-*
+    ext: '52'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.054
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04281)'
+  - id: apepsf-53-column-rel-p99-img
+    product: apEPSF-*
+    ext: '53'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.076
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.06016)'
+  - id: apepsf-54-column-rel-p99-img
+    product: apEPSF-*
+    ext: '54'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.061
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0482)'
+  - id: apepsf-55-column-rel-p99-img
+    product: apEPSF-*
+    ext: '55'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.049
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03876)'
+  - id: apepsf-56-column-rel-p99-img
+    product: apEPSF-*
+    ext: '56'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.049
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03874)'
+  - id: apepsf-57-column-rel-p99-img
+    product: apEPSF-*
+    ext: '57'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.064
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05054)'
+  - id: apepsf-58-column-rel-p99-img
+    product: apEPSF-*
+    ext: '58'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.058
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04627)'
+  - id: apepsf-59-column-rel-p99-img
+    product: apEPSF-*
+    ext: '59'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.053
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04217)'
+  - id: apepsf-6-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '6'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00076
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 0.0006031)'
+  - id: apepsf-6-column-rel-p99-img
+    product: apEPSF-*
+    ext: '6'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.07
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0555)'
+  - id: apepsf-60-column-rel-p99-img
+    product: apEPSF-*
+    ext: '60'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.059
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04718)'
+  - id: apepsf-61-column-rel-p99-img
+    product: apEPSF-*
+    ext: '61'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.057
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04496)'
+  - id: apepsf-62-column-rel-p99-img
+    product: apEPSF-*
+    ext: '62'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.053
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04229)'
+  - id: apepsf-63-column-rel-p99-img
+    product: apEPSF-*
+    ext: '63'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.038
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02992)'
+  - id: apepsf-64-column-rel-p99-img
+    product: apEPSF-*
+    ext: '64'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.048
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03768)'
+  - id: apepsf-65-column-rel-p99-img
+    product: apEPSF-*
+    ext: '65'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.06
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04754)'
+  - id: apepsf-66-column-rel-p99-img
+    product: apEPSF-*
+    ext: '66'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.049
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03879)'
+  - id: apepsf-67-column-rel-p99-img
+    product: apEPSF-*
+    ext: '67'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.048
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0379)'
+  - id: apepsf-68-column-rel-p99-img
+    product: apEPSF-*
+    ext: '68'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.051
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04043)'
+  - id: apepsf-69-column-rel-p99-img
+    product: apEPSF-*
+    ext: '69'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.069
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05504)'
+  - id: apepsf-7-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '7'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00051
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0004046)'
+  - id: apepsf-7-column-rel-p99-img
+    product: apEPSF-*
+    ext: '7'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.06
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04733)'
+  - id: apepsf-70-column-rel-p99-img
+    product: apEPSF-*
+    ext: '70'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.045
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03549)'
+  - id: apepsf-71-column-rel-p99-img
+    product: apEPSF-*
+    ext: '71'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.052
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04113)'
+  - id: apepsf-72-column-rel-p99-img
+    product: apEPSF-*
+    ext: '72'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.06
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04769)'
+  - id: apepsf-73-column-rel-p99-img
+    product: apEPSF-*
+    ext: '73'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.04
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03182)'
+  - id: apepsf-74-column-rel-p99-img
+    product: apEPSF-*
+    ext: '74'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.034
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.02659)'
+  - id: apepsf-75-column-rel-p99-img
+    product: apEPSF-*
+    ext: '75'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.055
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04323)'
+  - id: apepsf-76-column-rel-p99-img
+    product: apEPSF-*
+    ext: '76'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.04
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03179)'
+  - id: apepsf-77-column-rel-p99-img
+    product: apEPSF-*
+    ext: '77'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.05
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03925)'
+  - id: apepsf-78-column-rel-p99-img
+    product: apEPSF-*
+    ext: '78'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.052
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04101)'
+  - id: apepsf-79-column-rel-p99-img
+    product: apEPSF-*
+    ext: '79'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.057
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04557)'
+  - id: apepsf-8-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '8'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00062
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 0.0004935)'
+  - id: apepsf-8-column-rel-p99-img
+    product: apEPSF-*
+    ext: '8'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.066
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05268)'
+  - id: apepsf-80-column-rel-p99-img
+    product: apEPSF-*
+    ext: '80'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.054
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0425)'
+  - id: apepsf-81-column-rel-p99-img
+    product: apEPSF-*
+    ext: '81'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.044
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03473)'
+  - id: apepsf-82-column-rel-p99-img
+    product: apEPSF-*
+    ext: '82'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.053
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04176)'
+  - id: apepsf-83-column-rel-p99-img
+    product: apEPSF-*
+    ext: '83'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.054
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04281)'
+  - id: apepsf-84-column-rel-p99-img
+    product: apEPSF-*
+    ext: '84'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.052
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04138)'
+  - id: apepsf-85-column-rel-p99-img
+    product: apEPSF-*
+    ext: '85'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.057
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04526)'
+  - id: apepsf-86-column-rel-p99-img
+    product: apEPSF-*
+    ext: '86'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.056
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04456)'
+  - id: apepsf-87-column-rel-p99-img
+    product: apEPSF-*
+    ext: '87'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.064
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0506)'
+  - id: apepsf-88-column-rel-p99-img
+    product: apEPSF-*
+    ext: '88'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.06
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04725)'
+  - id: apepsf-89-column-rel-p99-img
+    product: apEPSF-*
+    ext: '89'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.05
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03978)'
+  - id: apepsf-9-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '9'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00043
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 0.000344)'
+  - id: apepsf-9-column-rel-p99-img
+    product: apEPSF-*
+    ext: '9'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.064
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05115)'
+  - id: apepsf-90-column-rel-p99-img
+    product: apEPSF-*
+    ext: '90'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.067
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05343)'
+  - id: apepsf-91-column-rel-p99-img
+    product: apEPSF-*
+    ext: '91'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.069
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05449)'
+  - id: apepsf-92-column-rel-p99-img
+    product: apEPSF-*
+    ext: '92'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.065
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05121)'
+  - id: apepsf-93-column-rel-p99-img
+    product: apEPSF-*
+    ext: '93'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.046
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0364)'
+  - id: apepsf-94-column-rel-p99-img
+    product: apEPSF-*
+    ext: '94'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.054
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04286)'
+  - id: apepsf-95-column-rel-p99-img
+    product: apEPSF-*
+    ext: '95'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.04
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03152)'
+  - id: apepsf-96-column-rel-p99-img
+    product: apEPSF-*
+    ext: '96'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.042
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03359)'
+  - id: apepsf-97-column-rel-p99-img
+    product: apEPSF-*
+    ext: '97'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.058
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.04603)'
+  - id: apepsf-98-column-rel-p99-img
+    product: apEPSF-*
+    ext: '98'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.046
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03658)'
+  - id: apepsf-99-column-rel-p99-img
+    product: apEPSF-*
+    ext: '99'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.048
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.03827)'
+  - id: aplittrow-0-int-identical
+    product: apLittrow-*
+    ext: '0'
+    check: int_identical
+    bound:
+      max: 3700.0
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 2945)'
+  - id: appsf-1-column-rel-p99-fluxcoef
+    product: apPSF-*
+    ext: '1'
+    check: column_rel_p99
+    column: FLUXCOEF
+    bound:
+      max: 1700000000.0
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 1.319e+09)'
+  - id: appsf-1-column-rel-p99-fwhm
+    product: apPSF-*
+    ext: '1'
+    check: column_rel_p99
+    column: FWHM
+    bound:
+      max: 0.3
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.2379)'
+  - id: appsf-1-column-rel-p99-gaussy
+    product: apPSF-*
+    ext: '1'
+    check: column_rel_p99
+    column: GAUSSY
+    bound:
+      max: 0.0003
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0002377)'
+  - id: appsf-1-column-shape-coef
+    product: apPSF-*
+    ext: '1'
+    check: column_shape
+    column: COEF
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max n/a)'
+  - id: appsf-1-table-columns
+    product: apPSF-*
+    ext: '1'
+    check: table_columns
+    bound:
+      max: 14.0
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 11)'
+  - id: appsf-2-image-rel-p99
+    product: apPSF-*
+    ext: '2'
+    check: image_rel_p99
+    bound:
+      max: 0.66
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.525)'
+  - id: appsf-3-shape
+    product: apPSF-*
+    ext: '3'
+    check: shape
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max n/a)'
+  - id: appsf-4-shape
+    product: apPSF-*
+    ext: '4'
+    check: shape
+    reason: 'Littrow-ghost and trace parameters differ per fiber (column p99) from the rerun 1D/trace. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max n/a)'

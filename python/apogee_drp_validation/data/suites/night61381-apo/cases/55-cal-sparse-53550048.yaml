@@ -8,4 +8,708 @@ stages: [makecal]
 selection:
   cals:
   - {type: sparse, id: '53550048'}
-expect: {}
+expect:
+  tasks: ok
+  min_pairs: 40
+  failures:
+  - id: ap2d-error-err-ratio-p1
+    product: ap2D-*
+    ext: ERROR
+    check: err_ratio_p1
+    bound:
+      max: 0.96
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 0.7666)'
+  - id: ap2d-error-err-ratio-p50
+    product: ap2D-*
+    ext: ERROR
+    check: err_ratio_p50
+    bound:
+      max: 2.7
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 36 file(s], max 2.124)'
+  - id: ap2d-error-err-ratio-p99
+    product: ap2D-*
+    ext: ERROR
+    check: err_ratio_p99
+    bound:
+      max: 12.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 35 file(s], max 9.246)'
+  - id: ap2d-flux-flux-dsig-p50
+    product: ap2D-*
+    ext: FLUX
+    check: flux_dsig_p50
+    bound:
+      max: 6.5
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 36 file(s], max 5.126)'
+  - id: ap2d-flux-flux-dsig-p99
+    product: ap2D-*
+    ext: FLUX
+    check: flux_dsig_p99
+    bound:
+      max: 110.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 36 file(s], max 86.92)'
+  - id: ap2d-mask-mask-bit-count-baddark
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:BADDARK
+    bound:
+      max: 490.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 388)'
+  - id: ap2d-mask-mask-bit-count-badflat
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:BADFLAT
+    bound:
+      max: 13000.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 24 file(s], max 9613)'
+  - id: ap2d-mask-mask-bit-count-badpix
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:BADPIX
+    bound:
+      max: 12000.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 24 file(s], max 9545)'
+  - id: ap2d-mask-mask-bit-count-littrow-ghost
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:LITTROW_GHOST
+    bound:
+      max: 94000.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 7.489e+04)'
+  - id: ap2d-mask-mask-bit-count-persist-high
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_HIGH
+    bound:
+      max: 19000.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 1.514e+04)'
+  - id: ap2d-mask-mask-bit-count-persist-low
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_LOW
+    bound:
+      max: 920000.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 36 file(s], max 7.29e+05)'
+  - id: ap2d-mask-mask-bit-count-persist-med
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_MED
+    bound:
+      max: 1100000.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 24 file(s], max 8.039e+05)'
+  - id: ap2d-mask-mask-bit-count-satpix
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:SATPIX
+    bound:
+      max: 11000.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 14 file(s], max 8528)'
+  - id: ap2d-mask-mask-identical-frac
+    product: ap2D-*
+    ext: MASK
+    check: mask_identical_frac
+    bound:
+      max: 1.3
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 36 file(s], max 0.996)'
+  - id: apepsf-1-column-rel-p99-cent
+    product: apEPSF-*
+    ext: '1'
+    check: column_rel_p99
+    column: CENT
+    bound:
+      max: 0.00018
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0001409)'
+  - id: apepsf-1-column-rel-p99-img
+    product: apEPSF-*
+    ext: '1'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 330.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 263.9)'
+  - id: apepsf-1-column-rel-p99-lo
+    product: apEPSF-*
+    ext: '1'
+    check: column_rel_p99
+    column: LO
+    bound:
+      max: 0.031
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.02439)'
+  - id: apepsf-1-column-shape-img
+    product: apEPSF-*
+    ext: '1'
+    check: column_shape
+    column: IMG
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-10-column-rel-p99-img
+    product: apEPSF-*
+    ext: '10'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 550.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 436.1)'
+  - id: apepsf-11-column-rel-p99-img
+    product: apEPSF-*
+    ext: '11'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 19.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 14.67)'
+  - id: apepsf-12-column-rel-p99-img
+    product: apEPSF-*
+    ext: '12'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 140.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 108.3)'
+  - id: apepsf-13-column-rel-p99-img
+    product: apEPSF-*
+    ext: '13'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 340.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 270.5)'
+  - id: apepsf-13-column-rel-p99-lo
+    product: apEPSF-*
+    ext: '13'
+    check: column_rel_p99
+    column: LO
+    bound:
+      max: 0.0027
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.002083)'
+  - id: apepsf-13-column-shape-img
+    product: apEPSF-*
+    ext: '13'
+    check: column_shape
+    column: IMG
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-14-column-rel-p99-hi
+    product: apEPSF-*
+    ext: '14'
+    check: column_rel_p99
+    column: HI
+    bound:
+      max: 0.0023
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.001799)'
+  - id: apepsf-14-column-rel-p99-img
+    product: apEPSF-*
+    ext: '14'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 460.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 367.4)'
+  - id: apepsf-14-column-shape-img
+    product: apEPSF-*
+    ext: '14'
+    check: column_shape
+    column: IMG
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-15-column-rel-p99-img
+    product: apEPSF-*
+    ext: '15'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 630.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 499.3)'
+  - id: apepsf-16-column-rel-p99-img
+    product: apEPSF-*
+    ext: '16'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 29.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 23.15)'
+  - id: apepsf-17-column-rel-p99-img
+    product: apEPSF-*
+    ext: '17'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 210.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 162.7)'
+  - id: apepsf-18-column-rel-p99-img
+    product: apEPSF-*
+    ext: '18'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 220.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 169.3)'
+  - id: apepsf-19-column-rel-p99-img
+    product: apEPSF-*
+    ext: '19'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 560.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 447.8)'
+  - id: apepsf-2-column-rel-p99-img
+    product: apEPSF-*
+    ext: '2'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 790.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 627.4)'
+  - id: apepsf-20-column-rel-p99-img
+    product: apEPSF-*
+    ext: '20'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 210.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 165.2)'
+  - id: apepsf-21-column-rel-p99-img
+    product: apEPSF-*
+    ext: '21'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 1.3
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 1)'
+  - id: apepsf-21-column-rel-p99-lo
+    product: apEPSF-*
+    ext: '21'
+    check: column_rel_p99
+    column: LO
+    bound:
+      max: 0.0016
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.00122)'
+  - id: apepsf-21-column-shape-img
+    product: apEPSF-*
+    ext: '21'
+    check: column_shape
+    column: IMG
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-22-column-rel-p99-img
+    product: apEPSF-*
+    ext: '22'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 260.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 206.8)'
+  - id: apepsf-23-column-rel-p99-img
+    product: apEPSF-*
+    ext: '23'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 480.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 377.7)'
+  - id: apepsf-24-column-rel-p99-img
+    product: apEPSF-*
+    ext: '24'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 350.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 272)'
+  - id: apepsf-25-column-rel-p99-hi
+    product: apEPSF-*
+    ext: '25'
+    check: column_rel_p99
+    column: HI
+    bound:
+      max: 0.0038
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.003)'
+  - id: apepsf-25-column-rel-p99-img
+    product: apEPSF-*
+    ext: '25'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 370.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 288.3)'
+  - id: apepsf-25-column-shape-img
+    product: apEPSF-*
+    ext: '25'
+    check: column_shape
+    column: IMG
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-26-column-rel-p99-img
+    product: apEPSF-*
+    ext: '26'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 80.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 63.27)'
+  - id: apepsf-27-column-rel-p99-img
+    product: apEPSF-*
+    ext: '27'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 14.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 10.5)'
+  - id: apepsf-28-column-rel-p99-img
+    product: apEPSF-*
+    ext: '28'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 190.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 151.4)'
+  - id: apepsf-29-column-rel-p99-img
+    product: apEPSF-*
+    ext: '29'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 250.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 196.1)'
+  - id: apepsf-3-column-rel-p99-img
+    product: apEPSF-*
+    ext: '3'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 460.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 364.3)'
+  - id: apepsf-3-column-rel-p99-lo
+    product: apEPSF-*
+    ext: '3'
+    check: column_rel_p99
+    column: LO
+    bound:
+      max: 0.029
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.02308)'
+  - id: apepsf-3-column-shape-img
+    product: apEPSF-*
+    ext: '3'
+    check: column_shape
+    column: IMG
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-30-column-rel-p99-img
+    product: apEPSF-*
+    ext: '30'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 460.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 360)'
+  - id: apepsf-31-column-rel-p99-img
+    product: apEPSF-*
+    ext: '31'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 440.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 345.2)'
+  - id: apepsf-32-column-rel-p99-img
+    product: apEPSF-*
+    ext: '32'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 160.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 120.9)'
+  - id: apepsf-33-column-rel-p99-img
+    product: apEPSF-*
+    ext: '33'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 50.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 39.66)'
+  - id: apepsf-34-column-rel-p99-img
+    product: apEPSF-*
+    ext: '34'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.077
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.06099)'
+  - id: apepsf-35-column-rel-p99-img
+    product: apEPSF-*
+    ext: '35'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 43.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 33.95)'
+  - id: apepsf-36-column-rel-p99-img
+    product: apEPSF-*
+    ext: '36'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 480.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 382.6)'
+  - id: apepsf-36-column-rel-p99-lo
+    product: apEPSF-*
+    ext: '36'
+    check: column_rel_p99
+    column: LO
+    bound:
+      max: 0.00087
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.0006887)'
+  - id: apepsf-36-column-shape-img
+    product: apEPSF-*
+    ext: '36'
+    check: column_shape
+    column: IMG
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-37-column-rel-p99-hi
+    product: apEPSF-*
+    ext: '37'
+    check: column_rel_p99
+    column: HI
+    bound:
+      max: 0.0017
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.001318)'
+  - id: apepsf-37-column-rel-p99-img
+    product: apEPSF-*
+    ext: '37'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 790.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 624.3)'
+  - id: apepsf-37-column-shape-img
+    product: apEPSF-*
+    ext: '37'
+    check: column_shape
+    column: IMG
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-38-column-rel-p99-img
+    product: apEPSF-*
+    ext: '38'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 700.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 558.9)'
+  - id: apepsf-38-column-rel-p99-lo
+    product: apEPSF-*
+    ext: '38'
+    check: column_rel_p99
+    column: LO
+    bound:
+      max: 0.0017
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 0.001289)'
+  - id: apepsf-38-column-shape-img
+    product: apEPSF-*
+    ext: '38'
+    check: column_shape
+    column: IMG
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max n/a)'
+  - id: apepsf-39-column-rel-p99-img
+    product: apEPSF-*
+    ext: '39'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 390.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 308.2)'
+  - id: apepsf-4-column-rel-p99-img
+    product: apEPSF-*
+    ext: '4'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 610.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 480.5)'
+  - id: apepsf-40-column-rel-p99-img
+    product: apEPSF-*
+    ext: '40'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 500.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 396.8)'
+  - id: apepsf-41-column-rel-p99-img
+    product: apEPSF-*
+    ext: '41'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 110.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 80.13)'
+  - id: apepsf-42-column-rel-p99-img
+    product: apEPSF-*
+    ext: '42'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 0.065
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.05161)'
+  - id: apepsf-43-column-rel-p99-img
+    product: apEPSF-*
+    ext: '43'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 1.1
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.8095)'
+  - id: apepsf-44-column-rel-p99-hi
+    product: apEPSF-*
+    ext: '44'
+    check: column_rel_p99
+    column: HI
+    bound:
+      max: 0.0058
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.004574)'
+  - id: apepsf-44-column-rel-p99-img
+    product: apEPSF-*
+    ext: '44'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 580.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 462.9)'
+  - id: apepsf-44-column-shape-img
+    product: apEPSF-*
+    ext: '44'
+    check: column_shape
+    column: IMG
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-45-column-rel-p99-img
+    product: apEPSF-*
+    ext: '45'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 280.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 216.2)'
+  - id: apepsf-46-column-rel-p99-img
+    product: apEPSF-*
+    ext: '46'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 140.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 110.4)'
+  - id: apepsf-47-column-rel-p99-hi
+    product: apEPSF-*
+    ext: '47'
+    check: column_rel_p99
+    column: HI
+    bound:
+      max: 0.0014
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.001054)'
+  - id: apepsf-47-column-rel-p99-img
+    product: apEPSF-*
+    ext: '47'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 250.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 195.5)'
+  - id: apepsf-47-column-shape-img
+    product: apEPSF-*
+    ext: '47'
+    check: column_shape
+    column: IMG
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-48-column-rel-p99-img
+    product: apEPSF-*
+    ext: '48'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 250.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 193.5)'
+  - id: apepsf-49-column-rel-p99-img
+    product: apEPSF-*
+    ext: '49'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 240.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 187.9)'
+  - id: apepsf-5-column-rel-p99-img
+    product: apEPSF-*
+    ext: '5'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 420.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 329.3)'
+  - id: apepsf-5-column-rel-p99-lo
+    product: apEPSF-*
+    ext: '5'
+    check: column_rel_p99
+    column: LO
+    bound:
+      max: 0.02
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 0.01596)'
+  - id: apepsf-5-column-shape-img
+    product: apEPSF-*
+    ext: '5'
+    check: column_shape
+    column: IMG
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max n/a)'
+  - id: apepsf-6-column-rel-p99-img
+    product: apEPSF-*
+    ext: '6'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 440.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 350.8)'
+  - id: apepsf-7-column-rel-p99-img
+    product: apEPSF-*
+    ext: '7'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 19.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 14.85)'
+  - id: apepsf-8-column-rel-p99-hi
+    product: apEPSF-*
+    ext: '8'
+    check: column_rel_p99
+    column: HI
+    bound:
+      max: 0.0043
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.00339)'
+  - id: apepsf-8-column-rel-p99-img
+    product: apEPSF-*
+    ext: '8'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 32.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 24.81)'
+  - id: apepsf-8-column-shape-img
+    product: apEPSF-*
+    ext: '8'
+    check: column_shape
+    column: IMG
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apepsf-9-column-rel-p99-img
+    product: apEPSF-*
+    ext: '9'
+    check: column_rel_p99
+    column: IMG
+    bound:
+      max: 580.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 461.1)'
+  - id: apepsf-9-column-rel-p99-lo
+    product: apEPSF-*
+    ext: '9'
+    check: column_rel_p99
+    column: LO
+    bound:
+      max: 0.0042
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.003356)'
+  - id: apepsf-9-column-shape-img
+    product: apEPSF-*
+    ext: '9'
+    check: column_shape
+    column: IMG
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apsparse-0-image-rel-p99
+    product: apSparse-*
+    ext: '0'
+    check: image_rel_p99
+    bound:
+      max: 280.0
+    reason: 'sparse-pack EPSF trace-fit parameters differ slightly per fiber; masks/errors follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 216.1)'

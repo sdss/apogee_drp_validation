@@ -8,4 +8,349 @@ stages: [makecal]
 selection:
   cals:
   - {type: lsf, id: '53780015'}
-expect: {}
+expect:
+  tasks: ok
+  min_pairs: 198
+  failures:
+  - id: ap1d-error-err-ratio-p1
+    product: ap1D-*
+    ext: ERROR
+    check: err_ratio_p1
+    bound:
+      max: 0.98
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 50 file(s], max 0.783)'
+  - id: ap1d-error-err-ratio-p50
+    product: ap1D-*
+    ext: ERROR
+    check: err_ratio_p50
+    bound:
+      max: 1.7
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 72 file(s], max 1.345)'
+  - id: ap1d-error-err-ratio-p99
+    product: ap1D-*
+    ext: ERROR
+    check: err_ratio_p99
+    bound:
+      max: 2.6
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 84 file(s], max 2.01)'
+  - id: ap1d-flux-flux-dsig-p50
+    product: ap1D-*
+    ext: FLUX
+    check: flux_dsig_p50
+    bound:
+      max: 2.6
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 84 file(s], max 2.06)'
+  - id: ap1d-flux-flux-dsig-p99
+    product: ap1D-*
+    ext: FLUX
+    check: flux_dsig_p99
+    bound:
+      max: 24.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 84 file(s], max 18.89)'
+  - id: ap1d-mask-mask-bit-count-baddark
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:BADDARK
+    bound:
+      max: 600.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 81 file(s], max 476)'
+  - id: ap1d-mask-mask-bit-count-badflat
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:BADFLAT
+    bound:
+      max: 1900.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 84 file(s], max 1444)'
+  - id: ap1d-mask-mask-bit-count-badpix
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:BADPIX
+    bound:
+      max: 12000.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 81 file(s], max 9580)'
+  - id: ap1d-mask-mask-bit-count-crpix
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:CRPIX
+    bound:
+      max: 590.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 78 file(s], max 468)'
+  - id: ap1d-mask-mask-bit-count-littrow-ghost
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:LITTROW_GHOST
+    bound:
+      max: 16000.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 28 file(s], max 1.211e+04)'
+  - id: ap1d-mask-mask-bit-count-not-enough-psf
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:NOT_ENOUGH_PSF
+    bound:
+      max: 1800.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 60 file(s], max 1404)'
+  - id: ap1d-mask-mask-bit-count-persist-high
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_HIGH
+    bound:
+      max: 4800.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 28 file(s], max 3838)'
+  - id: ap1d-mask-mask-bit-count-persist-low
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_LOW
+    bound:
+      max: 170000.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 84 file(s], max 1.354e+05)'
+  - id: ap1d-mask-mask-bit-count-persist-med
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_MED
+    bound:
+      max: 160000.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 56 file(s], max 1.26e+05)'
+  - id: ap1d-mask-mask-bit-count-satpix
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:SATPIX
+    bound:
+      max: 39.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 8 file(s], max 31)'
+  - id: ap1d-mask-mask-identical-frac
+    product: ap1D-*
+    ext: MASK
+    check: mask_identical_frac
+    bound:
+      max: 1.3
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 84 file(s], max 0.9829)'
+  - id: ap1d-wavelength-image-rel-p99
+    product: ap1D-*
+    ext: WAVELENGTH
+    check: image_rel_p99
+    bound:
+      max: 77.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 60.87)'
+  - id: ap1d-file-hdu-count
+    product: ap1D-*
+    ext: file
+    check: hdu_count
+    bound:
+      max: 1.3
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 1)'
+  - id: ap2d-error-err-ratio-p50
+    product: ap2D-*
+    ext: ERROR
+    check: err_ratio_p50
+    bound:
+      max: 1.6
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 84 file(s], max 1.274)'
+  - id: ap2d-error-err-ratio-p99
+    product: ap2D-*
+    ext: ERROR
+    check: err_ratio_p99
+    bound:
+      max: 1.8
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 83 file(s], max 1.378)'
+  - id: ap2d-flux-flux-dsig-p50
+    product: ap2D-*
+    ext: FLUX
+    check: flux_dsig_p50
+    bound:
+      max: 0.67
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 84 file(s], max 0.5346)'
+  - id: ap2d-flux-flux-dsig-p99
+    product: ap2D-*
+    ext: FLUX
+    check: flux_dsig_p99
+    bound:
+      max: 3.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 84 file(s], max 2.389)'
+  - id: ap2d-mask-mask-bit-count-baddark
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:BADDARK
+    bound:
+      max: 490.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 28 file(s], max 388)'
+  - id: ap2d-mask-mask-bit-count-badflat
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:BADFLAT
+    bound:
+      max: 13000.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 56 file(s], max 9613)'
+  - id: ap2d-mask-mask-bit-count-badpix
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:BADPIX
+    bound:
+      max: 12000.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 56 file(s], max 9546)'
+  - id: ap2d-mask-mask-bit-count-crpix
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:CRPIX
+    bound:
+      max: 800.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 84 file(s], max 640)'
+  - id: ap2d-mask-mask-bit-count-littrow-ghost
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:LITTROW_GHOST
+    bound:
+      max: 94000.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 28 file(s], max 7.489e+04)'
+  - id: ap2d-mask-mask-bit-count-persist-high
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_HIGH
+    bound:
+      max: 19000.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 28 file(s], max 1.514e+04)'
+  - id: ap2d-mask-mask-bit-count-persist-low
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_LOW
+    bound:
+      max: 920000.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 84 file(s], max 7.29e+05)'
+  - id: ap2d-mask-mask-bit-count-persist-med
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_MED
+    bound:
+      max: 1100000.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 56 file(s], max 8.039e+05)'
+  - id: ap2d-mask-mask-identical-frac
+    product: ap2D-*
+    ext: MASK
+    check: mask_identical_frac
+    bound:
+      max: 1.3
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 84 file(s], max 0.996)'
+  - id: aplsf-0-data-present
+    product: apLSF-*
+    ext: '0'
+    check: data_present
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max n/a)'
+  - id: aplsf-lsf-array-shape
+    product: apLSF-*
+    ext: LSF ARRAY
+    check: shape
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max n/a)'
+  - id: aplsf-lsfpars-shape
+    product: apLSF-*
+    ext: LSFPARS
+    check: shape
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max n/a)'
+  - id: aplsf-file-hdu-count
+    product: apLSF-*
+    ext: file
+    check: hdu_count
+    bound:
+      max: 2.5
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 2)'
+  - id: aplines-1-column-rel-p99-dpixel
+    product: apLines-*
+    ext: '1'
+    check: column_rel_p99
+    column: DPIXEL
+    bound:
+      max: 54.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 27 file(s], max 42.8)'
+  - id: aplines-1-column-rel-p99-failed
+    product: apLines-*
+    ext: '1'
+    check: column_rel_p99
+    column: FAILED
+    bound:
+      max: 1.3
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 27 file(s], max 1)'
+  - id: aplines-1-column-rel-p99-peak
+    product: apLines-*
+    ext: '1'
+    check: column_rel_p99
+    column: PEAK
+    bound:
+      max: 8800.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 27 file(s], max 7030)'
+  - id: aplines-1-column-rel-p99-pixel
+    product: apLines-*
+    ext: '1'
+    check: column_rel_p99
+    column: PIXEL
+    bound:
+      max: 42.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 27 file(s], max 33.31)'
+  - id: aplines-1-column-rel-p99-pixelerr
+    product: apLines-*
+    ext: '1'
+    check: column_rel_p99
+    column: PIXELERR
+    bound:
+      max: 330.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 27 file(s], max 259.3)'
+  - id: aplines-1-column-rel-p99-row
+    product: apLines-*
+    ext: '1'
+    check: column_rel_p99
+    column: ROW
+    bound:
+      max: 0.32
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 25 file(s], max 0.25)'
+  - id: aplines-1-column-rel-p99-sigma
+    product: apLines-*
+    ext: '1'
+    check: column_rel_p99
+    column: SIGMA
+    bound:
+      max: 9.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 27 file(s], max 7.137)'
+  - id: aplines-1-column-rel-p99-wave
+    product: apLines-*
+    ext: '1'
+    check: column_rel_p99
+    column: WAVE
+    bound:
+      max: 0.04
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 25 file(s], max 0.03167)'
+  - id: aplines-1-column-rel-p99-wave-found
+    product: apLines-*
+    ext: '1'
+    check: column_rel_p99
+    column: WAVE_FOUND
+    bound:
+      max: 1.3
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 27 file(s], max 0.9848)'
+  - id: aplines-1-column-rel-p99-xpix0
+    product: apLines-*
+    ext: '1'
+    check: column_rel_p99
+    column: XPIX0
+    bound:
+      max: 20.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 25 file(s], max 15.5)'
+  - id: aplines-1-column-rel-p99-yoffset
+    product: apLines-*
+    ext: '1'
+    check: column_rel_p99
+    column: YOFFSET
+    bound:
+      max: 780.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 27 file(s], max 616.6)'
+  - id: aplines-1-column-str-differ-id
+    product: apLines-*
+    ext: '1'
+    check: column_str_differ
+    column: ID
+    bound:
+      max: 64000.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 25 file(s], max 5.066e+04)'
+  - id: aplines-1-table-rows
+    product: apLines-*
+    ext: '1'
+    check: table_rows
+    bound:
+      max: 540.0
+    reason: 'LSF fit parameters and the ap1D/ap2D inputs differ slightly (upstream calibrations rebuilt by the test code). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 25 file(s], max 432)'

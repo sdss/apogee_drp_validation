@@ -8,4 +8,6 @@ stages: [makecal]
 selection:
   cals:
   - {type: persist, id: '13400061'}
-expect: {}
+expect:
+  tasks: ok
+  min_pairs: 3

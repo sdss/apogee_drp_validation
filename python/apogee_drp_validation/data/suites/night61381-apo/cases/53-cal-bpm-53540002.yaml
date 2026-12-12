@@ -8,4 +8,6 @@ stages: [makecal]
 selection:
   cals:
   - {type: bpm, id: '53540002'}
-expect: {}
+expect:
+  tasks: ok
+  min_pairs: 3

@@ -8,4 +8,6 @@ stages: [makecal]
 selection:
   cals:
   - {type: telluric, id: 61381-53780015}
-expect: {}
+expect:
+  tasks: ok
+  min_pairs: 3

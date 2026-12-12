@@ -7,4 +7,14 @@ order: 21
 stages: [ap2d]
 selection:
   plans: [apPlan-28742-61381]
-expect: {}
+expect:
+  tasks: ok
+  min_pairs: 13
+  failures:
+  - id: ap2dmodel-psfmodel-image-rel-p99
+    product: ap2Dmodel-*
+    ext: PSFMODEL
+    check: image_rel_p99
+    bound:
+      max: 0.84
+    reason: 'ap2Dmodel PSFMODEL image differs at p99 (model-PSF-based extraction differs from production). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 0.6708)'

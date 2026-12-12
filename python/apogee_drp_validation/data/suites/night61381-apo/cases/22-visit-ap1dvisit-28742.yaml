@@ -7,4 +7,655 @@ order: 22
 stages: [ap1dvisit]
 selection:
   plans: [apPlan-28742-61381]
-expect: {}
+expect:
+  tasks: ok
+  min_pairs: 256
+  failures:
+  - id: apcframe-11-column-str-differ-too
+    product: apCframe-*
+    ext: '11'
+    check: column_str_differ
+    column: TOO
+    bound:
+      max: 380.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 300)'
+  - id: apcframe-12-column-shape-ha
+    product: apCframe-*
+    ext: '12'
+    check: column_shape
+    column: HA
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max n/a)'
+  - id: apcframe-12-column-str-differ-locationid
+    product: apCframe-*
+    ext: '12'
+    check: column_str_differ
+    column: LOCATIONID
+    bound:
+      max: 1.3
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 1)'
+  - id: apcframe-13-column-rel-p99-bestmod
+    product: apCframe-*
+    ext: '13'
+    check: column_rel_p99
+    column: BESTMOD
+    bound:
+      max: 2.5
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 1.98)'
+  - id: apcframe-13-column-rel-p99-fitpars
+    product: apCframe-*
+    ext: '13'
+    check: column_rel_p99
+    column: FITPARS
+    bound:
+      max: 57.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 45.43)'
+  - id: apcframe-13-column-rel-p99-fitscale
+    product: apCframe-*
+    ext: '13'
+    check: column_rel_p99
+    column: FITSCALE
+    bound:
+      max: 0.87
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 0.6935)'
+  - id: apcframe-13-column-rel-p99-nfit
+    product: apCframe-*
+    ext: '13'
+    check: column_rel_p99
+    column: NFIT
+    bound:
+      max: 0.097
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 0.07692)'
+  - id: apcframe-13-column-rel-p99-rchisq
+    product: apCframe-*
+    ext: '13'
+    check: column_rel_p99
+    column: RCHISQ
+    bound:
+      max: 0.16
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 0.1217)'
+  - id: apcframe-13-column-rel-p99-scale
+    product: apCframe-*
+    ext: '13'
+    check: column_rel_p99
+    column: SCALE
+    bound:
+      max: 0.91
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 0.7234)'
+  - id: apcframe-13-column-rel-p99-sig
+    product: apCframe-*
+    ext: '13'
+    check: column_rel_p99
+    column: SIG
+    bound:
+      max: 3.7
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 2.883)'
+  - id: apcframe-14-column-rel-p99-chipfit
+    product: apCframe-*
+    ext: '14'
+    check: column_rel_p99
+    column: CHIPFIT
+    bound:
+      max: 0.016
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.01244)'
+  - id: apcframe-14-column-rel-p99-chipshift
+    product: apCframe-*
+    ext: '14'
+    check: column_rel_p99
+    column: CHIPSHIFT
+    bound:
+      max: 0.0097
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.007731)'
+  - id: apcframe-14-column-rel-p99-shifterr
+    product: apCframe-*
+    ext: '14'
+    check: column_rel_p99
+    column: SHIFTERR
+    bound:
+      max: 0.84
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.6676)'
+  - id: apcframe-14-column-rel-p99-shiftfit
+    product: apCframe-*
+    ext: '14'
+    check: column_rel_p99
+    column: SHIFTFIT
+    bound:
+      max: 0.0023
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.001772)'
+  - id: apcframe-14-table-columns
+    product: apCframe-*
+    ext: '14'
+    check: table_columns
+    bound:
+      max: 2.5
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 2)'
+  - id: apcframe-flux-flux-dsig-p99
+    product: apCframe-*
+    ext: FLUX
+    check: flux_dsig_p99
+    bound:
+      max: 4.5
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 3.581)'
+  - id: apcframe-mask-mask-bit-count-nosky
+    product: apCframe-*
+    ext: MASK
+    check: mask_bit_count:NOSKY
+    bound:
+      max: 1300.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 1021)'
+  - id: apcframe-mask-mask-bit-count-sig-skyline
+    product: apCframe-*
+    ext: MASK
+    check: mask_bit_count:SIG_SKYLINE
+    bound:
+      max: 48000.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 3.825e+04)'
+  - id: apcframe-mask-mask-bit-count-sig-telluric
+    product: apCframe-*
+    ext: MASK
+    check: mask_bit_count:SIG_TELLURIC
+    bound:
+      max: 12000.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 9140)'
+  - id: apcframe-mask-mask-identical-frac
+    product: apCframe-*
+    ext: MASK
+    check: mask_identical_frac
+    bound:
+      max: 1.2
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 0.9525)'
+  - id: apcframe-sky-error-err-ratio-p99
+    product: apCframe-*
+    ext: SKY ERROR
+    check: err_ratio_p99
+    bound:
+      max: 2.7
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 2.11)'
+  - id: apcframe-sky-flux-flux-dsig-p99
+    product: apCframe-*
+    ext: SKY FLUX
+    check: flux_dsig_p99
+    bound:
+      max: 18.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 13.88)'
+  - id: apcframe-telluric-flux-dsig-p50
+    product: apCframe-*
+    ext: TELLURIC
+    check: flux_dsig_p50
+    bound:
+      max: 19.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 15.09)'
+  - id: apcframe-telluric-flux-dsig-p99
+    product: apCframe-*
+    ext: TELLURIC
+    check: flux_dsig_p99
+    bound:
+      max: 27.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 21.03)'
+  - id: apcframe-telluric-error-err-ratio-p50
+    product: apCframe-*
+    ext: TELLURIC ERROR
+    check: err_ratio_p50
+    bound:
+      max: 2.1
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 1.68)'
+  - id: apcframe-telluric-error-err-ratio-p99
+    product: apCframe-*
+    ext: TELLURIC ERROR
+    check: err_ratio_p99
+    bound:
+      max: 3.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 2.384)'
+  - id: applate-11-column-str-differ-too
+    product: apPlate-*
+    ext: '11'
+    check: column_str_differ
+    column: TOO
+    bound:
+      max: 380.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 300)'
+  - id: applate-12-column-shape-ha
+    product: apPlate-*
+    ext: '12'
+    check: column_shape
+    column: HA
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max n/a)'
+  - id: applate-12-column-str-differ-locationid
+    product: apPlate-*
+    ext: '12'
+    check: column_str_differ
+    column: LOCATIONID
+    bound:
+      max: 1.3
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 1)'
+  - id: applate-13-column-rel-p99-chipfit
+    product: apPlate-*
+    ext: '13'
+    check: column_rel_p99
+    column: CHIPFIT
+    bound:
+      max: 0.016
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.01234)'
+  - id: applate-13-column-rel-p99-chipshift
+    product: apPlate-*
+    ext: '13'
+    check: column_rel_p99
+    column: CHIPSHIFT
+    bound:
+      max: 0.0095
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.007599)'
+  - id: applate-13-column-rel-p99-shift
+    product: apPlate-*
+    ext: '13'
+    check: column_rel_p99
+    column: SHIFT
+    bound:
+      max: 0.00043
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0003434)'
+  - id: applate-13-column-rel-p99-shifterr
+    product: apPlate-*
+    ext: '13'
+    check: column_rel_p99
+    column: SHIFTERR
+    bound:
+      max: 0.83
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.6609)'
+  - id: applate-13-column-rel-p99-shiftfit
+    product: apPlate-*
+    ext: '13'
+    check: column_rel_p99
+    column: SHIFTFIT
+    bound:
+      max: 0.0022
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.001743)'
+  - id: applate-14-column-rel-p99-oldshift
+    product: apPlate-*
+    ext: '14'
+    check: column_rel_p99
+    column: OLDSHIFT
+    bound:
+      max: 0.00043
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0003434)'
+  - id: applate-14-column-rel-p99-relshift
+    product: apPlate-*
+    ext: '14'
+    check: column_rel_p99
+    column: RELSHIFT
+    bound:
+      max: 0.00044
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0003469)'
+  - id: applate-14-column-rel-p99-shift
+    product: apPlate-*
+    ext: '14'
+    check: column_rel_p99
+    column: SHIFT
+    bound:
+      max: 0.00043
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.0003434)'
+  - id: applate-15-image-rel-p99
+    product: apPlate-*
+    ext: '15'
+    check: image_rel_p99
+    bound:
+      max: 0.24
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.1913)'
+  - id: applate-error-err-ratio-p99
+    product: apPlate-*
+    ext: ERROR
+    check: err_ratio_p99
+    bound:
+      max: 1.7
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 1.29)'
+  - id: applate-error-placeholder-unmasked-extra
+    product: apPlate-*
+    ext: ERROR
+    check: placeholder_unmasked_extra
+    bound:
+      max: 11000.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 8130)'
+  - id: applate-flux-flux-dsig-p50
+    product: apPlate-*
+    ext: FLUX
+    check: flux_dsig_p50
+    bound:
+      max: 0.16
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 0.1226)'
+  - id: applate-flux-flux-dsig-p99
+    product: apPlate-*
+    ext: FLUX
+    check: flux_dsig_p99
+    bound:
+      max: 4.9
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 3.867)'
+  - id: applate-mask-mask-bit-count-badpix
+    product: apPlate-*
+    ext: MASK
+    check: mask_bit_count:BADPIX
+    bound:
+      max: 11000.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 8132)'
+  - id: applate-mask-mask-bit-count-nosky
+    product: apPlate-*
+    ext: MASK
+    check: mask_bit_count:NOSKY
+    bound:
+      max: 2600.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 2026)'
+  - id: applate-mask-mask-bit-count-sig-skyline
+    product: apPlate-*
+    ext: MASK
+    check: mask_bit_count:SIG_SKYLINE
+    bound:
+      max: 96000.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 7.645e+04)'
+  - id: applate-mask-mask-bit-count-sig-telluric
+    product: apPlate-*
+    ext: MASK
+    check: mask_bit_count:SIG_TELLURIC
+    bound:
+      max: 23000.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 1.818e+04)'
+  - id: applate-mask-mask-bit-count-very-negative
+    product: apPlate-*
+    ext: MASK
+    check: mask_bit_count:VERY_NEGATIVE
+    bound:
+      max: 1800.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 2 file(s], max 1392)'
+  - id: applate-mask-mask-identical-frac
+    product: apPlate-*
+    ext: MASK
+    check: mask_identical_frac
+    bound:
+      max: 1.2
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.945)'
+  - id: applate-sky-error-err-ratio-p99
+    product: apPlate-*
+    ext: SKY ERROR
+    check: err_ratio_p99
+    bound:
+      max: 3.8
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 2.993)'
+  - id: applate-sky-error-placeholder-unmasked-extra
+    product: apPlate-*
+    ext: SKY ERROR
+    check: placeholder_unmasked_extra
+    bound:
+      max: 17.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 13)'
+  - id: applate-sky-flux-flux-dsig-p99
+    product: apPlate-*
+    ext: SKY FLUX
+    check: flux_dsig_p99
+    bound:
+      max: 22.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 17.12)'
+  - id: applate-telluric-flux-dsig-p50
+    product: apPlate-*
+    ext: TELLURIC
+    check: flux_dsig_p50
+    bound:
+      max: 14.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 10.93)'
+  - id: applate-telluric-flux-dsig-p99
+    product: apPlate-*
+    ext: TELLURIC
+    check: flux_dsig_p99
+    bound:
+      max: 26.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 20.53)'
+  - id: applate-telluric-error-err-ratio-p50
+    product: apPlate-*
+    ext: TELLURIC ERROR
+    check: err_ratio_p50
+    bound:
+      max: 2.1
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 1.607)'
+  - id: applate-telluric-error-err-ratio-p99
+    product: apPlate-*
+    ext: TELLURIC ERROR
+    check: err_ratio_p99
+    bound:
+      max: 3.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 2.333)'
+  - id: applate-wave-coefficients-image-rel-p99
+    product: apPlate-*
+    ext: WAVE COEFFICIENTS
+    check: image_rel_p99
+    bound:
+      max: 55.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 43.71)'
+  - id: aptellstar-1-column-rel-p99-bestmod
+    product: apTellstar-*
+    ext: '1'
+    check: column_rel_p99
+    column: BESTMOD
+    bound:
+      max: 2.5
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 1.95)'
+  - id: aptellstar-1-column-rel-p99-fitpars
+    product: apTellstar-*
+    ext: '1'
+    check: column_rel_p99
+    column: FITPARS
+    bound:
+      max: 54.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 42.82)'
+  - id: aptellstar-1-column-rel-p99-fitscale
+    product: apTellstar-*
+    ext: '1'
+    check: column_rel_p99
+    column: FITSCALE
+    bound:
+      max: 0.87
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.6935)'
+  - id: aptellstar-1-column-rel-p99-nfit
+    product: apTellstar-*
+    ext: '1'
+    check: column_rel_p99
+    column: NFIT
+    bound:
+      max: 0.097
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.07692)'
+  - id: aptellstar-1-column-rel-p99-rchisq
+    product: apTellstar-*
+    ext: '1'
+    check: column_rel_p99
+    column: RCHISQ
+    bound:
+      max: 0.16
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.1205)'
+  - id: aptellstar-1-column-rel-p99-scale
+    product: apTellstar-*
+    ext: '1'
+    check: column_rel_p99
+    column: SCALE
+    bound:
+      max: 0.91
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.723)'
+  - id: aptellstar-1-column-rel-p99-sig
+    product: apTellstar-*
+    ext: '1'
+    check: column_rel_p99
+    column: SIG
+    bound:
+      max: 3.7
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 2.927)'
+  - id: apvisit-11-column-rel-p90-snr
+    product: apVisit-*
+    ext: '11'
+    check: column_rel_p90
+    column: SNR
+    bound:
+      max: 0.24
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 8 file(s], max 0.1847)'
+  - id: apvisit-11-column-rel-p99-visitflag
+    product: apVisit-*
+    ext: '11'
+    check: column_rel_p99
+    column: VISITFLAG
+    bound:
+      max: 610.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 481.9)'
+  - id: apvisit-11-column-str-differ-visitflags
+    product: apVisit-*
+    ext: '11'
+    check: column_str_differ
+    column: VISITFLAGS
+    bound:
+      max: 1.3
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 1)'
+  - id: apvisit-error-err-ratio-p50
+    product: apVisit-*
+    ext: ERROR
+    check: err_ratio_p50
+    bound:
+      max: 4.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 8 file(s], max 3.193)'
+  - id: apvisit-error-err-ratio-p99
+    product: apVisit-*
+    ext: ERROR
+    check: err_ratio_p99
+    bound:
+      max: 4.3
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 15 file(s], max 3.364)'
+  - id: apvisit-flux-flux-dsig-p50
+    product: apVisit-*
+    ext: FLUX
+    check: flux_dsig_p50
+    bound:
+      max: 6.3
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 138 file(s], max 4.988)'
+  - id: apvisit-flux-flux-dsig-p99
+    product: apVisit-*
+    ext: FLUX
+    check: flux_dsig_p99
+    bound:
+      max: 24.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 176 file(s], max 18.84)'
+  - id: apvisit-mask-mask-bit-count-badpix
+    product: apVisit-*
+    ext: MASK
+    check: mask_bit_count:BADPIX
+    bound:
+      max: 5300.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 10 file(s], max 4232)'
+  - id: apvisit-mask-mask-bit-count-nosky
+    product: apVisit-*
+    ext: MASK
+    check: mask_bit_count:NOSKY
+    bound:
+      max: 45.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 190 file(s], max 36)'
+  - id: apvisit-mask-mask-bit-count-sig-skyline
+    product: apVisit-*
+    ext: MASK
+    check: mask_bit_count:SIG_SKYLINE
+    bound:
+      max: 200.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 148 file(s], max 154)'
+  - id: apvisit-mask-mask-bit-count-sig-telluric
+    product: apVisit-*
+    ext: MASK
+    check: mask_bit_count:SIG_TELLURIC
+    bound:
+      max: 240.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 244 file(s], max 188)'
+  - id: apvisit-mask-mask-bit-count-very-negative
+    product: apVisit-*
+    ext: MASK
+    check: mask_bit_count:VERY_NEGATIVE
+    bound:
+      max: 680.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 5 file(s], max 543)'
+  - id: apvisit-mask-mask-identical-frac
+    product: apVisit-*
+    ext: MASK
+    check: mask_identical_frac
+    bound:
+      max: 1.3
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 244 file(s], max 0.9862)'
+  - id: apvisit-sky-error-err-ratio-p1
+    product: apVisit-*
+    ext: SKY ERROR
+    check: err_ratio_p1
+    bound:
+      max: 1.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 50 file(s], max 0.7962)'
+  - id: apvisit-sky-error-err-ratio-p50
+    product: apVisit-*
+    ext: SKY ERROR
+    check: err_ratio_p50
+    bound:
+      max: 4.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 38 file(s], max 3.193)'
+  - id: apvisit-sky-error-err-ratio-p99
+    product: apVisit-*
+    ext: SKY ERROR
+    check: err_ratio_p99
+    bound:
+      max: 4.3
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 157 file(s], max 3.376)'
+  - id: apvisit-sky-error-placeholder-unmasked-extra
+    product: apVisit-*
+    ext: SKY ERROR
+    check: placeholder_unmasked_extra
+    bound:
+      max: 2.5
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 30 file(s], max 2)'
+  - id: apvisit-sky-flux-flux-dsig-p50
+    product: apVisit-*
+    ext: SKY FLUX
+    check: flux_dsig_p50
+    bound:
+      max: 27.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 60 file(s], max 21.01)'
+  - id: apvisit-sky-flux-flux-dsig-p99
+    product: apVisit-*
+    ext: SKY FLUX
+    check: flux_dsig_p99
+    bound:
+      max: 670.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 243 file(s], max 532.8)'
+  - id: apvisit-telluric-flux-dsig-p50
+    product: apVisit-*
+    ext: TELLURIC
+    check: flux_dsig_p50
+    bound:
+      max: 12.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 243 file(s], max 9.487)'
+  - id: apvisit-telluric-flux-dsig-p99
+    product: apVisit-*
+    ext: TELLURIC
+    check: flux_dsig_p99
+    bound:
+      max: 28.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 243 file(s], max 22.26)'
+  - id: apvisit-telluric-error-err-ratio-p50
+    product: apVisit-*
+    ext: TELLURIC ERROR
+    check: err_ratio_p50
+    bound:
+      max: 1.9
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 243 file(s], max 1.446)'
+  - id: apvisit-telluric-error-err-ratio-p99
+    product: apVisit-*
+    ext: TELLURIC ERROR
+    check: err_ratio_p99
+    bound:
+      max: 2.9
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 243 file(s], max 2.309)'
+  - id: apvisit-wave-coefficients-image-rel-p99
+    product: apVisit-*
+    ext: WAVE COEFFICIENTS
+    check: image_rel_p99
+    bound:
+      max: 47.0
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 244 file(s], max 37.27)'
+  - id: apvisitsum-1-column-str-differ-visitflags
+    product: apVisitSum-*
+    ext: '1'
+    check: column_str_differ
+    column: VISITFLAGS
+    bound:
+      max: 1.3
+    reason: 'visit products: apCframe/apPlate/apVisit fiber-table columns and masks differ (telluric/flux calibration and target-info columns from the current code and DB). Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 1)'

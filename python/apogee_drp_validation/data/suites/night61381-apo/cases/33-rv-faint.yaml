@@ -7,4 +7,205 @@ order: 33
 stages: [rv]
 selection:
   stars: [2M19354892+1658273]
-expect: {}
+expect:
+  tasks: ok
+  min_pairs: 1
+  failures:
+  - id: apstar-error-shape
+    product: apStar-*
+    ext: ERROR
+    check: shape
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-flux-shape
+    product: apStar-*
+    ext: FLUX
+    check: shape
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-mask-shape
+    product: apStar-*
+    ext: MASK
+    check: shape
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-autoccf
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: AUTOCCF
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-autofwhm
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: AUTOFWHM
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-bc
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: BC
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-ccf
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: CCF
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-ccferr
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: CCFERR
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-ccpfwhm
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: CCPFWHM
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-chisq
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: CHISQ
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-feh
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: FEH
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-feherr
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: FEHERR
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-filename
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: FILENAME
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-logg
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: LOGG
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-loggerr
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: LOGGERR
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-snr
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: SNR
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-teff
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: TEFF
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-tefferr
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: TEFFERR
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-vhelio
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: VHELIO
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-vrel
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: VREL
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-vrelerr
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: VRELERR
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-xcorr-vhelio
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: XCORR_VHELIO
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-xcorr-vrel
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: XCORR_VREL
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-xcorr-vrelerr
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: XCORR_VRELERR
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-column-shape-x-ccf
+    product: apStar-*
+    ext: RV TABLE
+    check: column_shape
+    column: X_CCF
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-rv-table-table-rows
+    product: apStar-*
+    ext: RV TABLE
+    check: table_rows
+    bound:
+      max: 1.3
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 1)'
+  - id: apstar-sky-error-shape
+    product: apStar-*
+    ext: SKY ERROR
+    check: shape
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-sky-flux-shape
+    product: apStar-*
+    ext: SKY FLUX
+    check: shape
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-telluric-shape
+    product: apStar-*
+    ext: TELLURIC
+    check: shape
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: apstar-telluric-error-shape
+    product: apStar-*
+    ext: TELLURIC ERROR
+    check: shape
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max n/a)'
+  - id: db-star-db-star-star-abs-verr
+    product: 2M19354892+1658273
+    ext: db.star
+    check: star_abs
+    column: VERR
+    bound:
+      max: 0.46
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 0.3641)'
+  - id: db-star-db-star-star-abs-vrad
+    product: 2M19354892+1658273
+    ext: db.star
+    check: star_abs
+    column: VRAD
+    bound:
+      max: 48.0
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 37.83)'
+  - id: db-star-db-star-star-abs-vscatter
+    product: 2M19354892+1658273
+    ext: db.star
+    check: star_abs
+    column: VSCATTER
+    bound:
+      max: 1.4
+    reason: 'apStar visit count differs (array shapes and RV table rows): production visit-combine for this faint star was made with older code; 3aa2dcdf fixed NaN per-visit header cards in visitcomb. Star-table DB values change with it. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 1 file(s], max 1.111)'

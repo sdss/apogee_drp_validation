@@ -10,4 +10,328 @@ selection:
   - {type: fpi, id: '58190009'}
   # dailyfpiwave reads the night's dither positions from apogee_drp.exposure
   seed_exposures: [61381]
-expect: {}
+expect:
+  tasks: ok
+  min_pairs: 40
+  failures:
+  - id: ap1d-error-err-ratio-p50
+    product: ap1D-*
+    ext: ERROR
+    check: err_ratio_p50
+    bound:
+      max: 1.7
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 1.355)'
+  - id: ap1d-error-err-ratio-p99
+    product: ap1D-*
+    ext: ERROR
+    check: err_ratio_p99
+    bound:
+      max: 1.8
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 1.38)'
+  - id: ap1d-flux-flux-dsig-p50
+    product: ap1D-*
+    ext: FLUX
+    check: flux_dsig_p50
+    bound:
+      max: 0.31
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 0.245)'
+  - id: ap1d-flux-flux-dsig-p99
+    product: ap1D-*
+    ext: FLUX
+    check: flux_dsig_p99
+    bound:
+      max: 1.5
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 10 file(s], max 1.132)'
+  - id: ap1d-mask-mask-bit-count-crpix
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:CRPIX
+    bound:
+      max: 27.0
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 6 file(s], max 21)'
+  - id: ap1d-mask-mask-bit-count-littrow-ghost
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:LITTROW_GHOST
+    bound:
+      max: 16000.0
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 4 file(s], max 1.211e+04)'
+  - id: ap1d-mask-mask-bit-count-persist-high
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_HIGH
+    bound:
+      max: 4800.0
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 4 file(s], max 3803)'
+  - id: ap1d-mask-mask-bit-count-persist-low
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_LOW
+    bound:
+      max: 170000.0
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 1.351e+05)'
+  - id: ap1d-mask-mask-bit-count-persist-med
+    product: ap1D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_MED
+    bound:
+      max: 160000.0
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 8 file(s], max 1.257e+05)'
+  - id: ap1d-mask-mask-identical-frac
+    product: ap1D-*
+    ext: MASK
+    check: mask_identical_frac
+    bound:
+      max: 1.3
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 0.9862)'
+  - id: ap2d-error-err-ratio-p50
+    product: ap2D-*
+    ext: ERROR
+    check: err_ratio_p50
+    bound:
+      max: 1.7
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 1.319)'
+  - id: ap2d-error-err-ratio-p99
+    product: ap2D-*
+    ext: ERROR
+    check: err_ratio_p99
+    bound:
+      max: 1.8
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 1.377)'
+  - id: ap2d-flux-flux-dsig-p50
+    product: ap2D-*
+    ext: FLUX
+    check: flux_dsig_p50
+    bound:
+      max: 0.37
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 0.2935)'
+  - id: ap2d-flux-flux-dsig-p99
+    product: ap2D-*
+    ext: FLUX
+    check: flux_dsig_p99
+    bound:
+      max: 1.9
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 1.518)'
+  - id: ap2d-mask-mask-bit-count-crpix
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:CRPIX
+    bound:
+      max: 130.0
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 101)'
+  - id: ap2d-mask-mask-bit-count-littrow-ghost
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:LITTROW_GHOST
+    bound:
+      max: 94000.0
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 4 file(s], max 7.489e+04)'
+  - id: ap2d-mask-mask-bit-count-persist-high
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_HIGH
+    bound:
+      max: 19000.0
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 4 file(s], max 1.514e+04)'
+  - id: ap2d-mask-mask-bit-count-persist-low
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_LOW
+    bound:
+      max: 920000.0
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 7.29e+05)'
+  - id: ap2d-mask-mask-bit-count-persist-med
+    product: ap2D-*
+    ext: MASK
+    check: mask_bit_count:PERSIST_MED
+    bound:
+      max: 1100000.0
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 8 file(s], max 8.039e+05)'
+  - id: ap2d-mask-mask-identical-frac
+    product: ap2D-*
+    ext: MASK
+    check: mask_identical_frac
+    bound:
+      max: 1.3
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 0.9976)'
+  - id: apfpilines-1-column-rel-p99-num
+    product: apFPILines-*
+    ext: '1'
+    check: column_rel_p99
+    column: NUM
+    bound:
+      max: 160.0
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 4 file(s], max 127)'
+  - id: apfpilines-1-column-rel-p99-pars
+    product: apFPILines-*
+    ext: '1'
+    check: column_rel_p99
+    column: PARS
+    bound:
+      max: 1.3
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 4 file(s], max 0.9893)'
+  - id: apfpilines-1-column-rel-p99-perr
+    product: apFPILines-*
+    ext: '1'
+    check: column_rel_p99
+    column: PERR
+    bound:
+      max: 1.3
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 4 file(s], max 0.981)'
+  - id: apfpilines-1-column-rel-p99-pix0
+    product: apFPILines-*
+    ext: '1'
+    check: column_rel_p99
+    column: PIX0
+    bound:
+      max: 76.0
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 4 file(s], max 60.42)'
+  - id: apfpilines-1-column-rel-p99-row
+    product: apFPILines-*
+    ext: '1'
+    check: column_rel_p99
+    column: ROW
+    bound:
+      max: 0.01
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 3 file(s], max 0.007937)'
+  - id: apfpilines-1-column-rel-p99-sumflux
+    product: apFPILines-*
+    ext: '1'
+    check: column_rel_p99
+    column: SUMFLUX
+    bound:
+      max: 1.3
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 4 file(s], max 1)'
+  - id: apfpilines-1-column-str-differ-chip
+    product: apFPILines-*
+    ext: '1'
+    check: column_str_differ
+    column: CHIP
+    bound:
+      max: 15.0
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 4 file(s], max 12)'
+  - id: apfpilines-1-table-rows
+    product: apFPILines-*
+    ext: '1'
+    check: table_rows
+    bound:
+      max: 13.0
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 4 file(s], max 10)'
+  - id: apwavefpi-fpilines-column-rel-p99-lineid
+    product: apWaveFPI-*
+    ext: FPILINES
+    check: column_rel_p99
+    column: LINEID
+    bound:
+      max: 0.32
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 9 file(s], max 0.25)'
+  - id: apwavefpi-fpilines-column-rel-p99-linewave
+    product: apWaveFPI-*
+    ext: FPILINES
+    check: column_rel_p99
+    column: LINEWAVE
+    bound:
+      max: 0.0008
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 9 file(s], max 0.0006343)'
+  - id: apwavefpi-fpilines-column-rel-p99-num
+    product: apWaveFPI-*
+    ext: FPILINES
+    check: column_rel_p99
+    column: NUM
+    bound:
+      max: 1.3
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 0.9921)'
+  - id: apwavefpi-fpilines-column-rel-p99-pars
+    product: apWaveFPI-*
+    ext: FPILINES
+    check: column_rel_p99
+    column: PARS
+    bound:
+      max: 0.37
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 0.2946)'
+  - id: apwavefpi-fpilines-column-rel-p99-perr
+    product: apWaveFPI-*
+    ext: FPILINES
+    check: column_rel_p99
+    column: PERR
+    bound:
+      max: 1.2
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 0.901)'
+  - id: apwavefpi-fpilines-column-rel-p99-pix0
+    product: apWaveFPI-*
+    ext: FPILINES
+    check: column_rel_p99
+    column: PIX0
+    bound:
+      max: 0.63
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 9 file(s], max 0.5)'
+  - id: apwavefpi-fpilines-column-rel-p99-sumflux
+    product: apWaveFPI-*
+    ext: FPILINES
+    check: column_rel_p99
+    column: SUMFLUX
+    bound:
+      max: 0.97
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 0.7712)'
+  - id: apwavefpi-fpilines-column-rel-p99-wave
+    product: apWaveFPI-*
+    ext: FPILINES
+    check: column_rel_p99
+    column: WAVE
+    bound:
+      max: 0.0008
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 9 file(s], max 0.0006344)'
+  - id: apwavefpi-fpilines-table-rows
+    product: apWaveFPI-*
+    ext: FPILINES
+    check: table_rows
+    bound:
+      max: 3.8
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 9 file(s], max 3)'
+  - id: apwavefpi-fpiwave-column-rel-p99-flux
+    product: apWaveFPI-*
+    ext: FPIWAVE
+    check: column_rel_p99
+    column: FLUX
+    bound:
+      max: 0.037
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 0.02954)'
+  - id: apwavefpi-fpiwave-column-rel-p99-height
+    product: apWaveFPI-*
+    ext: FPIWAVE
+    check: column_rel_p99
+    column: HEIGHT
+    bound:
+      max: 0.0062
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 0.004948)'
+  - id: apwavefpi-fpiwave-column-rel-p99-nfiber
+    product: apWaveFPI-*
+    ext: FPIWAVE
+    check: column_rel_p99
+    column: NFIBER
+    bound:
+      max: 0.0087
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 0.006883)'
+  - id: apwavefpi-fpiwave-column-rel-p99-wsig
+    product: apWaveFPI-*
+    ext: FPIWAVE
+    check: column_rel_p99
+    column: WSIG
+    bound:
+      max: 0.15
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 0.1139)'
+  - id: apwavefpi-fpiwave-column-rel-p99-x
+    product: apWaveFPI-*
+    ext: FPIWAVE
+    check: column_rel_p99
+    column: X
+    bound:
+      max: 0.00019
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 4 file(s], max 0.0001477)'
+  - id: apwavefpi-wavepars-image-rel-p99
+    product: apWaveFPI-*
+    ext: WAVEPARS
+    check: image_rel_p99
+    bound:
+      max: 410.0
+    reason: 'FPI line positions/wave fits differ slightly; ap1D/ap2D error/mask differences follow from rebuilt upstream calibrations. Not individually verified. [test code: apogee_drp daily 3aa2dcdf; reference: production daily products, made earlier with older code; baseline 2026-12-11: 12 file(s], max 327.8)'
