@@ -132,7 +132,7 @@ def cmd_submit(a):
 def cmd_suite(a):
     from . import suite as sm
     try:
-        s = sm.Suite(a.suite)
+        s = sm.Suite(a.suite, site=a.site)
         cases = s.select(a.tag, a.case, a.exclude_tag)
         if not cases:
             print('no cases selected', file=sys.stderr)
@@ -302,6 +302,7 @@ def main(argv=None):
     x.add_argument('--set', action='append', metavar='KEY=VALUE', help='override a value in every case config')
     x.add_argument('--dry-run', action='store_true', help='run --backend slurm: print the job scripts only')
     x.add_argument('--write', action='store_true', help='baseline: also rewrite the expect blocks of the case files')
+    x.add_argument('--site', help='run every case with this site file (default: $APVAL_SITE, else the suite\'s)')
     x.set_defaults(func=cmd_suite)
     x = sp.add_parser('env', help='software environment: capture (lock file), install (new machine), doctor (check)')
     x.add_argument('action', choices=['capture', 'install', 'doctor'])

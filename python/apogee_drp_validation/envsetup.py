@@ -483,6 +483,8 @@ def write_activate(prefix, envdir, code, pypaths, binpaths, lock, values):
                  shlex.quote(p) for p in [os.path.join(code, 'python')] + pypaths),
              'export APOGEE_DRP_DIR=%s' % shlex.quote(code),
              'export APVAL_CODE=%s' % shlex.quote(code),
+             'export APVAL_SITE=%s' % shlex.quote(os.path.join(prefix, 'site.yaml')),
+             'export APVAL_ROOT=${APVAL_ROOT:-%s}' % shlex.quote(os.path.join(prefix, 'runs')),
              '', '# data roots: edit these, or re-run install with --reference/--raw-apo/... to fill them in']
     for var, key, what in DATA_VARS:
         v = values.get(key) or os.environ.get(var)

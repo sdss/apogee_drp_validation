@@ -21,6 +21,51 @@ pip install -e .            # or run bin/apvalidate from the checkout; it finds 
 Needs numpy, astropy and PyYAML; `psycopg2` for the real-DB reads and the private DB; the Postgres
 binaries (`initdb`, `pg_ctl`, `psql`) for `db.mode: private|replay` (`module load postgresql` at Utah).
 
+## A new machine: one command
+
+On a machine without the SDSS software stack (Tempest, a laptop, ...), one script installs everything
+the stages need, at the versions production runs at Utah:
+
+```bash
+git clone https://github.com/sdss/apogee_drp_validation.git
+apogee_drp_validation/bin/apvalidate-install --prefix ~/apval-env \
+    --reference /path/to/redux --raw-apo /path/to/apogee/apo --raw-lco /path/to/apogee/lco \
+    --sdsscore /path/to/sdsscore --platelist /path/to/platelist     # all optional; edit activate.sh later
+source ~/apval-env/activate.sh
+apvalidate env doctor            # anything missing? (APVAL_SITE points at ~/apval-env/site.yaml)
+apvalidate suite run night61381-apo --backend local    # runs go to $APVAL_ROOT (~/apval-env/runs)
+```
+
+It needs only bash, curl and tar, and it:
+
+1. uses conda/mamba/micromamba from `PATH`, or downloads micromamba into `PREFIX/bin`;
+2. builds `PREFIX/env` from a **lock file**: Python, the Postgres server (private DB), cfitsio
+   (`funpack`), git, and every package the pipeline imports (directly or through another package) at
+   the recorded version: conda for compiled packages, pip for the rest. When an exact version is not
+   available it falls back to the same major.minor, then to any version, and says so;
+3. clones the SDSS git packages (doppler, dlnpyutils, holtztools, thecannon, gausspy, sdss_access,
+   semaphore, slurm, tree, sdsstools) and `apogee_drp` at the recorded commits into `PREFIX/src`
+   (`--code DIR` uses your checkout instead, `--code-ref REF` another branch or commit);
+4. installs this harness into the environment, writes `PREFIX/activate.sh` (the environment, the code
+   under test and the data roots) and `PREFIX/site.yaml` (a site file that sources it);
+5. runs `apvalidate env doctor`, which checks every import, tool, data root and (with `--deep`) that
+   a throwaway Postgres starts, *inside* the site's environment, and lists what is missing.
+
+Re-running it finishes an interrupted install; an edited `site.yaml` is never overwritten.
+
+The packaged lock, `data/environments/utah-daily.yaml`, was captured at Utah inside
+`module load apogee_drp/daily`. Refresh it there when production's software changes:
+
+```bash
+bin/apvalidate env capture --code $APOGEE_DRP_DIR --name utah-daily   # scans imports, records versions/commits
+bin/apvalidate env doctor --site utah                                  # check any site against the lock
+```
+
+Data are not installed: point `--reference` at a reference reduction (a SAS copy, or the subtree a
+suite needs: `apvalidate setup CONFIG --dry-run` lists it) and the raw roots at the raw data. Without
+access to the SDSS database (`pipelines.sdss.org`), use `db.mode: replay` with a `dbcache` recorded at
+a site that has it (`apvalidate bundle`).
+
 ## Quick start (Utah)
 
 ```bash

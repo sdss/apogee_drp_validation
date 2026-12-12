@@ -77,13 +77,17 @@ def find_suite(name=None):
 
 class Suite(object):
 
-    def __init__(self, path=None, env=None):
+    def __init__(self, path=None, env=None, site=None):
         self.dir = find_suite(path)
         with open(os.path.join(self.dir, 'suite.yaml')) as fh:
             self.meta = yaml.safe_load(fh) or {}
         self.name = self.meta.get('name') or os.path.basename(self.dir)
         self.root = os.path.abspath(cfgmod.expand(self.meta.get('root') or '${HOME}/apval/suite-%s' % self.name, env))
         self.defaults = self.meta.get('defaults') or {}
+        site = site or (env if env is not None else os.environ).get('APVAL_SITE')
+        if site:                                     # run every case on another site (e.g. env install's site.yaml)
+            site = os.path.expanduser(site)
+            self.defaults = dict(self.defaults, site=os.path.abspath(site) if os.path.exists(site) else site)
         self.cases = []
         self.case_files = {}
         for f in sorted(glob.glob(os.path.join(self.dir, 'cases', '*.yaml'))):

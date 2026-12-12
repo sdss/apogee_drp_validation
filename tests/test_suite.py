@@ -181,3 +181,13 @@ def test_retire_run_only_touches_harness_runs(tmp_path):
     open(os.path.join(run, 'config.yaml'), 'w').close()
     prev = sm.retire_run(s, s.cases[0], log=lambda m: None)
     assert prev == run + '.prev' and os.path.isdir(prev) and not os.path.exists(run)
+
+
+def test_site_override_applies_to_every_case(tmp_path):
+    site = tmp_path / 'mysite.yaml'
+    site.write_text('site:\n  reference: /ref\n')
+    s = sm.Suite(None, env={'HOME': '/h', 'USER': 'u'}, site=str(site))
+    assert all(s.case_config(c)['site'] == str(site) for c in s.cases)
+    s2 = sm.Suite(None, env={'HOME': '/h', 'USER': 'u', 'APVAL_SITE': str(site)})
+    assert s2.case_config(s2.cases[0])['site'] == str(site)
+    assert sm.Suite(None, env={'HOME': '/h', 'USER': 'u'}).case_config(s2.cases[0])['site'] == 'utah.yaml'
