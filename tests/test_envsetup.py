@@ -144,3 +144,27 @@ def test_same_version():
     assert es.same_version('1.0.0', '1.0') and es.same_version('2020.12.05', '2020.12.5')
     assert es.same_version('2.2.1', '0.0.0')
     assert not es.same_version('5.0.2', '5.0') and not es.same_version('0.2.93', '1.0.0')
+
+
+def test_capture_sees_imports_of_the_checkouts_own_modules(tmp_path):
+    """A package used only inside an apogee_drp module (here: json via a fake dependency) is recorded."""
+    code = tmp_path / 'apogee_drp'
+    pkg = code / 'python' / 'apogee_drp'
+    pkg.mkdir(parents=True)
+    (pkg / '__init__.py').write_text('')
+    dep = tmp_path / 'deps'
+    (dep / 'fakepkg_xyz').mkdir(parents=True)
+    (dep / 'fakepkg_xyz' / '__init__.py').write_text('')
+    (dep / 'fakepkg_xyz' / 'sub.py').write_text('import yaml\n')        # needed only by the submodule
+    (pkg / 'a.py').write_text('import fakepkg_xyz.sub\n')
+    sys.path.insert(0, str(dep))
+    try:
+        for m in [m for m in list(sys.modules) if m.startswith(('fakepkg_xyz', 'apogee_drp'))]:
+            del sys.modules[m]
+        assert 'fakepkg_xyz.sub' in es.scan_code(str(code), dotted=True)[0]
+        assert 'apogee_drp.a' in es._package_modules(str(code))
+    finally:
+        sys.path.remove(str(dep))
+        sys.path[:] = [p for p in sys.path if p != str(code / 'python')]
+        for m in [m for m in list(sys.modules) if m.startswith(('fakepkg_xyz', 'apogee_drp.a'))]:
+            del sys.modules[m]

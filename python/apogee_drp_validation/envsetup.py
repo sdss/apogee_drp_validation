@@ -78,7 +78,33 @@ def _stdlib():
     return names
 
 
-def scan_code(code):
+def _try_import(mod):
+    import importlib
+    import io
+    import contextlib
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            importlib.import_module(mod)
+    except BaseException:                       # ImportError, SystemExit from packages that need env vars...
+        pass
+
+
+def _package_modules(code):
+    """Dotted names of the checkout's own modules (python/apogee_drp/**.py), importable with code/python on the path."""
+    top = os.path.join(code, 'python')
+    if top not in sys.path:
+        sys.path.insert(0, top)
+    out = []
+    for dp, dn, fn in os.walk(os.path.join(top, 'apogee_drp')):
+        dn[:] = [d for d in dn if not d.startswith('.') and d not in ('__pycache__', 'tests')]
+        for f in fn:
+            if f.endswith('.py'):
+                rel = os.path.relpath(os.path.join(dp, f), top)[:-3].replace(os.sep, '.')
+                out.append(rel[:-9] if rel.endswith('.__init__') else rel)
+    return sorted(out)
+
+
+def scan_code(code, dotted=False):
     """Third-party top-level imports and environment-variable names used by a checkout.
 
     Returns ``(imports, envvars)``: ``imports`` maps a module name to the files (relative to the checkout)
@@ -104,11 +130,11 @@ def scan_code(code):
                 seen = set()
                 for n in ast.walk(tree):
                     if isinstance(n, ast.Import):
-                        seen.update(a.name.split('.')[0] for a in n.names)
+                        seen.update(a.name if dotted else a.name.split('.')[0] for a in n.names)
                     elif isinstance(n, ast.ImportFrom) and n.module and n.level == 0:
-                        seen.add(n.module.split('.')[0])
+                        seen.add(n.module if dotted else n.module.split('.')[0])
                 for m in seen:
-                    if m in std or m in ('apogee_drp', '__future__'):
+                    if m.split('.')[0] in std or m.split('.')[0] in ('apogee_drp', '__future__'):
                         continue
                     imports.setdefault(m, []).append(os.path.relpath(p, code))
     return imports, sorted(envvars)
@@ -196,6 +222,7 @@ def capture(code, name=None):
     import importlib.util
     code = os.path.abspath(code)
     imports, envvars = scan_code(code)
+    dotted = scan_code(code, dotted=True)[0]
     std = _stdlib()
     missing, direct = [], []
     for mod in sorted(imports):
@@ -208,12 +235,12 @@ def capture(code, name=None):
         else:
             direct.append(mod)
     # import them, so that what they import in turn (sdss_access -> tree, sdsstools...) is recorded too
+    # and import the checkout's own modules, so submodule imports (gausspy.gp -> lmfit) are seen as well
     before = set(sys.modules)
-    for mod in direct:
-        try:
-            importlib.import_module(mod)
-        except Exception:
-            pass
+    for mod in direct + sorted(m for m in dotted if m.split('.')[0] in direct):
+        _try_import(mod)
+    for mod in _package_modules(code):
+        _try_import(mod)
     loaded = {m.split('.')[0] for m in set(sys.modules) - before}
     transitive = sorted(m for m in loaded if m not in imports and m not in std and not m.startswith('_')
                         and m not in ('apogee_drp', 'apogee_drp_validation') and m.isidentifier())
