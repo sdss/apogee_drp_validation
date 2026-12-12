@@ -1,7 +1,7 @@
-# Software environment captured by `apvalidate env capture` on notchpeak21 (2026-12-11 22:51).
+# Software environment captured by `apvalidate env capture` on notchpeak21 (2026-12-11 22:56).
 # `apvalidate env install --lock utah-daily.yaml` rebuilds it; `apvalidate env doctor` checks it.
 name: utah-daily
-captured: 2026-12-11 22:51
+captured: 2026-12-11 22:56
 host: notchpeak21
 platform: linux-x86_64
 code:
@@ -11,6 +11,11 @@ code:
   branch: validation-harness
 python: 3.8.5
 packages:
+- dist: asteval
+  version: 0.9.16
+  modules:
+  - asteval
+  transitive: true
 - dist: astroplan
   version: '0.7'
   modules:
@@ -153,6 +158,12 @@ packages:
   modules:
   - flask_sqlalchemy
   transitive: true
+- dist: future
+  version: 0.18.2
+  modules:
+  - future
+  - past
+  transitive: true
 - dist: h5py
   version: 2.10.0
   modules:
@@ -224,6 +235,11 @@ packages:
   version: 0.38.0
   modules:
   - llvmlite
+  transitive: true
+- dist: lmfit
+  version: 1.0.1
+  modules:
+  - lmfit
   transitive: true
 - dist: luigi
   version: 3.0.2
@@ -307,6 +323,11 @@ packages:
   version: 0.7.1
   modules:
   - parso
+  transitive: true
+- dist: patsy
+  version: 0.5.2
+  modules:
+  - patsy
   transitive: true
 - dist: pexpect
   version: 4.8.0
@@ -498,6 +519,11 @@ packages:
     prometheus:
     - python/apogee_drp/apred/ap2dprofile.py
   transitive: false
+- dist: threadpoolctl
+  version: 2.1.0
+  modules:
+  - threadpoolctl
+  transitive: true
 - dist: toml
   version: 0.10.2
   modules:
@@ -517,6 +543,11 @@ packages:
   version: 4.12.2
   modules:
   - typing_extensions
+  transitive: true
+- dist: uncertainties
+  version: 3.1.5
+  modules:
+  - uncertainties
   transitive: true
 - dist: urllib3
   version: 1.26.2
