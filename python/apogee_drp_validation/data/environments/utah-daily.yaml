@@ -1,7 +1,7 @@
-# Software environment captured by `apvalidate env capture` on notchpeak21 (2026-12-11 22:44).
+# Software environment captured by `apvalidate env capture` on notchpeak21 (2026-12-11 22:51).
 # `apvalidate env install --lock utah-daily.yaml` rebuilds it; `apvalidate env doctor` checks it.
 name: utah-daily
-captured: 2026-12-11 22:44
+captured: 2026-12-11 22:51
 host: notchpeak21
 platform: linux-x86_64
 code:
@@ -736,3 +736,6 @@ envvars:
 - SLURM_NODES
 - SLURM_PPN
 - SLURM_VERS
+env:
+  APOGEE_DRP_VER: daily
+  TREE_VER: sdsswork
