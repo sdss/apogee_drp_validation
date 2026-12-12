@@ -578,7 +578,7 @@ for m in sorted(want):
         mod = importlib.import_module(m)
         out['imports'][m] = {'ok': True, 'version': str(getattr(mod, '__version__', '') or ''), 'want': want[m],
                              'file': getattr(mod, '__file__', None)}
-    except Exception as e:
+    except BaseException as e:            # some packages sys.exit() on import when an env var is missing
         out['imports'][m] = {'ok': False, 'error': '%s: %s' % (type(e).__name__, str(e)[:200]), 'want': want[m]}
 for t, info in lock.get('tools', {}).items():
     out['tools'][t] = {'path': shutil.which(t), 'optional': info.get('optional', False)}

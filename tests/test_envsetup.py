@@ -125,3 +125,15 @@ def test_missing_import_used_only_outside_stages_is_a_warning(tmp_path):
 
 def test_ssh_url():
     assert es.ssh_url('https://github.com/sdss/slurm.git') == 'git@github.com:sdss/slurm.git'
+
+
+def test_doctor_survives_a_package_that_exits_on_import(tmp_path):
+    pk = tmp_path / 'pk'
+    pk.mkdir()
+    (pk / 'exits_on_import_xyz.py').write_text('import sys\nprint("Please set FOO")\nsys.exit(1)\n')
+    lock = {'python': '%d.%d.%d' % sys.version_info[:3], 'envvars': [], 'tools': {}, 'git': [],
+            'packages': [{'dist': 'x', 'version': '1', 'modules': ['exits_on_import_xyz']}]}
+    cfg = {'site': {'reference': str(tmp_path), 'code': str(tmp_path), 'raw': {},
+                    'setup': ['export PYTHONPATH=%s' % pk]}, 'db': {'mode': 'stub'}, 'root': str(tmp_path)}
+    ok, rows = es.doctor(cfg, lock)
+    assert 'FAIL  import exits_on_import_xyz' in '\n'.join(rows) and 'SystemExit' in '\n'.join(rows)
