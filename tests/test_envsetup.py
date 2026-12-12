@@ -70,7 +70,7 @@ def test_install_writes_activate_and_site_and_pins(tmp_path, monkeypatch):
     calls = log.read_text().splitlines()
     assert calls[0].startswith('create -y -p') and 'python=3.8' in calls[0] and 'postgresql' in calls[0] \
         and 'cfitsio' in calls[0]
-    assert any(c.startswith('install') and 'numpy=1.19.2' in c for c in calls)
+    assert any(c.startswith('install') and 'numpy==1.19.2' in c for c in calls)
     act = open(s['activate']).read()
     assert "export APOGEE_REDUX=/ref/redux" in act and 'export APOGEE_DRP_DIR=%s' % code in act
     assert '# export APOGEE_DATA_N=' in act and 'OTHER_VAR' in act
@@ -137,3 +137,10 @@ def test_doctor_survives_a_package_that_exits_on_import(tmp_path):
                     'setup': ['export PYTHONPATH=%s' % pk]}, 'db': {'mode': 'stub'}, 'root': str(tmp_path)}
     ok, rows = es.doctor(cfg, lock)
     assert 'FAIL  import exits_on_import_xyz' in '\n'.join(rows) and 'SystemExit' in '\n'.join(rows)
+
+
+def test_same_version():
+    assert es.same_version('2.8.6 (dt dec pq3 ext lo64)', '2.8.6')
+    assert es.same_version('1.0.0', '1.0') and es.same_version('2020.12.05', '2020.12.5')
+    assert es.same_version('2.2.1', '0.0.0')
+    assert not es.same_version('5.0.2', '5.0') and not es.same_version('0.2.93', '1.0.0')

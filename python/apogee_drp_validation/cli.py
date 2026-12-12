@@ -202,7 +202,7 @@ def cmd_env(a):
             print('apvalidate env install: give --prefix (where to put env/, src/, activate.sh, site.yaml)',
                   file=sys.stderr)
             return 2
-        vals = {k: getattr(a, k) for k in ('reference', 'raw_apo', 'raw_lco', 'sdsscore', 'platelist', 'db_mode',
+        vals = {k: getattr(a, k) for k in ('reference', 'raw_apo', 'raw_lco', 'sdsscore', 'platelist', 'sas_base', 'db_mode',
                                            'workers') if getattr(a, k, None)}
         sl = {k: getattr(a, 'slurm_' + k) for k in ('account', 'partition', 'qos') if getattr(a, 'slurm_' + k, None)}
         if sl:
@@ -316,7 +316,8 @@ def main(argv=None):
     x.add_argument('--no-bootstrap', action='store_true', help='install: never download micromamba')
     x.add_argument('--loose', action='store_true', help='install: latest versions instead of the lock\'s')
     for k, h in (('reference', 'read-only APOGEE_REDUX reference tree'), ('raw-apo', 'APO raw data'),
-                 ('raw-lco', 'LCO raw data'), ('sdsscore', 'SDSSCORE_DIR'), ('platelist', 'PLATELIST_DIR')):
+                 ('raw-lco', 'LCO raw data'), ('sdsscore', 'SDSSCORE_DIR'), ('platelist', 'PLATELIST_DIR'),
+                 ('sas-base', 'SAS_BASE_DIR (root of a SAS mirror, for sdss_access paths)')):
         x.add_argument('--' + k, help='install: ' + h)
     x.add_argument('--db-mode', choices=['private', 'replay', 'stub'], help='install: site db.mode')
     x.add_argument('--workers', type=int, help='install: local parallel tasks')
