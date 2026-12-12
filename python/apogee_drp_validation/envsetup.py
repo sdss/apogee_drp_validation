@@ -189,11 +189,12 @@ def _tool_version(name):
 
 def capture(code, name=None):
     """Describe the environment this process runs in, for the packages ``code`` imports."""
+    import importlib
     import importlib.util
     code = os.path.abspath(code)
     imports, envvars = scan_code(code)
-    idx = _dist_index()
-    pkgs, gits, missing = {}, {}, []
+    std = _stdlib()
+    missing, direct = [], []
     for mod in sorted(imports):
         try:
             spec = importlib.util.find_spec(mod)
@@ -201,6 +202,26 @@ def capture(code, name=None):
             spec = None
         if spec is None:
             missing.append(mod)
+        else:
+            direct.append(mod)
+    # import them, so that what they import in turn (sdss_access -> tree, sdsstools...) is recorded too
+    before = set(sys.modules)
+    for mod in direct:
+        try:
+            importlib.import_module(mod)
+        except Exception:
+            pass
+    loaded = {m.split('.')[0] for m in set(sys.modules) - before}
+    transitive = sorted(m for m in loaded if m not in imports and m not in std and not m.startswith('_')
+                        and m not in ('apogee_drp', 'apogee_drp_validation') and m.isidentifier())
+    idx = _dist_index()
+    pkgs, gits = {}, {}
+    for mod in direct + transitive:
+        try:
+            spec = importlib.util.find_spec(mod)
+        except (ImportError, ValueError):
+            spec = None
+        if spec is None:
             continue
         origin = spec.origin if spec.origin not in (None, 'built-in', 'namespace') else \
             (list(spec.submodule_search_locations or [None])[0])
@@ -214,16 +235,24 @@ def capture(code, name=None):
                                        'describe': _git(root, 'describe', '--tags', '--always'),
                                        'python_dir': None, 'modules': []})
             g['modules'].append(mod)
+            if mod in transitive:
+                g.setdefault('transitive', []).append(mod)
             rel = os.path.relpath(origin, root).split(os.sep)
             if 'python' in rel[:-1]:
                 g['python_dir'] = 'python'
             continue
+        if mod in transitive and not (origin and 'site-packages' in origin) and mod not in idx:
+            continue                                   # a transitive module that isn't an installed package
         dist, ver = idx.get(mod, (IMPORT_TO_DIST.get(mod, mod), None))
         if ver is None:
             m = sys.modules.get(mod)
             ver = getattr(m, '__version__', None)
         e = pkgs.setdefault(dist, {'dist': dist, 'version': ver, 'modules': []})
         e['modules'].append(mod)
+        if mod in transitive:
+            e['transitive'] = True if e.get('transitive', True) else False
+        else:
+            e['transitive'] = False
     tools = {}
     for t in list(TOOLS) + list(OPTIONAL_TOOLS):
         exe, ver = _tool_version(t)
@@ -356,13 +385,19 @@ def install(lock, prefix, code=None, code_ref=None, conda=None, bootstrap=True, 
         d, v = e['dist'], (None if loose else e.get('version'))
         (conda_specs if d.lower() in CONDA_FIRST else pip_specs).append((d, v))
     if conda_specs:
-        pinned = [_pin(d.lower(), v, '=') for d, v in conda_specs]
-        if _run([conda, 'install', '-y', '-p', envdir, '-c', 'conda-forge', '--override-channels'] + pinned,
-                log=log, env=cenv, check=False) != 0:
-            log('pinned conda install failed; retrying without pins (versions will differ from the lock)')
-            summary['deviations'] += ['%s (conda, unpinned)' % d for d, v in conda_specs if v]
-            _run([conda, 'install', '-y', '-p', envdir, '-c', 'conda-forge', '--override-channels']
-                 + [d.lower() for d, v in conda_specs], log=log, env=cenv)
+        cinstall = [conda, 'install', '-y', '-p', envdir, '-c', 'conda-forge', '--override-channels']
+        levels = [('exact', lambda v: v), ('major.minor', lambda v: '.'.join(str(v).split('.')[:2])),
+                  ('any', lambda v: None)]
+        for label, f in levels:
+            specs = [_pin(d.lower(), f(v) if v else None, '=') for d, v in conda_specs]
+            if _run(cinstall + specs, log=log, env=cenv, check=False) == 0:
+                if label != 'exact':
+                    log('conda packages installed with %s versions; doctor lists the differences' % label)
+                    summary['deviations'].append('conda packages pinned to %s versions only' % label)
+                break
+            log('conda install with %s versions failed' % label)
+        else:
+            raise EnvError('conda could not install: %s' % ', '.join(d for d, v in conda_specs))
     pipenv = dict(cenv, PIP_DISABLE_PIP_VERSION_CHECK='1')
     for d, v in pip_specs:
         if _run([py, '-m', 'pip', 'install', _pin(d, v, '==')], log=log, env=pipenv, check=False) != 0:
